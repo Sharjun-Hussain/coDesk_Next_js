@@ -101,8 +101,15 @@ export default function Footer() {
 
         <div className="footer-bottom">
           <p>
-            © {new Date().getFullYear()} CoDesk. A product of {SITE.legalName}.
-            All rights reserved.
+            © {new Date().getFullYear()} CoDesk. A product of{" "}
+            <a
+              href="https://www.inzeedo.lk"
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              {SITE.legalName}
+            </a>
+            . All rights reserved.
           </p>
           <div className="footer-bottom-links">
             <a href="/privacy">Privacy</a>
