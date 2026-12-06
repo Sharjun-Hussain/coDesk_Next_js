@@ -1,4 +1,4 @@
-import ResourcePage from "@/components/ResourcePage";
+import TutorialPage from "@/components/TutorialPage";
 import { SITE } from "@/data/site";
 
 export const metadata = {
@@ -8,20 +8,6 @@ export const metadata = {
   alternates: { canonical: "/tutorials/create-product" },
 };
 
-const breadcrumbJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [
-    { "@type": "ListItem", position: 1, name: "CoDesk", item: SITE.url },
-    { "@type": "ListItem", position: 2, name: "Tutorials", item: `${SITE.url}/tutorials` },
-    {
-      "@type": "ListItem",
-      position: 3,
-      name: "Create a product",
-      item: `${SITE.url}/tutorials/create-product`,
-    },
-  ],
-};
 
 const sections = [
   {
@@ -244,6 +230,18 @@ const sections = [
     title: "What's next",
     items: [
       {
+        tag: "Tutorial A2",
+        title: "Product masters",
+        detail: "Categories, brands, units and attributes — the structure this product sits in.",
+        href: "/tutorials/masters",
+      },
+      {
+        tag: "Tutorial A6",
+        title: "Batch & expiry management",
+        detail: "Turn on batch tracking and capture expiry dates from the first GRN.",
+        href: "/tutorials/batch-expiry",
+      },
+      {
         tag: "Tutorial 02",
         title: "Purchases & purchase returns",
         detail: "Buy stock from a supplier, receive it with a GRN, and return damaged goods.",
@@ -274,11 +272,7 @@ const sections = [
 export default function CreateProductTutorial() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
-      />
-      <ResourcePage
+            <TutorialPage slug="create-product" name="Create a product"
         eyebrow="Tutorials · 01 · Catalogue"
         title="Create a product"
         metaLabel="Categories → units → product → variants → opening stock → verify"

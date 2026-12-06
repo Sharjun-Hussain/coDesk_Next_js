@@ -1,4 +1,4 @@
-import ResourcePage from "@/components/ResourcePage";
+import TutorialPage from "@/components/TutorialPage";
 import { SITE } from "@/data/site";
 
 export const metadata = {
@@ -8,20 +8,6 @@ export const metadata = {
   alternates: { canonical: "/tutorials/accounting" },
 };
 
-const breadcrumbJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [
-    { "@type": "ListItem", position: 1, name: "CoDesk", item: SITE.url },
-    { "@type": "ListItem", position: 2, name: "Tutorials", item: `${SITE.url}/tutorials` },
-    {
-      "@type": "ListItem",
-      position: 3,
-      name: "Accounting",
-      item: `${SITE.url}/tutorials/accounting`,
-    },
-  ],
-};
 
 const sections = [
   {
@@ -203,6 +189,18 @@ const sections = [
     title: "What's next",
     items: [
       {
+        tag: "Tutorial E2",
+        title: "Chart of accounts & settings",
+        detail: "Seed the chart, map account roles, set the fiscal year and lock periods.",
+        href: "/tutorials/chart-of-accounts",
+      },
+      {
+        tag: "Tutorial E3",
+        title: "Payments, bills & aging",
+        detail: "Allocations, reversals, party statements and the AR/AP aging buckets.",
+        href: "/tutorials/payments-aging",
+      },
+      {
         tag: "Tutorial 02",
         title: "Purchases & returns",
         detail: "The documents that create payables in the first place.",
@@ -233,11 +231,7 @@ const sections = [
 export default function AccountingTutorial() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
-      />
-      <ResourcePage
+            <TutorialPage slug="accounting" name="Accounting"
         eyebrow="Tutorials · 06 · Accounting"
         title="Journals, payments & period close"
         metaLabel="Double-entry, mostly posted for you"

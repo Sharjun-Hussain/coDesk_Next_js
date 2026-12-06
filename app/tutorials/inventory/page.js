@@ -1,4 +1,4 @@
-import ResourcePage from "@/components/ResourcePage";
+import TutorialPage from "@/components/TutorialPage";
 import { SITE } from "@/data/site";
 
 export const metadata = {
@@ -8,20 +8,6 @@ export const metadata = {
   alternates: { canonical: "/tutorials/inventory" },
 };
 
-const breadcrumbJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [
-    { "@type": "ListItem", position: 1, name: "CoDesk", item: SITE.url },
-    { "@type": "ListItem", position: 2, name: "Tutorials", item: `${SITE.url}/tutorials` },
-    {
-      "@type": "ListItem",
-      position: 3,
-      name: "Inventory",
-      item: `${SITE.url}/tutorials/inventory`,
-    },
-  ],
-};
 
 const sections = [
   {
@@ -221,11 +207,7 @@ const sections = [
 export default function InventoryTutorial() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
-      />
-      <ResourcePage
+            <TutorialPage slug="inventory" name="Inventory"
         eyebrow="Tutorials · 04 · Inventory"
         title="Transfers, adjustments & batch metadata"
         metaLabel="Aggregate + batches + serials, moved together"

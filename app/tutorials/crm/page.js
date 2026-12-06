@@ -1,4 +1,4 @@
-import ResourcePage from "@/components/ResourcePage";
+import TutorialPage from "@/components/TutorialPage";
 import { SITE } from "@/data/site";
 
 export const metadata = {
@@ -8,20 +8,6 @@ export const metadata = {
   alternates: { canonical: "/tutorials/crm" },
 };
 
-const breadcrumbJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [
-    { "@type": "ListItem", position: 1, name: "CoDesk", item: SITE.url },
-    { "@type": "ListItem", position: 2, name: "Tutorials", item: `${SITE.url}/tutorials` },
-    {
-      "@type": "ListItem",
-      position: 3,
-      name: "CRM",
-      item: `${SITE.url}/tutorials/crm`,
-    },
-  ],
-};
 
 const sections = [
   {
@@ -258,11 +244,7 @@ const sections = [
 export default function CrmTutorial() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
-      />
-      <ResourcePage
+            <TutorialPage slug="crm" name="CRM"
         eyebrow="Tutorials · 07 · CRM"
         title="From lead to won deal"
         metaLabel="Capture → qualify → pipeline → quote → close → hand off"

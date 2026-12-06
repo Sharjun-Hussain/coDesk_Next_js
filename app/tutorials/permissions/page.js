@@ -1,4 +1,4 @@
-import ResourcePage from "@/components/ResourcePage";
+import TutorialPage from "@/components/TutorialPage";
 import { SITE } from "@/data/site";
 
 export const metadata = {
@@ -8,20 +8,6 @@ export const metadata = {
   alternates: { canonical: "/tutorials/permissions" },
 };
 
-const breadcrumbJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [
-    { "@type": "ListItem", position: 1, name: "CoDesk", item: SITE.url },
-    { "@type": "ListItem", position: 2, name: "Tutorials", item: `${SITE.url}/tutorials` },
-    {
-      "@type": "ListItem",
-      position: 3,
-      name: "Roles & permissions",
-      item: `${SITE.url}/tutorials/permissions`,
-    },
-  ],
-};
 
 const sections = [
   {
@@ -251,11 +237,7 @@ const sections = [
 export default function PermissionsTutorial() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
-      />
-      <ResourcePage
+            <TutorialPage slug="permissions" name="Roles & permissions"
         eyebrow="Tutorials · 05 · Access control"
         title="Roles & permissions, fully explained"
         metaLabel="module:action keys → wildcards → fallbacks → branch → plan → capability"

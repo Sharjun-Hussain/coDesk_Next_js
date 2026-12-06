@@ -1,4 +1,4 @@
-import ResourcePage from "@/components/ResourcePage";
+import TutorialPage from "@/components/TutorialPage";
 import { SITE } from "@/data/site";
 
 export const metadata = {
@@ -8,20 +8,6 @@ export const metadata = {
   alternates: { canonical: "/tutorials/purchases" },
 };
 
-const breadcrumbJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [
-    { "@type": "ListItem", position: 1, name: "CoDesk", item: SITE.url },
-    { "@type": "ListItem", position: 2, name: "Tutorials", item: `${SITE.url}/tutorials` },
-    {
-      "@type": "ListItem",
-      position: 3,
-      name: "Purchases & purchase returns",
-      item: `${SITE.url}/tutorials/purchases`,
-    },
-  ],
-};
 
 const sections = [
   {
@@ -263,11 +249,7 @@ const sections = [
 export default function PurchasesTutorial() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
-      />
-      <ResourcePage
+            <TutorialPage slug="purchases" name="Purchases & purchase returns"
         eyebrow="Tutorials · 02 · Purchasing"
         title="Purchases, GRN & purchase returns"
         metaLabel="Supplier → PO → GRN → payment → purchase return"

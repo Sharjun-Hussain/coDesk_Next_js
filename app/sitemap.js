@@ -22,6 +22,12 @@ export default function sitemap() {
       priority: 0.8,
     },
     {
+      url: `${SITE.url}/tutorials/hardware-printers`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
       url: `${SITE.url}/faq`,
       lastModified,
       changeFrequency: "monthly",
@@ -59,11 +65,19 @@ export default function sitemap() {
     },
     ...[
       "create-product",
+      "masters",
+      "batch-expiry",
       "purchases",
       "sales-pos",
+      "pos-layouts",
+      "kot-dining",
       "inventory",
+      "recipes",
+      "production-orders",
       "permissions",
       "accounting",
+      "chart-of-accounts",
+      "payments-aging",
       "crm",
       "hrm",
     ].map((slug) => ({

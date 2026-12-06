@@ -1,4 +1,4 @@
-import ResourcePage from "@/components/ResourcePage";
+import TutorialPage from "@/components/TutorialPage";
 import { SITE } from "@/data/site";
 
 export const metadata = {
@@ -8,20 +8,6 @@ export const metadata = {
   alternates: { canonical: "/tutorials/sales-pos" },
 };
 
-const breadcrumbJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [
-    { "@type": "ListItem", position: 1, name: "CoDesk", item: SITE.url },
-    { "@type": "ListItem", position: 2, name: "Tutorials", item: `${SITE.url}/tutorials` },
-    {
-      "@type": "ListItem",
-      position: 3,
-      name: "Sell at the POS",
-      item: `${SITE.url}/tutorials/sales-pos`,
-    },
-  ],
-};
 
 const sections = [
   {
@@ -238,6 +224,18 @@ const sections = [
     title: "What's next",
     items: [
       {
+        tag: "Tutorial B2",
+        title: "POS layouts & terminal setup",
+        detail: "Pick the layout, tune cart columns and hardware for each counter type.",
+        href: "/tutorials/pos-layouts",
+      },
+      {
+        tag: "Tutorial B8",
+        title: "Dining, KOT & kitchen display",
+        detail: "The restaurant flow: tables, kitchen tickets and settlement.",
+        href: "/tutorials/kot-dining",
+      },
+      {
         tag: "Tutorial 04",
         title: "Inventory control",
         detail: "Transfers, adjustments and low-stock alerts behind the counter.",
@@ -268,11 +266,7 @@ const sections = [
 export default function SalesPosTutorial() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
-      />
-      <ResourcePage
+            <TutorialPage slug="sales-pos" name="Sell at the POS"
         eyebrow="Tutorials · 03 · Sales"
         title="Sell at the POS"
         metaLabel="Shift → bill → split payments → B2B documents → returns → Z-report"
