@@ -28,6 +28,30 @@ export default function sitemap() {
       priority: 0.8,
     },
     {
+      url: `${SITE.url}/help`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
+      url: `${SITE.url}/docs`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
+      url: `${SITE.url}/migration`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
+      url: `${SITE.url}/status`,
+      lastModified,
+      changeFrequency: "daily",
+      priority: 0.6,
+    },
+    {
       url: `${SITE.url}/privacy`,
       lastModified,
       changeFrequency: "yearly",

@@ -23,17 +23,25 @@ export default function Header() {
   const targetHref = hoveredHref || activeHref;
 
   useEffect(() => {
+    setHoveredHref("");
+    setOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
     const syncGlider = () => {
       const nav = navRef.current;
       const glider = gliderRef.current;
       if (!nav || !glider) return;
 
+      gsap.killTweensOf(glider);
+
       const targetEl = targetHref ? linkRefs.current[targetHref] : null;
       if (!targetEl) {
         gsap.to(glider, {
           autoAlpha: 0,
-          duration: 0.24,
+          duration: 0.22,
           ease: "power2.out",
+          overwrite: true,
         });
         return;
       }
@@ -44,27 +52,31 @@ export default function Header() {
         x: linkRect.left - navRect.left,
         width: linkRect.width,
         autoAlpha: 1,
-        duration: 0.42,
+        duration: 0.36,
         ease: "power3.out",
+        overwrite: true,
       });
     };
 
     syncGlider();
     window.addEventListener("resize", syncGlider);
     return () => window.removeEventListener("resize", syncGlider);
-  }, [targetHref]);
+  }, [targetHref, pathname]);
 
   useEffect(() => {
+    const routeDefaultHref =
+      pathname === "/pricing" ? "#pricing" : pathname === "/faq" ? "#faq" : "";
+
     const onScroll = () => {
       setScrolled(window.scrollY > 24);
 
       if (window.scrollY < 160) {
-        setActiveHref("");
+        setActiveHref(routeDefaultHref);
         return;
       }
 
       const probeY = window.innerHeight * 0.32;
-      let current = "";
+      let current = routeDefaultHref;
       for (const item of NAV) {
         const id = item.href.replace(/^#/, "");
         const el = document.getElementById(id);
@@ -77,10 +89,16 @@ export default function Header() {
       setActiveHref(current);
     };
 
+    const onWindowBlur = () => setHoveredHref("");
+
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    window.addEventListener("blur", onWindowBlur);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("blur", onWindowBlur);
+    };
+  }, [pathname]);
 
   useEffect(() => {
     if (!open) return undefined;
@@ -110,6 +128,8 @@ export default function Header() {
     <>
       <header
         className={`site-header${scrolled ? " is-scrolled" : ""}${open ? " is-menu-open" : ""}`}
+        onMouseLeave={() => setHoveredHref("")}
+        onPointerLeave={() => setHoveredHref("")}
       >
         <div className="container header-inner">
           <div className="header-brand">
@@ -128,6 +148,12 @@ export default function Header() {
             aria-label="Primary navigation"
             ref={navRef}
             onMouseLeave={() => setHoveredHref("")}
+            onPointerLeave={() => setHoveredHref("")}
+            onBlur={(e) => {
+              if (!e.currentTarget.contains(e.relatedTarget)) {
+                setHoveredHref("");
+              }
+            }}
           >
             <span className="nav-glider" ref={gliderRef} aria-hidden="true" />
             {NAV.map((item) => {
@@ -142,6 +168,9 @@ export default function Header() {
                   className={`nav-link${isActive ? " is-active" : ""}`}
                   aria-current={isActive ? "location" : undefined}
                   onMouseEnter={() => setHoveredHref(item.href)}
+                  onPointerEnter={() => setHoveredHref(item.href)}
+                  onFocus={() => setHoveredHref(item.href)}
+                  onClick={() => setHoveredHref("")}
                 >
                   <span className="nav-link-flip">
                     <span className="nav-link-track">

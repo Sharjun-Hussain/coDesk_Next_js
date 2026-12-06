@@ -29,10 +29,10 @@ const COLUMNS = [
     title: "Resources",
     links: [
       { label: "FAQ", href: "/faq" },
-      { label: "Help centre", href: `mailto:${SITE.email}?subject=Support` },
-      { label: "API documentation", href: `mailto:${SITE.salesEmail}?subject=API%20docs` },
-      { label: "Migration guide", href: "/#launch" },
-      { label: "System status", href: `mailto:${SITE.email}?subject=System%20status` },
+      { label: "Help centre", href: "/help" },
+      { label: "API documentation", href: "/docs" },
+      { label: "Migration guide", href: "/migration" },
+      { label: "System status", href: "/status" },
     ],
   },
   {
@@ -59,9 +59,9 @@ export default function Footer() {
               All-in-one cloud ERP for Sri Lankan SMEs and growing teams —
               uniting POS, sales, inventory, CRM, HRM and accounting.
             </p>
-            <span className="footer-status">
+            <a className="footer-status" href="/status">
               <i aria-hidden="true" /> All systems operational
-            </span>
+            </a>
             <div className="footer-social">
               <a href={SITE.social.linkedin} rel="noopener noreferrer" target="_blank">
                 LinkedIn
