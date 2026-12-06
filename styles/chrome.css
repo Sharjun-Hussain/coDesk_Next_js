@@ -725,25 +725,6 @@
   position: relative;
 }
 
-.legal-toc li::before {
-  content: "";
-  position: absolute;
-  left: -21px;
-  top: 3px;
-  bottom: 3px;
-  width: 2px;
-  background: var(--accent);
-  border-radius: 2px;
-  transform: scaleY(0);
-  opacity: 0;
-  transition: transform 0.35s var(--ease), opacity 0.35s var(--ease);
-}
-
-.legal-toc li.is-active::before {
-  transform: scaleY(1);
-  opacity: 1;
-}
-
 .legal-toc a {
   display: flex;
   gap: 9px;
@@ -962,16 +943,22 @@
 
 .status-row {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 16px 20px;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px 20px;
   border-bottom: 1px solid var(--line);
   background: rgba(255, 255, 255, 0.015);
 }
 
 .status-row:last-child {
   border-bottom: 0;
+}
+
+.status-row-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
 }
 
 .status-row-main {
@@ -992,16 +979,38 @@
   color: var(--muted-2);
 }
 
-.status-row-meta {
+.status-bars {
+  display: grid;
+  grid-template-columns: repeat(45, minmax(0, 1fr));
+  gap: 3px;
+  height: 26px;
+  align-items: stretch;
+}
+
+.status-bar {
+  border-radius: 2px;
+  background: rgba(52, 211, 153, 0.78);
+  transition: background 0.18s var(--ease), transform 0.18s var(--ease);
+}
+
+.status-bar:hover {
+  background: #6ee7b7;
+  transform: scaleY(1.12);
+}
+
+.status-row-foot {
   display: flex;
   align-items: center;
-  gap: 16px;
-  flex-shrink: 0;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted-2);
 }
 
 .status-uptime {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 11.5px;
   color: var(--muted);
 }
 
@@ -1042,6 +1051,228 @@
   font-size: 13px;
   line-height: 1.6;
   color: rgba(242, 241, 236, 0.88);
+}
+
+/* Resource content blocks ---------------------------------------- */
+
+.resource-note {
+  display: flex;
+  gap: 12px;
+  margin-top: 14px;
+  padding: 14px 16px;
+  border: 1px solid rgba(52, 211, 153, 0.3);
+  border-radius: 12px;
+  background: rgba(52, 211, 153, 0.06);
+}
+
+.resource-note-mark {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  border: 1px solid rgba(52, 211, 153, 0.45);
+  border-radius: 50%;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: #6ee7b7;
+}
+
+.resource-note p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: rgba(242, 241, 236, 0.78);
+}
+
+.resource-list {
+  margin: 14px 0 4px;
+  padding: 0;
+  list-style: none;
+}
+
+.resource-list li {
+  position: relative;
+  padding: 7px 0 7px 24px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.resource-list li::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 16px;
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+.resource-steps {
+  margin: 16px 0 4px;
+  padding: 0;
+  list-style: none;
+  counter-reset: resource-step;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.resource-steps li {
+  counter-increment: resource-step;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 20px 16px 62px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.015);
+  position: relative;
+}
+
+.resource-steps li:last-child {
+  border-bottom: 0;
+}
+
+.resource-steps li::before {
+  content: counter(resource-step, decimal-leading-zero);
+  position: absolute;
+  left: 20px;
+  top: 17px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.resource-steps strong {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: var(--paper);
+}
+
+.resource-steps span {
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.resource-table-wrap {
+  margin-top: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow-x: auto;
+}
+
+.resource-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.resource-table th {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.03);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: left;
+  color: var(--muted-2);
+  white-space: nowrap;
+}
+
+.resource-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+  line-height: 1.6;
+  color: var(--muted);
+  vertical-align: top;
+}
+
+.resource-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.resource-table td:first-child {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: rgba(242, 241, 236, 0.85);
+  white-space: nowrap;
+}
+
+.resource-faq {
+  margin-top: 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.resource-faq details {
+  border-bottom: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.015);
+}
+
+.resource-faq details:last-child {
+  border-bottom: 0;
+}
+
+.resource-faq summary {
+  padding: 15px 44px 15px 18px;
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-size: 15.5px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--paper);
+  list-style: none;
+  position: relative;
+}
+
+.resource-faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.resource-faq summary::after {
+  content: "+";
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--font-mono);
+  font-size: 16px;
+  color: var(--accent);
+}
+
+.resource-faq details[open] summary::after {
+  content: "–";
+}
+
+.resource-faq details p {
+  margin: 0;
+  padding: 0 18px 16px;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+@media (max-width: 680px) {
+  .resource-steps li {
+    padding: 14px 16px 14px 54px;
+  }
+
+  .resource-steps li::before {
+    left: 16px;
+    top: 15px;
+  }
 }
 
 @media (max-width: 680px) {

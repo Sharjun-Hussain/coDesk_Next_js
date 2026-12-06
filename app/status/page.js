@@ -96,7 +96,6 @@ export default function StatusPage() {
       <ResourcePage
         eyebrow="Resources · Reliability"
         title="System Status"
-        heroStatus="All systems operational · 99.99% 12-month uptime"
         metaLabel="Updated continuously · Region: Asia-South / Singapore"
         intro="Current operational health for CoDesk Cloud ERP, POS sync queues, mobile app APIs and marketplace integrations."
         heroActions={[

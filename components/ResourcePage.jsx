@@ -114,7 +114,7 @@ export default function ResourcePage({
                         ?.scrollIntoView({ behavior: "smooth", block: "start" });
                     }}
                   >
-                    <span>0{index + 1}</span>
+                    <span>{String(index + 1).padStart(2, "0")}</span>
                     {section.title}
                   </a>
                 </li>
@@ -134,6 +134,63 @@ export default function ResourcePage({
               {section.body?.map((paragraph, index) => (
                 <p key={`${section.id}-p-${index}`}>{paragraph}</p>
               ))}
+
+              {section.note && (
+                <div className="resource-note" role="note">
+                  <span className="resource-note-mark" aria-hidden="true">
+                    !
+                  </span>
+                  <p>{section.note}</p>
+                </div>
+              )}
+
+              {section.list && section.list.length > 0 && (
+                <ul className="resource-list">
+                  {section.list.map((entry, index) => (
+                    <li key={`${section.id}-li-${index}`}>{entry}</li>
+                  ))}
+                </ul>
+              )}
+
+              {section.steps && section.steps.length > 0 && (
+                <ol className="resource-steps">
+                  {section.steps.map((step, index) => (
+                    <li key={`${section.id}-step-${index}`}>
+                      <strong>{step.title}</strong>
+                      <span>{step.detail}</span>
+                    </li>
+                  ))}
+                </ol>
+              )}
+
+              {section.table && (
+                <div className="resource-table-wrap">
+                  <table className="resource-table">
+                    {section.table.head && (
+                      <thead>
+                        <tr>
+                          {section.table.head.map((cell) => (
+                            <th key={cell} scope="col">
+                              {cell}
+                            </th>
+                          ))}
+                        </tr>
+                      </thead>
+                    )}
+                    <tbody>
+                      {section.table.rows.map((row, rowIndex) => (
+                        <tr key={`${section.id}-tr-${rowIndex}`}>
+                          {row.map((cell, cellIndex) => (
+                            <td key={`${section.id}-td-${rowIndex}-${cellIndex}`}>
+                              {cell}
+                            </td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
 
               {section.items && section.items.length > 0 && (
                 <div className="resource-grid">
@@ -163,30 +220,58 @@ export default function ResourcePage({
                 <div className="status-list">
                   {section.statuses.map((svc) => (
                     <div className="status-row" key={svc.name}>
-                      <div className="status-row-main">
-                        <strong>{svc.name}</strong>
-                        <span>{svc.detail}</span>
-                      </div>
-                      <div className="status-row-meta">
-                        <span className="status-uptime">{svc.uptime}</span>
+                      <div className="status-row-top">
+                        <div className="status-row-main">
+                          <strong>{svc.name}</strong>
+                          <span>{svc.detail}</span>
+                        </div>
                         <span className="status-badge">
                           <i aria-hidden="true" />
                           {svc.state}
                         </span>
+                      </div>
+                      <div
+                        className="status-bars"
+                        aria-label={`${svc.name} 90-day uptime history`}
+                      >
+                        {Array.from({ length: 45 }).map((_, idx) => (
+                          <span key={idx} className="status-bar" />
+                        ))}
+                      </div>
+                      <div className="status-row-foot">
+                        <span>90 days ago</span>
+                        <span className="status-uptime">{svc.uptime}</span>
+                        <span>Today</span>
                       </div>
                     </div>
                   ))}
                 </div>
               )}
 
-              {section.code && (
-                <div className="resource-code">
-                  <div className="resource-code-head">
-                    <span>{section.code.label}</span>
+              {(section.codes || (section.code ? [section.code] : [])).map(
+                (snippet, index) => (
+                  <div
+                    className="resource-code"
+                    key={`${section.id}-code-${index}`}
+                  >
+                    <div className="resource-code-head">
+                      <span>{snippet.label}</span>
+                    </div>
+                    <pre>
+                      <code>{snippet.snippet}</code>
+                    </pre>
                   </div>
-                  <pre>
-                    <code>{section.code.snippet}</code>
-                  </pre>
+                )
+              )}
+
+              {section.faqs && section.faqs.length > 0 && (
+                <div className="resource-faq">
+                  {section.faqs.map((faq, index) => (
+                    <details key={`${section.id}-faq-${index}`}>
+                      <summary>{faq.q}</summary>
+                      <p>{faq.a}</p>
+                    </details>
+                  ))}
                 </div>
               )}
             </section>

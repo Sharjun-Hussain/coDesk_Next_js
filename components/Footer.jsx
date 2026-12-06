@@ -30,7 +30,10 @@ const COLUMNS = [
     links: [
       { label: "FAQ", href: "/faq" },
       { label: "Help centre", href: "/help" },
+      { label: "Tutorials", href: "/tutorials" },
       { label: "API documentation", href: "/docs" },
+      { label: "Webhooks", href: "/docs/webhooks" },
+      { label: "Apps", href: "/docs/apps" },
       { label: "Migration guide", href: "/migration" },
       { label: "System status", href: "/status" },
     ],

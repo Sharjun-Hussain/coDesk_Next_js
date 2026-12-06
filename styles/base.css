@@ -628,6 +628,28 @@ section[id] {
   color: var(--muted-2);
 }
 
+.route-transition {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.route-transition-layer {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+.route-transition-layer.is-accent {
+  background: var(--brand-gradient);
+}
+
+.route-transition-layer.is-dark {
+  background: var(--ink);
+}
+
 /* ---------------------------------------------------------
    Header
    --------------------------------------------------------- */

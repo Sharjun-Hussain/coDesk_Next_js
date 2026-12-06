@@ -633,12 +633,14 @@
 }
 
 .step-meta {
-  padding: 4px 8px;
+  padding: 4px 10px;
   border-radius: 999px;
-  background: var(--ink);
-  color: var(--accent);
+  border: 1px solid rgba(11, 13, 16, 0.14);
+  background: rgba(11, 13, 16, 0.05);
+  color: var(--ink);
   font-family: var(--font-mono);
-  font-size: 7.5px;
+  font-size: 10px;
+  font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   white-space: nowrap;
