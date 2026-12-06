@@ -1,0 +1,124 @@
+import Logo from "./Logo";
+import NewsletterForm from "./NewsletterForm";
+import { ArrowUpRight } from "./Icons";
+import { SITE } from "@/data/site";
+
+const COLUMNS = [
+  {
+    title: "Product",
+    links: [
+      { label: "Platform", href: "/#platform" },
+      { label: "Modules", href: "/#modules" },
+      { label: "Industries", href: "/#industries" },
+      { label: "Marketplace", href: "/#marketplace" },
+      { label: "Mobile apps", href: "/#mobile" },
+      { label: "Pricing", href: "/pricing" },
+    ],
+  },
+  {
+    title: "Company",
+    links: [
+      { label: "Why CoDesk", href: "/#why" },
+      { label: "Customers", href: "/#customers" },
+      { label: "Contact", href: `mailto:${SITE.email}` },
+      { label: "Careers", href: `mailto:${SITE.email}?subject=Careers%20at%20CoDesk` },
+      { label: "Partner program", href: "/partners" },
+    ],
+  },
+  {
+    title: "Resources",
+    links: [
+      { label: "FAQ", href: "/faq" },
+      { label: "Help centre", href: `mailto:${SITE.email}?subject=Support` },
+      { label: "API documentation", href: `mailto:${SITE.salesEmail}?subject=API%20docs` },
+      { label: "Migration guide", href: "/#launch" },
+      { label: "System status", href: `mailto:${SITE.email}?subject=System%20status` },
+    ],
+  },
+  {
+    title: "Legal",
+    links: [
+      { label: "Privacy policy", href: "/privacy" },
+      { label: "Terms of service", href: "/terms" },
+      { label: "Data processing", href: "/privacy#data" },
+      { label: "Security", href: "/privacy#security" },
+    ],
+  },
+];
+
+export default function Footer() {
+  return (
+    <footer className="footer">
+      <div className="container">
+        <div className="footer-top">
+          <div className="footer-brand">
+            <a href="#top" aria-label="CoDesk — back to top">
+              <Logo />
+            </a>
+            <p>
+              All-in-one cloud ERP for Sri Lankan SMEs and growing teams —
+              uniting POS, sales, inventory, CRM, HRM and accounting.
+            </p>
+            <span className="footer-status">
+              <i aria-hidden="true" /> All systems operational
+            </span>
+            <div className="footer-social">
+              <a href={SITE.social.linkedin} rel="noopener noreferrer" target="_blank">
+                LinkedIn
+              </a>
+              <a href={SITE.social.x} rel="noopener noreferrer" target="_blank">
+                X
+              </a>
+              <a href={SITE.social.youtube} rel="noopener noreferrer" target="_blank">
+                YouTube
+              </a>
+            </div>
+          </div>
+
+          <nav className="footer-columns" aria-label="Footer navigation">
+            {COLUMNS.map((column) => (
+              <div className="footer-column" key={column.title}>
+                <h3>{column.title}</h3>
+                <ul>
+                  {column.links.map((link) => (
+                    <li key={link.label}>
+                      <a href={link.href}>{link.label}</a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </nav>
+        </div>
+
+        <div className="footer-newsletter">
+          <div>
+            <span className="footer-newsletter-kicker">Field notes</span>
+            <h3>One useful idea for operators, every month.</h3>
+          </div>
+          <NewsletterForm />
+        </div>
+
+        <div className="footer-bottom">
+          <p>
+            © {new Date().getFullYear()} CoDesk. A product of {SITE.legalName}.
+            All rights reserved.
+          </p>
+          <div className="footer-bottom-links">
+            <a href="/privacy">Privacy</a>
+            <a href="/terms">Terms</a>
+            <a href="/privacy#cookies">Cookies</a>
+          </div>
+          <a className="footer-top-link" href="#top">
+            Back to top
+            <ArrowUpRight size={14} />
+          </a>
+        </div>
+      </div>
+
+      <div className="footer-wordmark" aria-hidden="true">
+        CODESK
+      </div>
+    </footer>
+  );
+}

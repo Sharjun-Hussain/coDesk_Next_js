@@ -1,0 +1,246 @@
+import Hero from "@/components/Hero";
+import LogoMarquee from "@/components/LogoMarquee";
+import Stats from "@/components/Stats";
+import Problem from "@/components/Problem";
+import Features from "@/components/Features";
+import Modules from "@/components/Modules";
+import ModuleCatalog from "@/components/ModuleCatalog";
+import Workflow from "@/components/Workflow";
+import MobileApps from "@/components/MobileApps";
+import Industries from "@/components/Industries";
+import Testimonials from "@/components/Testimonials";
+import Savings from "@/components/Savings";
+import Pricing from "@/components/Pricing";
+import FAQ from "@/components/FAQ";
+import FinalCTA from "@/components/FinalCTA";
+import { FAQS, INDUSTRIES, SITE } from "@/data/site";
+
+const softwareJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "CoDesk Cloud ERP",
+  applicationCategory: "BusinessApplication",
+  applicationSubCategory: "Cloud ERP, POS, Accounting, CRM & HRM",
+  operatingSystem: "Web, Android, Windows, macOS",
+  url: SITE.url,
+  description: SITE.description,
+  areaServed: {
+    "@type": "Country",
+    name: "Sri Lanka",
+  },
+  featureList: [
+    "Multi-branch retail POS and offline billing",
+    "Real-time inventory and warehouse management",
+    "CRM, sales pipelines and WhatsApp messaging",
+    "HRM, attendance, shifts and EPF/ETF payroll",
+    "Automated accounting and VAT-ready reports",
+    "Apps Marketplace: Shopify, WooCommerce, Daraz and custom e-commerce",
+    "CoDesk Sales mobile app",
+    "CoDesk DMS distributor management app",
+    "Real-time business reporting",
+  ],
+  offers: [
+    {
+      "@type": "Offer",
+      name: "Launch",
+      price: "7500",
+      priceCurrency: "LKR",
+      availability: "https://schema.org/InStock",
+      eligibleRegion: { "@type": "Country", name: "Sri Lanka" },
+      description: "For single-store retail & shops (1 branch, 3 users). Billed monthly.",
+      url: `${SITE.url}/#pricing`,
+    },
+    {
+      "@type": "Offer",
+      name: "Scale",
+      price: "16500",
+      priceCurrency: "LKR",
+      availability: "https://schema.org/InStock",
+      eligibleRegion: { "@type": "Country", name: "Sri Lanka" },
+      description: "For growing multi-branch SMEs (3 branches, 10 users, CRM, HRM & Accounting). Billed monthly.",
+      url: `${SITE.url}/#pricing`,
+    },
+    {
+      "@type": "Offer",
+      name: "Enterprise",
+      description: "Custom pricing for complex, high-volume operations.",
+      url: `${SITE.url}/#pricing`,
+    },
+  ],
+  publisher: { "@id": `${SITE.url}/#organization` },
+};
+
+const mobileAppsJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  itemListElement: [
+    {
+      "@type": "MobileApplication",
+      name: "CoDesk Sales",
+      applicationCategory: "BusinessApplication",
+      operatingSystem: "Android",
+      description:
+        "Take orders, check stock, collect payments and follow up with customers from the floor or the road.",
+      url: SITE.playStore.sales,
+      offers: {
+        "@type": "Offer",
+        price: "0",
+        priceCurrency: "USD",
+        description: "Free to download with a CoDesk subscription.",
+      },
+      publisher: { "@id": `${SITE.url}/#organization` },
+    },
+    {
+      "@type": "MobileApplication",
+      name: "CoDesk DMS",
+      applicationCategory: "BusinessApplication",
+      operatingSystem: "Android",
+      description:
+        "Distributor management: catalog, route sales, shop orders, credit ledgers, invoices and deliveries.",
+      url: SITE.playStore.distributor,
+      offers: {
+        "@type": "Offer",
+        price: "0",
+        priceCurrency: "USD",
+        description: "Free to download with a CoDesk subscription.",
+      },
+      publisher: { "@id": `${SITE.url}/#organization` },
+    },
+  ],
+};
+
+const industriesJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "Industries supported by CoDesk ERP",
+  description:
+    "CoDesk supports pharmacy, manufacturing, distribution, retail, e-commerce and wholesale operations with one connected ERP.",
+  itemListElement: INDUSTRIES.map((industry, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    name: industry.name,
+    description: industry.body,
+  })),
+};
+
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: FAQS.map((faq) => ({
+    "@type": "Question",
+    name: faq.q,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: faq.a,
+    },
+  })),
+};
+
+const breadcrumbJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: "CoDesk Cloud ERP",
+      item: SITE.url,
+    },
+  ],
+};
+
+const siteNavJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  itemListElement: [
+    {
+      "@type": "SiteNavigationElement",
+      position: 1,
+      name: "Platform",
+      description: "Sales & POS, CRM, HRM & Payroll, Accounting, and Apps Marketplace.",
+      url: `${SITE.url}/#platform`,
+    },
+    {
+      "@type": "SiteNavigationElement",
+      position: 2,
+      name: "Modules",
+      description: "POS, CRM pipelines, attendance & EPF/ETF payroll, and double-entry books.",
+      url: `${SITE.url}/#modules`,
+    },
+    {
+      "@type": "SiteNavigationElement",
+      position: 3,
+      name: "Mobile Apps",
+      description: "CoDesk Sales and CoDesk DMS Android apps for field sales & distributors.",
+      url: `${SITE.url}/#mobile`,
+    },
+    {
+      "@type": "SiteNavigationElement",
+      position: 4,
+      name: "Pricing",
+      description: "Simple LKR plans starting from Rs 6,000/month with zero hidden fees.",
+      url: `${SITE.url}/pricing`,
+    },
+    {
+      "@type": "SiteNavigationElement",
+      position: 5,
+      name: "Partner Program",
+      description: "Earn recurring commissions as a CoDesk referral or reseller partner in Sri Lanka.",
+      url: `${SITE.url}/partners`,
+    },
+    {
+      "@type": "SiteNavigationElement",
+      position: 6,
+      name: "FAQ",
+      description: "Answers on migration, offline POS, VAT, EPF/ETF and Sri Lankan support.",
+      url: `${SITE.url}/faq`,
+    },
+  ],
+};
+
+export default function Home() {
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(siteNavJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(industriesJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(mobileAppsJsonLd) }}
+      />
+
+      <Hero />
+      <LogoMarquee />
+      <Stats />
+      <Problem />
+      <Features />
+      <Modules />
+      <ModuleCatalog />
+      <Workflow />
+      <MobileApps />
+      <Industries />
+      <Testimonials />
+      <Savings />
+      <Pricing />
+      <FAQ />
+      <FinalCTA />
+    </>
+  );
+}

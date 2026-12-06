@@ -1,0 +1,866 @@
+{
+  "base": "http://localhost:3000",
+  "pages": [
+    {
+      "viewport": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 900
+      },
+      "metrics": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "innerWidth": 1440,
+        "docHeight": 13731,
+        "overflowX": false,
+        "wide": [
+          {
+            "tag": "DIV",
+            "cls": "hero-glow hero-glow-a",
+            "left": 880,
+            "right": 1560,
+            "w": 680
+          },
+          {
+            "tag": "DIV",
+            "cls": "hero-glow hero-glow-b",
+            "left": -220,
+            "right": 300,
+            "w": 520
+          },
+          {
+            "tag": "DIV",
+            "cls": "marquee-track",
+            "left": 0,
+            "right": 3901,
+            "w": 3901
+          },
+          {
+            "tag": "SPAN",
+            "cls": "marquee-item",
+            "left": 1284,
+            "right": 1507,
+            "w": 222
+          },
+          {
+            "tag": "SPAN",
+            "cls": "marquee-item",
+            "left": 1507,
+            "right": 1720,
+            "w": 213
+          },
+          {
+            "tag": "SPAN",
+            "cls": "marquee-star",
+            "left": 1507,
+            "right": 1515,
+            "w": 8
+          },
+          {
+            "tag": "SPAN",
+            "cls": "marquee-item",
+            "left": 1720,
+            "right": 1950,
+            "w": 231
+          },
+          {
+            "tag": "SPAN",
+            "cls": "marquee-star",
+            "left": 1720,
+            "right": 1728,
+            "w": 8
+          },
+          {
+            "tag": "SPAN",
+            "cls": "marquee-item",
+            "left": 1950,
+            "right": 2250,
+            "w": 300
+          },
+          {
+            "tag": "SPAN",
+            "cls": "marquee-star",
+            "left": 1950,
+            "right": 1959,
+            "w": 8
+          },
+          {
+            "tag": "SPAN",
+            "cls": "marquee-item",
+            "left": 2250,
+            "right": 2442,
+            "w": 192
+          },
+          {
+            "tag": "SPAN",
+            "cls": "marquee-star",
+            "left": 2250,
+            "right": 2258,
+            "w": 8
+          }
+        ],
+        "sections": [
+          {
+            "id": "top",
+            "top": 0,
+            "height": 900
+          },
+          {
+            "id": "why",
+            "top": 1216,
+            "height": 1221
+          },
+          {
+            "id": "platform",
+            "top": 2437,
+            "height": 1895
+          },
+          {
+            "id": "modules",
+            "top": 4332,
+            "height": 900
+          },
+          {
+            "id": "launch",
+            "top": 5232,
+            "height": 1061
+          },
+          {
+            "id": "mobile",
+            "top": 6293,
+            "height": 2060
+          },
+          {
+            "id": "customers",
+            "top": 8353,
+            "height": 924
+          },
+          {
+            "id": "roi",
+            "top": 9277,
+            "height": 901
+          },
+          {
+            "id": "pricing",
+            "top": 10178,
+            "height": 1140
+          },
+          {
+            "id": "faq",
+            "top": 11318,
+            "height": 960
+          },
+          {
+            "id": "demo",
+            "top": 12277,
+            "height": 747
+          }
+        ]
+      },
+      "consoleErrors": [],
+      "shots": [
+        {
+          "id": "top",
+          "scrollTo": 0,
+          "file": "qa\\shots\\desktop-top.png"
+        },
+        {
+          "id": "why",
+          "scrollTo": 1206,
+          "file": "qa\\shots\\desktop-why.png"
+        },
+        {
+          "id": "platform",
+          "scrollTo": 2427,
+          "file": "qa\\shots\\desktop-platform.png"
+        },
+        {
+          "id": "modules",
+          "scrollTo": 4322,
+          "file": "qa\\shots\\desktop-modules.png"
+        },
+        {
+          "id": "launch",
+          "scrollTo": 5222,
+          "file": "qa\\shots\\desktop-launch.png"
+        },
+        {
+          "id": "mobile",
+          "scrollTo": 6283,
+          "file": "qa\\shots\\desktop-mobile.png"
+        },
+        {
+          "id": "customers",
+          "scrollTo": 8343,
+          "file": "qa\\shots\\desktop-customers.png"
+        },
+        {
+          "id": "roi",
+          "scrollTo": 9219,
+          "file": "qa\\shots\\desktop-roi.png"
+        },
+        {
+          "id": "pricing",
+          "scrollTo": 10120,
+          "file": "qa\\shots\\desktop-pricing.png"
+        },
+        {
+          "id": "faq",
+          "scrollTo": 11260,
+          "file": "qa\\shots\\desktop-faq.png"
+        },
+        {
+          "id": "demo",
+          "scrollTo": 12220,
+          "file": "qa\\shots\\desktop-demo.png"
+        }
+      ]
+    },
+    {
+      "viewport": {
+        "name": "laptop",
+        "width": 1366,
+        "height": 768
+      },
+      "metrics": {
+        "scrollWidth": 1366,
+        "clientWidth": 1366,
+        "innerWidth": 1366,
+        "docHeight": 13355,
+        "overflowX": false,
+        "wide": [
+          {
+            "tag": "DIV",
+            "cls": "hero-glow hero-glow-a",
+            "left": 806,
+            "right": 1486,
+            "w": 680
+          },
+          {
+            "tag": "DIV",
+            "cls": "hero-glow hero-glow-b",
+            "left": -220,
+            "right": 300,
+            "w": 520
+          },
+          {
+            "tag": "DIV",
+            "cls": "marquee-track",
+            "left": 0,
+            "right": 3764,
+            "w": 3764
+          },
+          {
+            "tag": "SPAN",
+            "cls": "marquee-item",
+            "left": 1238,
+            "right": 1453,
+            "w": 215
+          },
+          {
+            "tag": "SPAN",
+            "cls": "marquee-item",
+            "left": 1453,
+            "right": 1659,
+            "w": 206
+          },
+          {
+            "tag": "SPAN",
+            "cls": "marquee-star",
+            "left": 1453,
+            "right": 1462,
+            "w": 8
+          },
+          {
+            "tag": "SPAN",
+            "cls": "marquee-item",
+            "left": 1659,
+            "right": 1882,
+            "w": 223
+          },
+          {
+            "tag": "SPAN",
+            "cls": "marquee-star",
+            "left": 1659,
+            "right": 1668,
+            "w": 8
+          },
+          {
+            "tag": "SPAN",
+            "cls": "marquee-item",
+            "left": 1882,
+            "right": 2170,
+            "w": 289
+          },
+          {
+            "tag": "SPAN",
+            "cls": "marquee-star",
+            "left": 1882,
+            "right": 1890,
+            "w": 8
+          },
+          {
+            "tag": "SPAN",
+            "cls": "marquee-item",
+            "left": 2170,
+            "right": 2356,
+            "w": 186
+          },
+          {
+            "tag": "SPAN",
+            "cls": "marquee-star",
+            "left": 2170,
+            "right": 2179,
+            "w": 8
+          }
+        ],
+        "sections": [
+          {
+            "id": "top",
+            "top": 0,
+            "height": 768
+          },
+          {
+            "id": "why",
+            "top": 1080,
+            "height": 1201
+          },
+          {
+            "id": "platform",
+            "top": 2281,
+            "height": 1863
+          },
+          {
+            "id": "modules",
+            "top": 4143,
+            "height": 865
+          },
+          {
+            "id": "launch",
+            "top": 5008,
+            "height": 1040
+          },
+          {
+            "id": "mobile",
+            "top": 6048,
+            "height": 2034
+          },
+          {
+            "id": "customers",
+            "top": 8081,
+            "height": 896
+          },
+          {
+            "id": "roi",
+            "top": 8977,
+            "height": 886
+          },
+          {
+            "id": "pricing",
+            "top": 9863,
+            "height": 1118
+          },
+          {
+            "id": "faq",
+            "top": 10981,
+            "height": 945
+          },
+          {
+            "id": "demo",
+            "top": 11925,
+            "height": 731
+          }
+        ]
+      },
+      "consoleErrors": [],
+      "shots": [
+        {
+          "id": "top",
+          "scrollTo": 0,
+          "file": "qa\\shots\\laptop-top.png"
+        },
+        {
+          "id": "why",
+          "scrollTo": 1070,
+          "file": "qa\\shots\\laptop-why.png"
+        },
+        {
+          "id": "platform",
+          "scrollTo": 2271,
+          "file": "qa\\shots\\laptop-platform.png"
+        },
+        {
+          "id": "modules",
+          "scrollTo": 4133,
+          "file": "qa\\shots\\laptop-modules.png"
+        },
+        {
+          "id": "launch",
+          "scrollTo": 4998,
+          "file": "qa\\shots\\laptop-launch.png"
+        },
+        {
+          "id": "mobile",
+          "scrollTo": 6038,
+          "file": "qa\\shots\\laptop-mobile.png"
+        },
+        {
+          "id": "customers",
+          "scrollTo": 8071,
+          "file": "qa\\shots\\laptop-customers.png"
+        },
+        {
+          "id": "roi",
+          "scrollTo": 8920,
+          "file": "qa\\shots\\laptop-roi.png"
+        },
+        {
+          "id": "pricing",
+          "scrollTo": 9806,
+          "file": "qa\\shots\\laptop-pricing.png"
+        },
+        {
+          "id": "faq",
+          "scrollTo": 10924,
+          "file": "qa\\shots\\laptop-faq.png"
+        },
+        {
+          "id": "demo",
+          "scrollTo": 11869,
+          "file": "qa\\shots\\laptop-demo.png"
+        }
+      ]
+    },
+    {
+      "viewport": {
+        "name": "tablet",
+        "width": 834,
+        "height": 1112
+      },
+      "metrics": {
+        "scrollWidth": 834,
+        "clientWidth": 834,
+        "innerWidth": 834,
+        "docHeight": 18092,
+        "overflowX": false,
+        "wide": [
+          {
+            "tag": "DIV",
+            "cls": "hero-glow hero-glow-a",
+            "left": 274,
+            "right": 954,
+            "w": 680
+          },
+          {
+            "tag": "DIV",
+            "cls": "hero-glow hero-glow-b",
+            "left": -220,
+            "right": 300,
+            "w": 520
+          },
+          {
+            "tag": "DIV",
+            "cls": "marquee-track",
+            "left": 0,
+            "right": 3187,
+            "w": 3187
+          },
+          {
+            "tag": "SPAN",
+            "cls": "marquee-item",
+            "left": 832,
+            "right": 1044,
+            "w": 212
+          },
+          {
+            "tag": "SPAN",
+            "cls": "marquee-star",
+            "left": 832,
+            "right": 841,
+            "w": 8
+          },
+          {
+            "tag": "SPAN",
+            "cls": "marquee-item",
+            "left": 1044,
+            "right": 1228,
+            "w": 183
+          },
+          {
+            "tag": "SPAN",
+            "cls": "marquee-star",
+            "left": 1044,
+            "right": 1053,
+            "w": 8
+          },
+          {
+            "tag": "SPAN",
+            "cls": "marquee-item",
+            "left": 1228,
+            "right": 1404,
+            "w": 177
+          },
+          {
+            "tag": "SPAN",
+            "cls": "marquee-star",
+            "left": 1228,
+            "right": 1236,
+            "w": 8
+          },
+          {
+            "tag": "SPAN",
+            "cls": "marquee-item",
+            "left": 1404,
+            "right": 1594,
+            "w": 189
+          },
+          {
+            "tag": "SPAN",
+            "cls": "marquee-star",
+            "left": 1404,
+            "right": 1413,
+            "w": 8
+          },
+          {
+            "tag": "SPAN",
+            "cls": "marquee-item",
+            "left": 1594,
+            "right": 1834,
+            "w": 241
+          }
+        ],
+        "sections": [
+          {
+            "id": "top",
+            "top": 0,
+            "height": 1285
+          },
+          {
+            "id": "why",
+            "top": 1744,
+            "height": 1416
+          },
+          {
+            "id": "platform",
+            "top": 3159,
+            "height": 2547
+          },
+          {
+            "id": "modules",
+            "top": 5707,
+            "height": 1162
+          },
+          {
+            "id": "launch",
+            "top": 6868,
+            "height": 1416
+          },
+          {
+            "id": "mobile",
+            "top": 8285,
+            "height": 2899
+          },
+          {
+            "id": "customers",
+            "top": 11183,
+            "height": 799
+          },
+          {
+            "id": "roi",
+            "top": 11982,
+            "height": 1127
+          },
+          {
+            "id": "pricing",
+            "top": 13109,
+            "height": 2116
+          },
+          {
+            "id": "faq",
+            "top": 15226,
+            "height": 1203
+          },
+          {
+            "id": "demo",
+            "top": 16429,
+            "height": 571
+          }
+        ]
+      },
+      "consoleErrors": [],
+      "shots": [
+        {
+          "id": "top",
+          "scrollTo": 0,
+          "file": "qa\\shots\\tablet-top.png"
+        },
+        {
+          "id": "why",
+          "scrollTo": 1734,
+          "file": "qa\\shots\\tablet-why.png"
+        },
+        {
+          "id": "platform",
+          "scrollTo": 3149,
+          "file": "qa\\shots\\tablet-platform.png"
+        },
+        {
+          "id": "modules",
+          "scrollTo": 5697,
+          "file": "qa\\shots\\tablet-modules.png"
+        },
+        {
+          "id": "launch",
+          "scrollTo": 6858,
+          "file": "qa\\shots\\tablet-launch.png"
+        },
+        {
+          "id": "mobile",
+          "scrollTo": 8275,
+          "file": "qa\\shots\\tablet-mobile.png"
+        },
+        {
+          "id": "customers",
+          "scrollTo": 11173,
+          "file": "qa\\shots\\tablet-customers.png"
+        },
+        {
+          "id": "roi",
+          "scrollTo": 11943,
+          "file": "qa\\shots\\tablet-roi.png"
+        },
+        {
+          "id": "pricing",
+          "scrollTo": 13071,
+          "file": "qa\\shots\\tablet-pricing.png"
+        },
+        {
+          "id": "faq",
+          "scrollTo": 15187,
+          "file": "qa\\shots\\tablet-faq.png"
+        },
+        {
+          "id": "demo",
+          "scrollTo": 16390,
+          "file": "qa\\shots\\tablet-demo.png"
+        }
+      ]
+    },
+    {
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "metrics": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "innerWidth": 390,
+        "docHeight": 20229,
+        "overflowX": false,
+        "wide": [
+          {
+            "tag": "DIV",
+            "cls": "hero-glow hero-glow-a",
+            "left": -170,
+            "right": 510,
+            "w": 680
+          },
+          {
+            "tag": "DIV",
+            "cls": "hero-glow hero-glow-b",
+            "left": -220,
+            "right": 300,
+            "w": 520
+          },
+          {
+            "tag": "DIV",
+            "cls": "marquee-track",
+            "left": 0,
+            "right": 3187,
+            "w": 3187
+          },
+          {
+            "tag": "SPAN",
+            "cls": "marquee-item",
+            "left": 241,
+            "right": 401,
+            "w": 161
+          },
+          {
+            "tag": "SPAN",
+            "cls": "marquee-item",
+            "left": 401,
+            "right": 646,
+            "w": 244
+          },
+          {
+            "tag": "SPAN",
+            "cls": "marquee-star",
+            "left": 401,
+            "right": 410,
+            "w": 8
+          },
+          {
+            "tag": "SPAN",
+            "cls": "marquee-item",
+            "left": 646,
+            "right": 832,
+            "w": 187
+          },
+          {
+            "tag": "SPAN",
+            "cls": "marquee-star",
+            "left": 646,
+            "right": 654,
+            "w": 8
+          },
+          {
+            "tag": "SPAN",
+            "cls": "marquee-item",
+            "left": 832,
+            "right": 1044,
+            "w": 212
+          },
+          {
+            "tag": "SPAN",
+            "cls": "marquee-star",
+            "left": 832,
+            "right": 841,
+            "w": 8
+          },
+          {
+            "tag": "SPAN",
+            "cls": "marquee-item",
+            "left": 1044,
+            "right": 1228,
+            "w": 183
+          },
+          {
+            "tag": "SPAN",
+            "cls": "marquee-star",
+            "left": 1044,
+            "right": 1053,
+            "w": 8
+          }
+        ],
+        "sections": [
+          {
+            "id": "top",
+            "top": 0,
+            "height": 1252
+          },
+          {
+            "id": "why",
+            "top": 1908,
+            "height": 1571
+          },
+          {
+            "id": "platform",
+            "top": 3480,
+            "height": 3282
+          },
+          {
+            "id": "modules",
+            "top": 6761,
+            "height": 1171
+          },
+          {
+            "id": "launch",
+            "top": 7933,
+            "height": 1811
+          },
+          {
+            "id": "mobile",
+            "top": 9743,
+            "height": 2892
+          },
+          {
+            "id": "customers",
+            "top": 12635,
+            "height": 823
+          },
+          {
+            "id": "roi",
+            "top": 13458,
+            "height": 1263
+          },
+          {
+            "id": "pricing",
+            "top": 14721,
+            "height": 2121
+          },
+          {
+            "id": "faq",
+            "top": 16842,
+            "height": 1218
+          },
+          {
+            "id": "demo",
+            "top": 18060,
+            "height": 656
+          }
+        ]
+      },
+      "consoleErrors": [],
+      "shots": [
+        {
+          "id": "top",
+          "scrollTo": 0,
+          "file": "qa\\shots\\mobile-top.png"
+        },
+        {
+          "id": "why",
+          "scrollTo": 1898,
+          "file": "qa\\shots\\mobile-why.png"
+        },
+        {
+          "id": "platform",
+          "scrollTo": 3470,
+          "file": "qa\\shots\\mobile-platform.png"
+        },
+        {
+          "id": "modules",
+          "scrollTo": 6751,
+          "file": "qa\\shots\\mobile-modules.png"
+        },
+        {
+          "id": "launch",
+          "scrollTo": 7923,
+          "file": "qa\\shots\\mobile-launch.png"
+        },
+        {
+          "id": "mobile",
+          "scrollTo": 9733,
+          "file": "qa\\shots\\mobile-mobile.png"
+        },
+        {
+          "id": "customers",
+          "scrollTo": 12625,
+          "file": "qa\\shots\\mobile-customers.png"
+        },
+        {
+          "id": "roi",
+          "scrollTo": 13395,
+          "file": "qa\\shots\\mobile-roi.png"
+        },
+        {
+          "id": "pricing",
+          "scrollTo": 14658,
+          "file": "qa\\shots\\mobile-pricing.png"
+        },
+        {
+          "id": "faq",
+          "scrollTo": 16779,
+          "file": "qa\\shots\\mobile-faq.png"
+        },
+        {
+          "id": "demo",
+          "scrollTo": 17997,
+          "file": "qa\\shots\\mobile-demo.png"
+        }
+      ]
+    }
+  ],
+  "errors": []
+}
