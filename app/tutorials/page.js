@@ -4,19 +4,16 @@ import { SITE } from "@/data/site";
 export const metadata = {
   title: "Tutorials",
   description:
-    "Every CoDesk workflow, organized in 7 tracks: catalogue, sales & POS, purchasing & inventory, manufacturing, accounting, people & access, and growth & data. Guided in-app walkthroughs — screenshots and video coming per tutorial.",
+    "Every CoDesk workflow, organized in 7 tracks: catalogue, sales & POS, purchasing & inventory, manufacturing, accounting, people & access, and growth & data. 31 guided in-app walkthroughs.",
   alternates: { canonical: "/tutorials" },
 };
-
-
-const soon = (title, detail) => ({ tag: "Coming soon", title, detail });
 
 const sections = [
   {
     id: "start",
     title: "Start here",
     body: [
-      "Every CoDesk workflow, written as a walkthrough of the actual screens — the same sequence our onboarding team runs with you. 31 tutorials across 7 tracks; published ones are linked, the rest are on the way (tagged Coming soon).",
+      "Every CoDesk workflow, written as a walkthrough of the actual screens — the same sequence our onboarding team runs with you. 31 walkthroughs across 7 tracks, all published.",
       "Tutorials assume a fresh workspace with at least one branch and one administrator account. Mid-migration? Do the Migration Guide first so your opening balances are in place.",
     ],
     items: [
@@ -33,13 +30,6 @@ const sections = [
         detail:
           "Shifts, barcode billing, split payments, holds, quotations, invoices, sales returns and exchange slips.",
         href: "/tutorials/sales-pos",
-      },
-      {
-        tag: "Hardware",
-        title: "Hardware & multiple printers",
-        detail:
-          "QZ Tray, 80mm/58mm thermal printers (Xprinter, SAM4S), KOT routing, barcode scanners and cash drawers.",
-        href: "/tutorials/hardware-printers",
       },
       {
         tag: "Tutorial 06",
@@ -61,37 +51,46 @@ const sections = [
     id: "track-a",
     title: "Track A · Catalogue & products",
     body: [
-      "Build the structure first, then the products, then the pricing. Six tutorials covering everything a catalogue needs before the first sale.",
+      "Build the structure first, then the products, then the pricing.",
     ],
     items: [
       {
-        tag: "A1 · Published",
+        tag: "A1",
         title: "Create a product",
         detail:
           "The product form end to end: variants, pricing, opening stock, barcodes and import.",
         href: "/tutorials/create-product",
       },
       {
-        tag: "A2 · Published",
+        tag: "A2",
         title: "Product masters: categories, brands, units & attributes",
         detail:
           "The six masters behind every product — main/sub categories, brands, units vs measurement units, containers, attributes — and the order to create them.",
         href: "/tutorials/masters",
       },
-      soon(
-        "Pricing & price revisions",
-        "Cost, selling and wholesale prices with audit-safe history and POS pricing modes.",
-      ),
-      soon(
-        "Barcodes & labels",
-        "Barcode settings, label designer, scanner setup and barcode lookup at the POS.",
-      ),
-      soon(
-        "Serials, IMEI & warranty",
-        "Serial tracking rules, warranty types and claim handling.",
-      ),
       {
-        tag: "A6 · Published",
+        tag: "A3",
+        title: "Pricing & price revisions",
+        detail:
+          "Cost, retail and wholesale prices with the audited revision flow, plus wholesale mode and batch pricing at the POS.",
+        href: "/tutorials/pricing",
+      },
+      {
+        tag: "A4",
+        title: "Barcodes & labels",
+        detail:
+          "Unique codes per variant, the label designer (sizes, fields, printed history), scanner setup and scan-to-bill.",
+        href: "/tutorials/barcodes",
+      },
+      {
+        tag: "A5",
+        title: "Serials, IMEI & warranty",
+        detail:
+          "Unit identity: serial capture at GRN, lock-protected claims at the POS, warranty types and stamping chain, after-sales lookup.",
+        href: "/tutorials/serials-warranty",
+      },
+      {
+        tag: "A6",
         title: "Batch & expiry management (FEFO)",
         detail:
           "Capture at GRN, first-expiry-first-out selling, the daily watcher's four states (normal → warning → critical → expired) and what to do with expired stock.",
@@ -107,45 +106,67 @@ const sections = [
     ],
     items: [
       {
-        tag: "B1 · Published",
+        tag: "B1",
         title: "Sell at the POS",
         detail:
           "Shifts, barcode billing, split payments, holds, quotations, invoices, returns and exchange slips.",
         href: "/tutorials/sales-pos",
       },
       {
-        tag: "B2 · Published",
+        tag: "B2",
         title: "POS layouts & terminal setup",
         detail:
           "Modern Desktop, Classic Industrial, Retail, Odoo and Shopify styles — plus restaurant/manufacturing pages, cart columns, touch UI and hardware tabs.",
         href: "/tutorials/pos-layouts",
       },
-      soon(
-        "Payments, tenders & offline mode",
-        "Eight tender methods, split payments, the offline queue and how sync settles.",
-      ),
-      soon(
-        "Receipts & invoice templates",
-        "Thermal 58/80mm receipts and A4 invoice templates (professional/basic/modern/classic).",
-      ),
-      soon(
-        "Promotions, coupons & loyalty",
-        "Promotion types and scopes, coupon limits, loyalty earn and redeem.",
-      ),
-      soon(
-        "B2B sales lineage",
-        "Quotation → sales order → delivery note → invoice → payment, with PDFs at each step.",
-      ),
-      soon(
-        "Returns, exchanges & exchange slips",
-        "Sales returns, exchange slip policy and expiry, settlement options.",
-      ),
       {
-        tag: "B8 · Published",
+        tag: "B3",
+        title: "Payments, tenders & offline mode",
+        detail:
+          "Seven tender methods, split bills, credit and exchange-slip tenders, and the offline queue that syncs every sale exactly once.",
+        href: "/tutorials/payments-offline",
+      },
+      {
+        tag: "B4",
+        title: "Receipts & invoice templates",
+        detail:
+          "Thermal receipt styles (58mm, raw ESC/POS 80/58) and the four A4 invoice templates — with the test-print routine.",
+        href: "/tutorials/receipts",
+      },
+      {
+        tag: "B5",
+        title: "Promotions, coupons & loyalty",
+        detail:
+          "Seven promotion types, targeting by scope/schedule/channel, coupons with usage guards, and loyalty points that return honestly.",
+        href: "/tutorials/promotions",
+      },
+      {
+        tag: "B6",
+        title: "B2B sales lineage",
+        detail:
+          "Quotation → sales order → delivery note → invoice → payment, what each conversion posts, and the PDFs along the way.",
+        href: "/tutorials/b2b-sales",
+      },
+      {
+        tag: "B7",
+        title: "Returns, exchanges & exchange slips",
+        detail:
+          "Returns that restore stock and reverse revenue, slips within the policy window, and the exchange counter settings.",
+        href: "/tutorials/returns-exchanges",
+      },
+      {
+        tag: "B8",
         title: "Dining, KOT & kitchen display",
         detail:
           "Areas and tables, sending kitchen order tickets, the pending → preparing → ready → served flow on the KDS, waiter app and table settlement.",
         href: "/tutorials/kot-dining",
+      },
+      {
+        tag: "B9",
+        title: "Hardware & printers setup",
+        detail:
+          "QZ Tray for silent thermal printing, printer selection and test prints, cash-drawer kick, scanners, serial scales and the VFD customer display.",
+        href: "/tutorials/hardware-printers",
       },
     ],
   },
@@ -155,23 +176,26 @@ const sections = [
     body: ["Buy it, receive it, move it, count it."],
     items: [
       {
-        tag: "C1 · Published",
+        tag: "C1",
         title: "Purchases, GRN & purchase returns",
         detail:
           "Supplier master → purchase order → goods received note → paying the supplier → returning damaged goods with credit.",
         href: "/tutorials/purchases",
       },
       {
-        tag: "C2 · Published",
+        tag: "C2",
         title: "Inventory: transfers & adjustments",
         detail:
           "Branch transfers, stock adjustments, batch/expiry metadata, low-stock thresholds and reorder alerts.",
         href: "/tutorials/inventory",
       },
-      soon(
-        "Stock alerts & inventory reports",
-        "Low-stock watcher, insights, valuation, movement matrix and reorder → draft PO.",
-      ),
+      {
+        tag: "C3",
+        title: "Stock alerts & inventory reports",
+        detail:
+          "Per-variant and global thresholds, the daily 08:30 low-stock digest, and the seven inventory reports with a weekly rhythm.",
+        href: "/tutorials/stock-alerts",
+      },
     ],
   },
   {
@@ -180,23 +204,26 @@ const sections = [
     body: ["Plan the recipe, run the batch, account for what was lost."],
     items: [
       {
-        tag: "D1 · Published",
+        tag: "D1",
         title: "Recipes (BOM) setup",
         detail:
           "Finished good → raw materials, quantities, units, waste percentage and how the cost roll-up is calculated.",
         href: "/tutorials/recipes",
       },
       {
-        tag: "D2 · Published",
+        tag: "D2",
         title: "Production orders: plan, complete & cost a run",
         detail:
           "Plan against a recipe, complete with FIFO raw-material deduction, finished-good batch costing, wastage recording and the manufacturing reports.",
         href: "/tutorials/production-orders",
       },
-      soon(
-        "Wastage & production reports",
-        "Recording loss with reasons, manufacturing summary, raw-material usage and distribution reports.",
-      ),
+      {
+        tag: "D3",
+        title: "Wastage & production reports",
+        detail:
+          "Record loss with a mandatory reason (FIFO deduct, three types), reconcile it against recipes, and read the manufacturing reports.",
+        href: "/tutorials/wastage-reports",
+      },
     ],
   },
   {
@@ -207,34 +234,40 @@ const sections = [
     ],
     items: [
       {
-        tag: "E1 · Published",
+        tag: "E1",
         title: "Accounting: journals & close",
         detail:
           "How every transaction posts itself, manual journals, period lock, fiscal year close and the core reports.",
         href: "/tutorials/accounting",
       },
       {
-        tag: "E2 · Published",
+        tag: "E2",
         title: "Chart of accounts & accounting settings",
         detail:
           "Ensure the chart, map the seven account roles, fiscal year presets (31 Mar / 31 Dec / 30 Jun / 30 Sep), quarters, strict lock and voucher rules.",
         href: "/tutorials/chart-of-accounts",
       },
       {
-        tag: "E3 · Published",
+        tag: "E3",
         title: "Payments, bills & aging (AR/AP)",
         detail:
           "Record and allocate payments, reverse mistakes safely, read party statements, and work the five aging buckets across AR, AP and distributors.",
         href: "/tutorials/payments-aging",
       },
-      soon(
-        "Expenses & cheques",
-        "Expense claims and the cheque lifecycle: issue, clear, bounce, void.",
-      ),
-      soon(
-        "Financial reports & auto-posting map",
-        "Trial balance, P&L, balance sheet, ledger, parity — plus which business event posts what.",
-      ),
+      {
+        tag: "E4",
+        title: "Expenses & cheques",
+        detail:
+          "Expense categories and claims with receipt attachments, plus the cheque lifecycle — pending, cleared, bounced, cancelled — and what each transition posts.",
+        href: "/tutorials/expenses-cheques",
+      },
+      {
+        tag: "E5",
+        title: "Financial reports & auto-posting map",
+        detail:
+          "Trial balance, P&L, balance sheet, ledger and parity check — plus the map of which business event posts what, and why it never posts twice.",
+        href: "/tutorials/financial-reports",
+      },
     ],
   },
   {
@@ -243,14 +276,14 @@ const sections = [
     body: ["Who can do what, and how the team is managed."],
     items: [
       {
-        tag: "F1 · Published",
+        tag: "F1",
         title: "Roles & permissions",
         detail:
           "How permission keys work, the fallback rules, module gates, branch scoping and how to build a least-privilege role.",
         href: "/tutorials/permissions",
       },
       {
-        tag: "F2 · Published",
+        tag: "F2",
         title: "HRM & payroll",
         detail:
           "Employees, attendance, shifts, leave, salary runs and EPF/ETF-ready payslips.",
@@ -264,18 +297,21 @@ const sections = [
     body: ["Sell more, connect more, move in."],
     items: [
       {
-        tag: "G1 · Published",
+        tag: "G1",
         title: "CRM: leads to won deals",
         detail:
           "Leads, pipelines, quotations, automations and outbound webhooks that push events to your systems.",
         href: "/tutorials/crm",
       },
-      soon(
-        "Apps & integrations setup",
-        "Install and configure Shopify, WooCommerce, Daraz, WhatsApp and more from inside the app.",
-      ),
       {
-        tag: "G3 · Published",
+        tag: "G2",
+        title: "Apps & integrations setup",
+        detail:
+          "Toggle capabilities in the module catalog and connect Shopify, WooCommerce, Daraz and custom e-commerce — one shared stock across all channels.",
+        href: "/tutorials/apps",
+      },
+      {
+        tag: "G3",
         title: "Migration guide",
         detail:
           "Templates & mapping, validation, opening balances, cutover checklist and your first week.",
@@ -324,28 +360,27 @@ const sections = [
 
 export default function TutorialsPage() {
   return (
-    <>
-            <TutorialPage name="Tutorials"
-        eyebrow="Resources · Learn"
-        title="Tutorials"
-        metaLabel="31 walkthroughs · 7 tracks · In-app, step by step"
-        intro="Every CoDesk workflow as a guided walkthrough of the real screens — catalogue, sales & POS, purchasing, manufacturing, accounting, people and growth. Published tutorials are linked; the rest are coming soon, in order."
-        heroActions={[
-          { label: "Start with products", href: "/tutorials/create-product", primary: true },
-          { label: "Help Centre", href: "/help" },
-          { label: "Migration guide", href: "/migration" },
-        ]}
-        sections={sections}
-        contactTitle="Want this done with you?"
-        contactBody={
-          <>
-            Our onboarding team walks Colombo businesses through every tutorial
-            live — email{" "}
-            <a href={`mailto:${SITE.salesEmail}`}>{SITE.salesEmail}</a> to book
-            a session.
-          </>
-        }
-      />
-    </>
+    <TutorialPage
+      name="Tutorials"
+      eyebrow="Resources · Learn"
+      title="Tutorials"
+      metaLabel="31 walkthroughs · 7 tracks · In-app, step by step"
+      intro="Every CoDesk workflow as a guided walkthrough of the real screens — catalogue, sales & POS, purchasing, manufacturing, accounting, people and growth. All 31 published; pick your track."
+      heroActions={[
+        { label: "Start with products", href: "/tutorials/create-product", primary: true },
+        { label: "Help Centre", href: "/help" },
+        { label: "Migration guide", href: "/migration" },
+      ]}
+      sections={sections}
+      contactTitle="Want this done with you?"
+      contactBody={
+        <>
+          Our onboarding team walks Colombo businesses through every tutorial
+          live — email{" "}
+          <a href={`mailto:${SITE.salesEmail}`}>{SITE.salesEmail}</a> to book
+          a session.
+        </>
+      }
+    />
   );
 }

@@ -188,9 +188,10 @@ const sections = [
         href: "/tutorials/create-product",
       },
       {
-        tag: "Coming soon",
+        tag: "Tutorial A3",
         title: "Pricing & price revisions",
         detail: "Cost, selling and wholesale prices with audit-safe history.",
+        href: "/tutorials/pricing",
       },
       {
         tag: "Tutorial A6",

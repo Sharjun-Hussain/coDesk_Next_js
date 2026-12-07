@@ -173,9 +173,10 @@ const sections = [
         href: "/tutorials/kot-dining",
       },
       {
-        tag: "Coming soon",
+        tag: "Tutorial B4",
         title: "Receipts & invoice templates",
         detail: "Thermal and A4 document design (separate from layout).",
+        href: "/tutorials/receipts",
       },
       {
         tag: "Help",
