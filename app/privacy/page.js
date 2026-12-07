@@ -65,7 +65,7 @@ const sections = [
     body: [
       "Data is encrypted in transit and at rest. Workspaces are logically isolated, access is role-based, and administrative actions are logged.",
       "We run continuous backups with point-in-time recovery, perform regular vulnerability reviews and restrict production access to a small, audited group of engineers.",
-      "No system is perfectly secure. If you believe you have found a vulnerability, contact security@codesk.app and we will respond quickly.",
+      "No system is perfectly secure. If you believe you have found a vulnerability, contact support@codesk.lk and we will respond quickly.",
     ],
   },
   {
@@ -81,7 +81,7 @@ const sections = [
     title: "Your rights",
     body: [
       "Depending on where you live, you may have the right to access, correct, export or delete your personal data, object to certain processing, or withdraw consent.",
-      "Workspace administrators can export or delete most data directly from CoDesk settings. For anything else, email privacy@codesk.app and we will verify and action your request within the timeframe required by law.",
+      "Workspace administrators can export or delete most data directly from CoDesk settings. For anything else, email support@codesk.lk and we will verify and action your request within the timeframe required by law.",
     ],
   },
   {
@@ -96,7 +96,7 @@ const sections = [
     id: "contact",
     title: "Contact us",
     body: [
-      "Inzeedo (PVT) Ltd, Level 12, Orion City, Colombo 09, Sri Lanka. Email privacy@codesk.app for privacy requests or hello@codesk.app for anything else.",
+      "Inzeedo (PVT) Ltd, Level 12, Orion City, Colombo 09, Sri Lanka. Email support@codesk.lk for privacy requests or anything else.",
     ],
   },
 ];

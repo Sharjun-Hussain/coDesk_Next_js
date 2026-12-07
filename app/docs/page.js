@@ -197,7 +197,7 @@ X-RateLimit-Remaining: 0
 }`,
     },
     note:
-      "Need more than 1,000 requests per 15 minutes for a bulk sync? Scale and Enterprise plans can raise the general tier — email sales@codesk.app with your workspace ID.",
+      "Need more than 1,000 requests per 15 minutes for a bulk sync? Scale and Enterprise plans can raise the general tier — email support@codesk.lk with your workspace ID.",
   },
   {
     id: "endpoints",
@@ -467,7 +467,7 @@ console.log(products.data);`,
         tag: "Sandbox",
         title: "Request sandbox credentials",
         detail:
-          "Email sales@codesk.app with your workspace ID to receive sandbox tokens, sample payloads and the full OpenAPI spec.",
+          "Email support@codesk.lk with your workspace ID to receive sandbox tokens, sample payloads and the full OpenAPI spec.",
         href: `mailto:${SITE.salesEmail}?subject=API%20Sandbox%20Access`,
       },
       {

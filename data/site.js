@@ -18,9 +18,9 @@ export const SITE = {
   description:
     "All-in-one cloud ERP for Sri Lankan SMEs and growing businesses. Manage POS, sales, inventory, CRM, HR & payroll (EPF/ETF), and VAT-ready accounting—with Shopify, WooCommerce & Daraz sync.",
   appUrl: "https://app.codesk.app",
-  email: "hello@codesk.app",
-  salesEmail: "sales@codesk.app",
-  phone: "+94 11 234 5678",
+  email: "support@codesk.lk",
+  salesEmail: "support@codesk.lk",
+  phone: "+94785706441",
   address: "Level 12, Orion City, Colombo 09, Sri Lanka",
   playStore: {
     sales: "https://play.google.com/store/apps/details?id=com.inzeedo.erp",

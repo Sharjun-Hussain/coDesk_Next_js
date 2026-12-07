@@ -66,7 +66,7 @@ export default function PartnerForm() {
           <input
             type="tel"
             name="phone"
-            placeholder="+94 77 123 4567"
+            placeholder="+94785706441"
             required
           />
         </label>

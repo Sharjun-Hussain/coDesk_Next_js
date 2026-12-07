@@ -245,7 +245,7 @@ export default function DemoModal() {
                     name="phone"
                     required
                     autoComplete="tel"
-                    placeholder="+94 77 123 4567"
+                    placeholder="+94785706441"
                   />
                 </label>
 
