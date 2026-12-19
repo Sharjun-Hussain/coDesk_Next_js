@@ -163,8 +163,9 @@ const siteNavJsonLd = {
     {
       "@type": "SiteNavigationElement",
       position: 2,
-      name: "Modules",
-      description: "POS, CRM pipelines, attendance & EPF/ETF payroll, and double-entry books.",
+      name: "Core",
+      description:
+        "Dedicated pages for the four core modules: Sales & POS, Accounting, CRM and HRM & Payroll.",
       url: `${SITE.url}/#modules`,
     },
     {

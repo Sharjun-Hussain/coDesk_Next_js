@@ -172,7 +172,7 @@ export default function DemoModal() {
               <span style={{ background: "#9AA8FF" }}>RK</span>
             </div>
             <p>
-              <strong>Trusted across Sri Lanka</strong>
+              <strong>Trusted across industries</strong>
               <span>Retail · Distribution · SMEs</span>
             </p>
           </div>

@@ -375,7 +375,7 @@ export default function TutorialsPage() {
       contactTitle="Want this done with you?"
       contactBody={
         <>
-          Our onboarding team walks Colombo businesses through every tutorial
+          Our onboarding team walks you through every tutorial
           live — email{" "}
           <a href={`mailto:${SITE.salesEmail}`}>{SITE.salesEmail}</a> to book
           a session.

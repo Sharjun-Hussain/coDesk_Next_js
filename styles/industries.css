@@ -98,8 +98,12 @@
 /* Index rows ------------------------------------------------------ */
 
 .ind-list {
-  --ind-pad: 26px;
-  margin-inline: calc(var(--ind-pad) * -1);
+  /* Full-bleed: cancel the centred container's gutter so the rows — and the
+     inverted open row — run edge to edge. Text stays on the grid because the
+     trigger and panel below pad themselves by the same gutter, so whatever
+     the viewport, row copy still lines up with the heading above it. */
+  --ind-gutter: calc((100vw - var(--container)) / 2);
+  margin-inline: calc(50% - 50vw);
   border-top: 1px solid rgba(8, 9, 10, 0.16);
 }
 
@@ -123,7 +127,7 @@
   align-items: center;
   gap: clamp(14px, 2vw, 28px);
   width: 100%;
-  padding: clamp(20px, 2vw, 28px) var(--ind-pad);
+  padding: clamp(20px, 2vw, 28px) var(--ind-gutter);
   border: 0;
   background: transparent;
   color: var(--ink);
@@ -143,9 +147,9 @@
 .ind-trigger::after {
   content: "";
   position: absolute;
-  right: var(--ind-pad);
+  right: var(--ind-gutter);
   bottom: 0;
-  left: var(--ind-pad);
+  left: var(--ind-gutter);
   height: 1px;
   background: var(--line);
   opacity: 0;
@@ -333,7 +337,7 @@
 }
 
 .ind-panel-inner {
-  padding: 0 var(--ind-pad);
+  padding: 0 var(--ind-gutter) clamp(26px, 3vw, 40px);
   opacity: 0;
   transform: translateY(10px);
   transition:

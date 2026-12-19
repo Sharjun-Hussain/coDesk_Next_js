@@ -21,6 +21,12 @@ export default function sitemap() {
       changeFrequency: "monthly",
       priority: 0.8,
     },
+    ...["sales", "accounting", "crm", "hrm"].map((slug) => ({
+      url: `${SITE.url}/core/${slug}`,
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    })),
     {
       url: `${SITE.url}/tutorials/hardware-printers`,
       lastModified,

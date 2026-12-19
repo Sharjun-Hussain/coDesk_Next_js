@@ -889,6 +889,13 @@
     padding: calc(var(--header-h) + 46px) 0 80px;
   }
 
+  /* .legal-page already clears the fixed header on small screens, so the
+     breadcrumb strip inside it must not add the header offset a second time.
+     Pages without that ancestor (faq, pricing) keep the strip's own offset. */
+  .legal-page .pricing-page-crumb {
+    padding-top: 0;
+  }
+
   .legal-toc ol {
     grid-template-columns: 1fr;
   }
@@ -1125,10 +1132,6 @@
 /* Industries ------------------------------------------------------- */
 
 @media (max-width: 1240px) {
-  .ind-list {
-    --ind-pad: 22px;
-  }
-
   .ind-trigger {
     grid-template-columns: 56px minmax(0, 1fr) 230px 44px;
   }
@@ -1145,10 +1148,6 @@
 }
 
 @media (max-width: 900px) {
-  .ind-list {
-    --ind-pad: 16px;
-  }
-
   .ind-head {
     grid-template-columns: 1fr;
     gap: 24px;
@@ -1172,10 +1171,6 @@
 }
 
 @media (max-width: 768px) {
-  .ind-list {
-    --ind-pad: 14px;
-  }
-
   .ind-list-cap {
     font-size: 8.5px;
   }

@@ -8,7 +8,7 @@ import { SITE } from "@/data/site";
 export const metadata = {
   title: "Pricing",
   description:
-    "Transparent LKR pricing for CoDesk Cloud ERP in Sri Lanka. Launch from Rs 6,000/mo, Scale for multi-branch SMEs, plus interactive branch and team cost calculator.",
+    "Transparent LKR pricing for CoDesk Cloud ERP — available worldwide, billed in Sri Lankan Rupees. Launch from Rs 6,000/mo, Scale for multi-branch SMEs, plus interactive branch and team cost calculator.",
   alternates: { canonical: "/pricing" },
 };
 

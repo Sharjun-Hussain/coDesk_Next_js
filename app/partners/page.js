@@ -6,7 +6,7 @@ import { SITE } from "@/data/site";
 export const metadata = {
   title: "Partner Program",
   description:
-    "Join the CoDesk Partner Program in Sri Lanka. Accountants, IT consultants and POS hardware dealers earn recurring commissions or reseller margins.",
+    "Join the CoDesk Partner Program. Accountants, IT consultants and POS hardware dealers earn recurring commissions or reseller margins.",
   alternates: { canonical: "/partners" },
 };
 
@@ -72,7 +72,7 @@ export default function PartnersPage() {
         <header className="partners-head">
           <span className="eyebrow">
             <span className="eyebrow-mark" aria-hidden="true" />
-            Partner Program · Sri Lanka
+            Partner Program · Worldwide
           </span>
           <h1>
             Grow with CoDesk.
@@ -80,8 +80,8 @@ export default function PartnersPage() {
             Earn recurring revenue.
           </h1>
           <p>
-            Built for Sri Lankan accountants, IT consultants and POS hardware
-            vendors. Help local SMEs replace spreadsheets and legacy tools with
+            Built for accountants, IT consultants and POS hardware
+            vendors. Help SMEs replace spreadsheets and legacy tools with
             CoDesk Cloud ERP—and build predictable monthly income.
           </p>
         </header>

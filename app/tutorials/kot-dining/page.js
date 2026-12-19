@@ -21,7 +21,7 @@ const sections = [
         tag: "Business type",
         title: "Restaurant",
         detail:
-          "Organization settings → business type. This is the master switch — everything below depends on it.",
+          "Settings → Business → Commercial Environment. Changing it to Restaurant takes effect immediately — no rebuild, no support ticket. An Organization Admin does this; cashier and floor accounts can't change it.",
       },
       {
         tag: "Screens",
@@ -157,7 +157,7 @@ const sections = [
     faqs: [
       {
         q: "I don't see Dining or Kitchen in my sidebar.",
-        a: "Your organization's business type isn't restaurant. It's a master switch in organization settings — after changing it, the restaurant POS page, dining and kitchen screens appear.",
+        a: "Your organization's business type isn't restaurant. An Organization Admin sets it under Settings → Business → Commercial Environment, and it takes effect immediately: the restaurant POS page, dining and kitchen screens appear. If that select is missing or disabled for you, you don't have the settings:business:update right — ask an administrator.",
       },
       {
         q: "Can a ticket go backwards (ready → preparing)?",

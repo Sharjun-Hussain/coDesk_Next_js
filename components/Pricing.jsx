@@ -11,7 +11,7 @@ const INCLUDED = [
   "Sales & stock reports",
   "Role-based access",
   "Daily backups",
-  "Colombo support",
+  "Phone & email support",
 ];
 
 export default function Pricing() {
@@ -28,14 +28,14 @@ export default function Pricing() {
             </span>
             <SplitText
               id="pricing-title"
-              text={"ERP pricing in Sri Lanka.\nTransparent by design."}
+              text={"Global ERP pricing.\nTransparent in LKR."}
               className="pricing-title"
             />
             <p className="pricing-sub" data-reveal>
               One subscription for <strong>sales, inventory, CRM, HRM and
-              accounting</strong> — with offline POS, marketplace sync and local
-              support included. Start free for 14 days. No credit card, no setup
-              fee, no hidden line items.
+              accounting</strong> — with offline POS, marketplace sync and
+              support included, wherever you trade. Start free for 14 days. No
+              credit card, no setup fee, no hidden line items.
             </p>
           </div>
 
@@ -44,7 +44,8 @@ export default function Pricing() {
             <strong>Start with 14 days free.</strong>
             <p>
               Choose monthly flexibility or save 20% with annual billing. Every
-              plan is priced in LKR, so there are no FX surprises.
+              plan is priced in Sri Lankan Rupees (LKR), so the number you see
+              is the number you pay.
             </p>
             <div
               className="billing-toggle"
@@ -194,7 +195,7 @@ export default function Pricing() {
             "14-day free trial",
             "No credit card required",
             "Free guided migration",
-            "Local Colombo support",
+            "Phone & email support",
           ].map((item) => (
             <span key={item}>
               <Check size={14} />

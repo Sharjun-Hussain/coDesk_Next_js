@@ -18,7 +18,7 @@ export default function FinalCTA() {
 
         <p className="final-copy">
           Bring your locations, your stock and your team. We will bring the
-          platform. Be live in 20 minutes — with a Colombo specialist beside
+          platform. Be live in 20 minutes — with a specialist beside
           you the whole way.
         </p>
 

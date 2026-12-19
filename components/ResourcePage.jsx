@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { SITE } from "@/data/site";
 import { ArrowUpRight } from "./Icons";
+import FaqAccordion from "./FaqAccordion";
 
 /*
  * Media support (add screenshots/video to any section):
@@ -358,14 +359,7 @@ export default function ResourcePage({
               )}
 
               {section.faqs && section.faqs.length > 0 && (
-                <div className="resource-faq">
-                  {section.faqs.map((faq, index) => (
-                    <details key={`${section.id}-faq-${index}`}>
-                      <summary>{faq.q}</summary>
-                      <p>{faq.a}</p>
-                    </details>
-                  ))}
-                </div>
+                <FaqAccordion items={section.faqs} />
               )}
             </section>
           ))}

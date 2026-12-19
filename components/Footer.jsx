@@ -8,7 +8,11 @@ const COLUMNS = [
     title: "Product",
     links: [
       { label: "Platform", href: "/#platform" },
-      { label: "Modules", href: "/#modules" },
+      { label: "Core modules", href: "/#modules" },
+      { label: "Sales & POS", href: "/core/sales" },
+      { label: "Accounting", href: "/core/accounting" },
+      { label: "CRM", href: "/core/crm" },
+      { label: "HRM & payroll", href: "/core/hrm" },
       { label: "Industries", href: "/#industries" },
       { label: "Marketplace", href: "/#marketplace" },
       { label: "Mobile apps", href: "/#mobile" },
@@ -59,7 +63,7 @@ export default function Footer() {
               <Logo />
             </a>
             <p>
-              All-in-one cloud ERP for Sri Lankan SMEs and growing teams —
+              All-in-one cloud ERP for growing businesses worldwide —
               uniting POS, sales, inventory, CRM, HRM and accounting.
             </p>
             <a className="footer-status" href="/status">

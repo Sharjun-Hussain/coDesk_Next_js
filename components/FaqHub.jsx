@@ -60,7 +60,7 @@ export default function FaqHub() {
 
           <div className="faq-hub-search-wrap">
             <p className="faq-hub-lede">
-              Everything Sri Lankan SMEs ask about CoDesk POS, Inventory,
+              Everything businesses ask about CoDesk POS, Inventory,
               Manufacturing, CRM, HRM Payroll, Accounting and LKR pricing.
             </p>
             <label htmlFor="faq-search" className="sr-only">
@@ -159,7 +159,7 @@ export default function FaqHub() {
                         </span>
                       </button>
                       <div className="faq-answer">
-                        <div>
+                        <div className="faq-answer-inner">
                           <p>{item.a}</p>
                         </div>
                       </div>

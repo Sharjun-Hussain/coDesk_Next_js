@@ -16,7 +16,7 @@ export const SITE = {
   url: "https://codesk.app",
   tagline: "All-in-one Cloud ERP, POS, Accounting, CRM & HR Software.",
   description:
-    "All-in-one cloud ERP for Sri Lankan SMEs and growing businesses. Manage POS, sales, inventory, CRM, HR & payroll (EPF/ETF), and VAT-ready accounting—with Shopify, WooCommerce & Daraz sync.",
+    "All-in-one cloud ERP for growing businesses worldwide. Manage POS, sales, inventory, CRM, HR & payroll (EPF/ETF), and VAT-ready accounting—with Shopify, WooCommerce & Daraz sync.",
   appUrl: "https://app.codesk.app",
   email: "support@codesk.lk",
   salesEmail: "support@codesk.lk",
@@ -34,9 +34,40 @@ export const SITE = {
   },
 };
 
+/**
+ * Core module pages — shown in the header "Core" dropdown, the footer
+ * Product column and linked from the product pages themselves.
+ */
+export const CORE_MENU = [
+  {
+    id: "sales",
+    label: "Sales",
+    href: "/core/sales",
+    blurb: "POS, orders, inventory & receipts",
+  },
+  {
+    id: "accounting",
+    label: "Accounting",
+    href: "/core/accounting",
+    blurb: "Auto-posting books, VAT & reports",
+  },
+  {
+    id: "crm",
+    label: "CRM",
+    href: "/core/crm",
+    blurb: "Leads, pipelines & quotations",
+  },
+  {
+    id: "hrm",
+    label: "HRM",
+    href: "/core/hrm",
+    blurb: "Attendance, shifts & EPF/ETF payroll",
+  },
+];
+
 export const NAV = [
   { label: "Platform", href: "#platform" },
-  { label: "Modules", href: "#modules" },
+  { label: "Core", href: "#modules", children: CORE_MENU },
   { label: "Industries", href: "#industries" },
   { label: "Marketplace", href: "#marketplace" },
   { label: "Why CoDesk", href: "#why" },
@@ -471,7 +502,7 @@ export const PLANS = [
       "Single-store inventory & low-stock alerts",
       "Basic customer records & bill history",
       "Daily sales & stock summary reports",
-      "Colombo phone & email support",
+      "Phone & email support",
     ],
   },
   {

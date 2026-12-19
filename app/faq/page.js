@@ -6,7 +6,7 @@ import { FULL_FAQS, SITE } from "@/data/site";
 export const metadata = {
   title: "FAQ",
   description:
-    "Frequently asked questions about CoDesk Cloud ERP in Sri Lanka: offline POS, restaurant KOT, barcode & batch inventory, manufacturing BOM, VAT accounting, EPF/ETF payroll, Text.lk SMS, Shopify/Daraz sync and LKR pricing.",
+    "Frequently asked questions about CoDesk Cloud ERP: offline POS, restaurant KOT, barcode & batch inventory, manufacturing BOM, VAT accounting, EPF/ETF payroll, Text.lk SMS, Shopify/Daraz sync and LKR pricing.",
   alternates: { canonical: "/faq" },
 };
 

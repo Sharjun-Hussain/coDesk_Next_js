@@ -82,7 +82,7 @@ export default function Hero() {
           <div className="hero-eyebrow">
             <span>CoDesk Cloud ERP</span>
             <span className="hero-eyebrow-divider" aria-hidden="true" />
-            <span className="hero-eyebrow-muted">Built for Sri Lankan SMEs &amp; growing teams</span>
+            <span className="hero-eyebrow-muted">Built for growing businesses worldwide</span>
           </div>
 
           <h1 className="hero-title">

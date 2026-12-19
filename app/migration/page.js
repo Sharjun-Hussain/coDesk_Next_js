@@ -4,7 +4,7 @@ import { SITE } from "@/data/site";
 export const metadata = {
   title: "Migration Guide",
   description:
-    "How Sri Lankan businesses migrate products, stock balances, customers, suppliers and chart of accounts into CoDesk in 48 hours — templates, validation, opening balances and cutover checklists.",
+    "How businesses migrate products, stock balances, customers, suppliers and chart of accounts into CoDesk in 48 hours — templates, validation, opening balances and cutover checklists.",
   alternates: { canonical: "/migration" },
 };
 

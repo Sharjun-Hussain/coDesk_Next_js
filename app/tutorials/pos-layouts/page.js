@@ -71,7 +71,7 @@ const sections = [
       ],
     },
     note:
-      "Restaurant and manufacturing layouts aren't pickable in the layout cards — they're driven by the business type in organization settings. If your restaurant POS looks 'different', that's why. See the dining & KOT tutorial for the restaurant flow.",
+      "Restaurant and manufacturing layouts aren't pickable in the layout cards — they're driven by the business type under Settings → Business → Commercial Environment, an Organization Admin setting. If your restaurant POS looks 'different', that's why. See the dining & KOT tutorial for the restaurant flow.",
   },
   {
     id: "columns",
@@ -144,7 +144,7 @@ const sections = [
       },
       {
         q: "Where did the restaurant tables go after switching layout?",
-        a: "Tables belong to the restaurant business-type page. If the business type changed (or you picked a retail layout on a restaurant org), table selection disappears — restore the business type in organization settings.",
+        a: "Tables belong to the restaurant business-type page. If the business type changed (or you picked a retail layout on a restaurant org), table selection disappears — an Organization Admin restores it under Settings → Business → Commercial Environment, and the tables come straight back.",
       },
       {
         q: "Do layouts change receipts?",

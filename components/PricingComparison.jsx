@@ -54,7 +54,7 @@ const COMPARISON_GROUPS = [
     rows: [
       ["Shopify, WooCommerce & Daraz 2-way sync", "Rs 1,500 / store", "Included", "Included"],
       ["Sri Lanka Post / courier & API webhooks", false, true, true],
-      ["Data migration & Colombo support", "Email & Phone", "Priority 24/7", "Dedicated + Onsite"],
+      ["Data migration & human support", "Email & Phone", "Priority 24/7", "Dedicated + Onsite"],
     ],
   },
 ];

@@ -6,7 +6,7 @@ export default function LogoMarquee() {
   return (
     <section className="proof" aria-label="Companies running on CoDesk">
       <div className="container proof-head">
-        <span className="proof-label">Trusted by growing Sri Lankan businesses</span>
+        <span className="proof-label">Trusted by growing businesses worldwide</span>
         <span className="proof-meta">Retail · Distribution · FMCG · Manufacturing</span>
       </div>
 
