@@ -1,7 +1,8 @@
 "use client";
 
 import gsap from "gsap";
-import { count, money, useScene } from "./LiveScene";
+import { count, useScene } from "./LiveScene";
+import { money } from "./samples";
 import SplitText from "./SplitText";
 
 const PACKS = [
@@ -317,7 +318,7 @@ export default function OneProduct() {
           </span>
           <SplitText
             text={"One product.\nMany barcodes, prices and batches."}
-            className="section-title op-title"
+            className="section-title"
           />
           <ol className="op-steps">
             {STEPS.map((step) => (

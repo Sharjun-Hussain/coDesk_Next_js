@@ -167,12 +167,11 @@ export default function ReceiptsTutorial() {
     <TutorialPage
       slug="receipts"
       name="Receipts & invoice templates"
-      eyebrow="Tutorials · B4 · Sales & POS"
       title="Receipts & invoice templates"
       metaLabel="Three thermal styles · Four A4 styles · Test before go-live"
       intro="What your printed documents look like: the thermal receipt templates (58mm and raw ESC/POS 80/58), the four A4 invoice styles for paperwork customers file, which settings tab holds each choice, and the test-print routine that catches paper-width and printer problems before your customers do."
       heroActions={[
-        { label: "All tutorials", href: "/tutorials", primary: true },
+        { label: "All tutorials", href: "/tutorials" },
         { label: "Next: POS layouts", href: "/tutorials/pos-layouts" },
       ]}
       sections={sections}

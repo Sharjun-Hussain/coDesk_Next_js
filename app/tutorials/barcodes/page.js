@@ -173,12 +173,11 @@ export default function BarcodesTutorial() {
     <TutorialPage
       slug="barcodes"
       name="Barcodes & labels"
-      eyebrow="Tutorials · A4 · Catalogue"
       title="Barcodes & labels"
       metaLabel="Unique codes → printed labels → scan-to-bill"
       intro="Barcodes that work end to end: unique codes on every variant, the label designer (millimetre sizes, per-row layout, standard fields, printed history), scanner setup on the POS hardware tab, and the symptom table for when a scan doesn't resolve."
       heroActions={[
-        { label: "All tutorials", href: "/tutorials", primary: true },
+        { label: "All tutorials", href: "/tutorials" },
         { label: "Next: Serials & warranty", href: "/tutorials/serials-warranty" },
       ]}
       sections={sections}

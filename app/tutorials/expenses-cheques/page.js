@@ -160,12 +160,11 @@ export default function ExpensesChequesTutorial() {
     <TutorialPage
       slug="expenses-cheques"
       name="Expenses & cheques"
-      eyebrow="Tutorials · E4 · Accounting"
       title="Expenses & cheques"
       metaLabel="Categories → claims with receipts → cheque lifecycle"
       intro="Record operational spend with categories and receipt attachments, then run physical cheques through their lifecycle - pending, cleared, bounced or cancelled - knowing exactly which accounting entry each transition posts and why nothing ever gets deleted."
       heroActions={[
-        { label: "All tutorials", href: "/tutorials", primary: true },
+        { label: "All tutorials", href: "/tutorials" },
         { label: "Next: Financial reports", href: "/tutorials/financial-reports" },
       ]}
       sections={sections}

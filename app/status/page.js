@@ -56,9 +56,9 @@ export default function StatusPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
       <ResourcePage
-        eyebrow="Resources · Reliability"
+        scene="call"
+        color="#04724f"
         title="System Status"
-        metaLabel="Service information"
         intro="How to reach us when something goes wrong, and how CoDesk keeps your counter running."
         heroActions={[
           { label: "API documentation", href: "/docs" },

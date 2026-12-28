@@ -214,12 +214,11 @@ export default function MastersTutorial() {
   return (
     <>
             <TutorialPage slug="masters" name="Product masters"
-        eyebrow="Tutorials · A2 · Catalogue"
         title="Product masters: categories, brands, units & attributes"
         metaLabel="Build the structure before the products"
         intro="The six masters behind every product - where each one lives in the sidebar, what it feeds downstream, and the order to create them so imports, reports and the POS all behave from day one."
         heroActions={[
-          { label: "All tutorials", href: "/tutorials", primary: true },
+          { label: "All tutorials", href: "/tutorials" },
           { label: "Next: Create a product", href: "/tutorials/create-product" },
         ]}
         sections={sections}

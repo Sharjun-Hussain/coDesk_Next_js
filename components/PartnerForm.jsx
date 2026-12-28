@@ -106,7 +106,7 @@ export default function PartnerForm() {
         </label>
       </div>
 
-      <button type="submit" className="btn btn-acid btn-lg">
+      <button type="submit" className="mod-btn">
         Apply on WhatsApp
         <ArrowUpRight size={18} />
       </button>

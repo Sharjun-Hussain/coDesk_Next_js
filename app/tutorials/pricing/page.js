@@ -163,12 +163,11 @@ export default function PricingTutorial() {
     <TutorialPage
       slug="pricing"
       name="Pricing & price revisions"
-      eyebrow="Tutorials · A3 · Catalogue"
       title="Pricing & price revisions"
       metaLabel="Cost · Retail · Wholesale · Audited changes"
       intro="The three prices every variant carries and what each one drives, the audited price-revision flow that records who changed what (instead of silent overwrites), and how wholesale mode and batch pricing decide what your cashiers actually charge at the counter."
       heroActions={[
-        { label: "All tutorials", href: "/tutorials", primary: true },
+        { label: "All tutorials", href: "/tutorials" },
         { label: "Next: Create a product", href: "/tutorials/create-product" },
       ]}
       sections={sections}

@@ -180,12 +180,11 @@ export default function PaymentsOfflineTutorial() {
     <TutorialPage
       slug="payments-offline"
       name="Payments & offline mode"
-      eyebrow="Tutorials · B3 · Sales & POS"
       title="Payments, tenders & offline mode"
       metaLabel="Seven tenders · Split bills · Offline queue that syncs exactly once"
       intro="How money comes in at the counter: the configurable tender methods (cash, card, online, web, QR, wallet, cheque) plus credit and exchange-slip tenders, splitting one bill across several methods, and the offline queue that keeps billing through an outage without ever double-booking a sale."
       heroActions={[
-        { label: "All tutorials", href: "/tutorials", primary: true },
+        { label: "All tutorials", href: "/tutorials" },
         { label: "Next: Sell at the POS", href: "/tutorials/sales-pos" },
       ]}
       sections={sections}

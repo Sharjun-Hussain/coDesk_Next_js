@@ -1,4 +1,4 @@
-import Link from "next/link";
+import PageHero from "@/components/PageHero";
 import Pricing from "@/components/Pricing";
 import PricingEstimator from "@/components/PricingEstimator";
 import PricingComparison from "@/components/PricingComparison";
@@ -29,26 +29,27 @@ const breadcrumbJsonLd = {
 
 export default function PricingPage() {
   return (
-    <div className="pricing-page">
+    <div className="page" style={{ "--c": "#6a2ff0" }}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
 
-      <div className="pricing-page-crumb">
-        <div className="container">
-          <nav className="breadcrumb" aria-label="Breadcrumb">
-            <Link href="/">Home</Link>
-            <span aria-hidden="true">/</span>
-            <span aria-current="page">Pricing</span>
-          </nav>
-        </div>
-      </div>
+      <PageHero
+        title="ERP and POS prices, in rupees."
+        crumb="Pricing"
+        intro="Start free for 14 days. No credit card, no setup fee."
+        scene="plans"
+        actions={[
+          { label: "Start free trial", demo: "trial" },
+          { label: "Build your price", href: "#estimator" },
+        ]}
+      />
 
       <Pricing page />
       <PricingEstimator />
       <PricingComparison />
-      <FAQ />
+      <FAQ page />
     </div>
   );
 }

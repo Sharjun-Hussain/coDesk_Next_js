@@ -1,7 +1,8 @@
 "use client";
 
 import gsap from "gsap";
-import { ITEMS, ItemRow, Photo, TOTAL, count, money, useScene } from "./LiveScene";
+import { count, useScene } from "./LiveScene";
+import { ITEMS, ItemRow, Photo, TOTAL, money } from "./samples";
 import SplitText from "./SplitText";
 
 const STOCK = [

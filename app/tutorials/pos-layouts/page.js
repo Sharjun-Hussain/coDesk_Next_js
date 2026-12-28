@@ -193,12 +193,11 @@ export default function PosLayoutsTutorial() {
   return (
     <>
             <TutorialPage slug="pos-layouts" name="POS layouts"
-        eyebrow="Tutorials · B2 · Sales & POS"
         title="POS layouts & terminal setup"
         metaLabel="Five visual styles + business-type pages + hardware tabs"
         intro="Same engine, five workstations: Modern Desktop, Classic Industrial, Retail Workstation, Odoo Style and Shopify Style - how to pick one, what the restaurant and manufacturing pages add on top, and how to tune columns, touch UI and hardware so the counter feels right on day one."
         heroActions={[
-          { label: "All tutorials", href: "/tutorials", primary: true },
+          { label: "All tutorials", href: "/tutorials" },
           { label: "Next: Sell at the POS", href: "/tutorials/sales-pos" },
         ]}
         sections={sections}

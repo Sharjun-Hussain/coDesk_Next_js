@@ -25,7 +25,7 @@ const COLUMNS = [
     links: [
       { label: "Why CoDesk", href: "/#why" },
       { label: "Contact", href: `mailto:${SITE.email}` },
-      { label: "Careers", href: `mailto:${SITE.email}?subject=Careers%20at%20CoDesk` },
+      { label: "Careers", href: "/careers" },
       { label: "Partner program", href: "/partners" },
     ],
   },

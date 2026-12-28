@@ -1,6 +1,6 @@
-import Link from "next/link";
 import FaqHub from "@/components/FaqHub";
 import FinalCTA from "@/components/FinalCTA";
+import PageHero from "@/components/PageHero";
 import { pageMeta } from "@/data/seo";
 import { FULL_FAQS, SITE } from "@/data/site";
 
@@ -40,7 +40,7 @@ const faqJsonLd = {
 
 export default function FaqPage() {
   return (
-    <div className="faq-page">
+    <div className="page" style={{ "--c": "#b8106f" }}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
@@ -50,16 +50,13 @@ export default function FaqPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
 
-      <div className="pricing-page-crumb">
-        <div className="container">
-          <nav className="breadcrumb" aria-label="Breadcrumb">
-            <Link href="/">Home</Link>
-            <span aria-hidden="true">/</span>
-            <span aria-current="page">FAQ</span>
-          </nav>
-        </div>
-      </div>
-
+      <PageHero
+        title="Questions and answers."
+        crumb="FAQ"
+        intro="Quick answers about billing, stock, staff, prices and moving your data."
+        scene="answers"
+        actions={[{ label: "Book a demo", demo: "demo" }]}
+      />
       <FaqHub />
       <FinalCTA />
     </div>

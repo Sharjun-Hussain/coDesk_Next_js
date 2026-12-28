@@ -272,15 +272,15 @@ export default function MigrationPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
       <ResourcePage
-        eyebrow="Resources · Onboarding"
+        scene="move"
+        color="#b8400a"
         title="Migration Guide"
         metaLabel="Zero-downtime cutover · Assisted CSV & legacy imports"
-        intro="Switch from Excel, Tally, QuickBooks or legacy desktop POS to CoDesk without losing your product catalog, stock batches or opening balances - templates, validation, opening balances and the cutover checklist in the order that actually works."
+        intro="Move from Excel, Tally, QuickBooks or an old POS, and keep your products, stock and balances."
         heroActions={[
           {
             label: "Book assisted migration",
             href: `mailto:${SITE.salesEmail}?subject=Assisted%20Migration`,
-            primary: true,
           },
           { label: "Visit Help Centre", href: "/help" },
         ]}

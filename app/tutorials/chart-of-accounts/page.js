@@ -225,12 +225,11 @@ export default function ChartOfAccountsTutorial() {
   return (
     <>
             <TutorialPage slug="chart-of-accounts" name="Chart of accounts"
-        eyebrow="Tutorials · E2 · Accounting"
         title="Chart of accounts & accounting settings"
         metaLabel="Enable → seed → map roles → set fiscal year → lock periods"
         intro="The one-time ledger setup: turning accounting on for the organization, seeding the standard chart, mapping the seven account roles every automatic posting depends on, choosing your fiscal year end (31 Mar / 31 Dec / 30 Jun / 30 Sep) and its quarters, and locking periods so closed numbers stay closed."
         heroActions={[
-          { label: "All tutorials", href: "/tutorials", primary: true },
+          { label: "All tutorials", href: "/tutorials" },
           { label: "Next: Payments & aging", href: "/tutorials/payments-aging" },
         ]}
         sections={sections}

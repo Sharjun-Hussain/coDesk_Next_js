@@ -181,12 +181,11 @@ export default function FinancialReportsTutorial() {
     <TutorialPage
       slug="financial-reports"
       name="Financial reports"
-      eyebrow="Tutorials · E5 · Accounting"
       title="Financial reports & the auto-posting map"
       metaLabel="Five reports · What posts what · Never twice"
       intro="The reference page for your numbers: what each of the five financial reports answers, a complete map of which business event posts which journal lines, why the same event can never post twice, how the parity check catches anything that slips, and the month-end sequence that closes it all."
       heroActions={[
-        { label: "All tutorials", href: "/tutorials", primary: true },
+        { label: "All tutorials", href: "/tutorials" },
         { label: "Next: Expenses & cheques", href: "/tutorials/expenses-cheques" },
       ]}
       sections={sections}

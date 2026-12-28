@@ -1,7 +1,8 @@
 "use client";
 
 import gsap from "gsap";
-import { count, money, useScene } from "./LiveScene";
+import { count, useScene } from "./LiveScene";
+import { money } from "./samples";
 import SplitText from "./SplitText";
 
 /* Longitude and latitude to map units. */

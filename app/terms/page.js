@@ -1,4 +1,4 @@
-import LegalPage from "@/components/LegalPage";
+import ResourcePage from "@/components/ResourcePage";
 import { pageMeta } from "@/data/seo";
 import { SITE } from "@/data/site";
 
@@ -114,12 +114,14 @@ export default function TermsPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
-      <LegalPage
-        eyebrow="Legal"
+      <ResourcePage
+        scene="sign"
+        color="#6a2ff0"
         title="Terms of Service"
-        updated="1 December 2026"
-        intro="Clear rules for using CoDesk. You keep your data, we keep the platform running, and neither of us signs up for surprises."
+        metaLabel="Last updated 1 December 2026"
+        intro="Clear rules for using CoDesk. You keep your data and we keep the platform running."
         sections={sections}
+        contactTitle="Still have questions?"
       />
     </>
   );

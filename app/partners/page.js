@@ -1,6 +1,6 @@
-import Link from "next/link";
+import PageHero from "@/components/PageHero";
 import PartnerForm from "@/components/PartnerForm";
-import { Check } from "@/components/Icons";
+import { Check, Store, Users } from "@/components/Icons";
 import { pageMeta } from "@/data/seo";
 import { SITE } from "@/data/site";
 
@@ -27,101 +27,77 @@ const breadcrumbJsonLd = {
 
 const TRACKS = [
   {
-    code: "01",
     name: "Referral Partner",
-    audience: "Accountants, audit firms & business advisors",
-    summary:
-      "Introduce SME clients who need POS, inventory, HRM or VAT-ready accounting. Our Colombo team handles the demo, migration and ongoing support.",
+    icon: Users,
+    tone: "is-yellow",
+    audience: "For accountants, audit firms and advisors",
+    summary: "Introduce your clients. We do the demo, the move and the support.",
     points: [
-      "Zero technical support or setup burden",
-      "Dedicated partner manager in Colombo",
-      "CoDesk partner badge & client sandbox access",
+      "No setup or support work for you",
+      "Your own partner manager in Colombo",
+      "Partner badge and test workspace",
     ],
   },
   {
-    code: "02",
     name: "Reseller & Implementation Partner",
-    audience: "POS hardware dealers, IT agencies & ERP consultants",
-    summary:
-      "Bundle CoDesk with receipt printers, barcode scanners or setup services. You own the client relationship, training and local deployment.",
+    icon: Store,
+    tone: "is-dark",
+    audience: "For POS hardware dealers, IT agencies and ERP consultants",
+    summary: "Sell CoDesk with your printers, scanners or setup service. The client stays yours.",
     points: [
-      "Bundle with POS hardware & onsite training",
-      "Priority partner technical escalation",
-      "Multi-client partner console & billing",
+      "Bundle with POS hardware and onsite training",
+      "Priority technical help",
+      "One console for all your clients",
     ],
   },
 ];
 
 export default function PartnersPage() {
   return (
-    <article className="partners-page">
+    <article className="page" style={{ "--c": "#04724f" }}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
-      <div className="container">
-        <nav className="breadcrumb" aria-label="Breadcrumb">
-          <Link href="/">Home</Link>
-          <span aria-hidden="true">/</span>
-          <span aria-current="page">Partner Program</span>
-        </nav>
+      <PageHero
+        title="Grow with CoDesk. Partner with us."
+        crumb="Partner Program"
+        intro="Help local businesses leave spreadsheets behind, and grow your own business with them."
+        scene="plant"
+        actions={[{ label: "Apply now", href: "#apply" }]}
+      />
 
-        <header className="partners-head">
-          <span className="eyebrow">
-            <span className="eyebrow-mark" aria-hidden="true" />
-            Partner Program · Worldwide
-          </span>
-          <h1>
-            Grow with CoDesk.
-            <br />
-            Partner with us.
-          </h1>
-          <p>
-            Built for accountants, IT consultants and POS hardware
-            vendors. Help SMEs replace spreadsheets and legacy tools with
-            CoDesk Cloud ERP.
-          </p>
-        </header>
-
-        <section className="partners-tracks" aria-label="Partner tracks">
-          {TRACKS.map((track) => (
-            <div className="partner-track" key={track.code}>
-              <div className="partner-track-top">
-                <span className="partner-track-code">{track.code}</span>
-              </div>
-              <h2>{track.name}</h2>
-              <span className="partner-track-audience">{track.audience}</span>
-              <p>{track.summary}</p>
-              <ul className="partner-track-list">
-                {track.points.map((point) => (
-                  <li key={point}>
-                    <Check size={13} />
-                    {point}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </section>
-
-        <section className="partners-apply" id="apply">
-          <div className="partners-apply-copy">
-            <span className="eyebrow">
-              <span className="eyebrow-mark" aria-hidden="true" />
-              Apply now
-            </span>
-            <h2>Become a CoDesk partner.</h2>
-            <p>
-              Fill in your details and our Colombo partner desk will send you
-              the partner rate card, demo workspace access and onboarding kit
-              within one business day.
-            </p>
+      <section className="container tracks" aria-label="Partner tracks">
+        {TRACKS.map(({ name, icon: Icon, tone, audience, summary, points }) => (
+          <div className={`track ${tone}`} key={name}>
+            <i aria-hidden="true">
+              <Icon size={36} />
+            </i>
+            <h2>{name}</h2>
+            <small>{audience}</small>
+            <p>{summary}</p>
+            <ul>
+              {points.map((point) => (
+                <li key={point}>
+                  <Check size={20} />
+                  {point}
+                </li>
+              ))}
+            </ul>
           </div>
+        ))}
+      </section>
 
-          <PartnerForm />
-        </section>
-      </div>
+      <section className="container apply" id="apply">
+        <div>
+          <h2>Become a CoDesk partner.</h2>
+          <p>
+            Tell us about you. We send the partner rate card, a demo workspace and the starter kit
+            within one business day.
+          </p>
+        </div>
+        <PartnerForm />
+      </section>
     </article>
   );
 }
-

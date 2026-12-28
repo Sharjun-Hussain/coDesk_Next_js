@@ -343,9 +343,6 @@
   align-items: center;
 }
 
-.op-title {
-  font-size: clamp(32px, 3.6vw, 50px);
-}
 
 .op-steps {
   display: grid;
@@ -354,10 +351,7 @@
 }
 
 .op-step h3 {
-  font-size: 20px;
-  font-weight: 700;
-  line-height: 1.3;
-  letter-spacing: -0.02em;
+  font-size: var(--h3-small);
 }
 
 .op-step p {
@@ -1125,10 +1119,6 @@
   .op-steps {
     gap: 16px;
     margin-top: 26px;
-  }
-
-  .op-step h3 {
-    font-size: 18px;
   }
 
   .op-step p {

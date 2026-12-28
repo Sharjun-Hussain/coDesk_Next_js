@@ -251,12 +251,11 @@ export default function PurchasesTutorial() {
   return (
     <>
             <TutorialPage slug="purchases" name="Purchases & purchase returns"
-        eyebrow="Tutorials · 02 · Purchasing"
         title="Purchases, GRN & purchase returns"
         metaLabel="Supplier → PO → GRN → payment → purchase return"
         intro="Buy stock the way auditors like it: a purchase order for intent, a GRN for reality, a payment for settlement - and a purchase return that reverses stock and credits the supplier without touching history."
         heroActions={[
-          { label: "All tutorials", href: "/tutorials", primary: true },
+          { label: "All tutorials", href: "/tutorials" },
           { label: "Next: POS selling", href: "/tutorials/sales-pos" },
         ]}
         sections={sections}

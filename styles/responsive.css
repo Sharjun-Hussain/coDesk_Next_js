@@ -18,16 +18,6 @@
   .integration-panel {
     position: static;
   }
-
-  .faq-grid {
-    grid-template-columns: 1fr;
-    gap: 44px;
-  }
-
-  .faq-intro {
-    position: static;
-    max-width: 700px;
-  }
 }
 
 @media (max-width: 1023px) {
@@ -44,77 +34,6 @@
 
   .testi-card:last-child {
     border-bottom: 0;
-  }
-
-  .savings-layout {
-    grid-template-columns: 1fr;
-    gap: 36px;
-  }
-
-  .savings-controls {
-    max-width: none;
-    padding-left: 0;
-    padding-top: 32px;
-    border-left: 0;
-    border-top: 1px solid var(--line);
-  }
-
-  .pricing-grid {
-    grid-template-columns: 1fr;
-    max-width: 540px;
-    margin-inline: auto;
-  }
-
-  .pricing-addons-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .pricing-addon-item:nth-child(2n) {
-    border-right: 0;
-    padding-right: 0;
-  }
-
-  .pricing-addon-item:nth-child(odd) {
-    padding-left: 0;
-  }
-
-  .pricing-addon-item:nth-child(-n+2) {
-    border-bottom: 1px solid rgba(var(--ink-rgb), 0.12);
-  }
-
-  .price-card.is-featured {
-    order: -1;
-  }
-
-  .pricing-head {
-    grid-template-columns: 1fr;
-    align-items: start;
-    gap: 28px;
-  }
-
-  .pricing-brief {
-    width: 100%;
-    max-width: 540px;
-  }
-
-  .legal-layout {
-    grid-template-columns: 1fr;
-    gap: 32px;
-  }
-
-  .legal-toc {
-    position: static;
-    order: 2;
-    margin-top: 20px;
-    padding: 20px 0 0;
-    border-left: 0;
-    border-top: 1px solid var(--line);
-  }
-
-  .legal-toc ol {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 8px 20px;
   }
 }
 
@@ -176,10 +95,6 @@
     padding: 84px 0;
   }
 
-  .section-title {
-    font-size: var(--fs-3xl);
-  }
-
   .section-copy {
     font-size: var(--fs-base);
   }
@@ -236,61 +151,6 @@
     font-size: var(--fs-sm);
   }
 
-  .savings-outputs {
-    grid-template-columns: 1fr;
-    gap: 14px;
-  }
-
-  .savings-breakdown-row {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 6px;
-  }
-
-  .savings-output {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 16px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .savings-output span {
-    margin-bottom: 0;
-  }
-
-  .savings-controls {
-    padding-top: 28px;
-  }
-
-  .price-card {
-    padding: 24px 22px;
-  }
-
-  .pricing-guarantee {
-    gap: 10px 18px;
-  }
-
-  .pricing-addons-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .pricing-addon-item {
-    padding: 16px 0;
-    border-right: 0;
-    border-bottom: 1px solid rgba(var(--ink-rgb), 0.12);
-  }
-
-  .pricing-addon-item:last-child {
-    border-bottom: 0;
-  }
-
-  .faq-answer p {
-    padding: 0 8px 20px 37px;
-    font-size: var(--fs-sm);
-  }
-
   .demo-fields {
     grid-template-columns: 1fr;
   }
@@ -310,38 +170,6 @@
 
   .demo-form-head {
     padding-right: 38px;
-  }
-
-  .legal-page {
-    padding: calc(var(--header-h) + 46px) 0 80px;
-  }
-
-  /* .legal-page already clears the fixed header on small screens, so the
-     breadcrumb strip inside it must not add the header offset a second time.
-     Pages without that ancestor (faq, pricing) keep the strip's own offset. */
-  .legal-page .pricing-page-crumb {
-    padding-top: 0;
-  }
-
-  .legal-toc ol {
-    grid-template-columns: 1fr;
-  }
-
-  .legal-intro {
-    font-size: var(--fs-base);
-  }
-
-  .notfound {
-    padding-top: calc(var(--header-h) + 40px);
-  }
-
-  .notfound h1 {
-    font-size: var(--fs-3xl);
-  }
-
-  .notfound-word {
-    font-size: 46vw;
-    bottom: -3vw;
   }
 }
 
@@ -366,77 +194,12 @@
     display: none;
   }
 
-  .savings-output {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 4px;
-  }
-
-  .pricing-grid {
-    max-width: none;
-  }
-
-  .pricing-title {
-    font-size: var(--fs-3xl);
-  }
-
-  .pricing-included {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
-  }
-
-  .pricing-included-list {
-    gap: 8px 16px;
-  }
-
-  .pricing-brief {
-    padding: 18px;
-  }
-
-  .billing-toggle {
-    width: 100%;
-  }
-
-  .billing-toggle button {
-    flex: 1;
-    justify-content: center;
-  }
-
-  .faq-question {
-    gap: 10px;
-  }
-
-  .faq-question-text {
-    font-size: var(--fs-sm);
-  }
-
-  .faq-index {
-    display: none;
-  }
-
-  .faq-answer p {
-    padding-left: 0;
-  }
-
   
 
   .demo-modal {
     width: calc(100vw - 16px);
     max-height: 94svh;
     border-radius: 18px;
-  }
-
-  .demo-aside-copy h2 {
-    font-size: var(--fs-2xl);
-  }
-
-  .notfound-word {
-    display: none;
-  }
-
-  .legal-body h1 {
-    font-size: var(--fs-3xl);
   }
 }
 

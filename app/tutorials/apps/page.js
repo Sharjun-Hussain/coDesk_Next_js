@@ -156,12 +156,11 @@ export default function AppsTutorial() {
     <TutorialPage
       slug="apps"
       name="Apps & integrations"
-      eyebrow="Tutorials · G2 · Growth & data"
       title="Apps & integrations setup"
       metaLabel="Toggle capabilities · Connect channels · One shared stock"
       intro="The in-app path to more: enabling and disabling capabilities from the module catalog (and what plan gates mean for them), connecting Shopify, WooCommerce, Daraz and custom e-commerce through their own screens, SKU mapping that makes listings land, and the single stock pool every channel draws from."
       heroActions={[
-        { label: "All tutorials", href: "/tutorials", primary: true },
+        { label: "All tutorials", href: "/tutorials" },
         { label: "Next: CRM", href: "/tutorials/crm" },
       ]}
         sections={sections}

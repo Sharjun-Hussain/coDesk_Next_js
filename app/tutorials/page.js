@@ -363,12 +363,11 @@ export default function TutorialsPage() {
   return (
     <TutorialPage
       name="Tutorials"
-      eyebrow="Resources · Learn"
       title="Tutorials"
       metaLabel="31 walkthroughs · 7 tracks · In-app, step by step"
-      intro="Every CoDesk workflow as a guided walkthrough of the real screens - catalogue, sales & POS, purchasing, manufacturing, accounting, people and growth. All 31 published; pick your track."
+      intro="Learn every part of CoDesk, one short step at a time."
       heroActions={[
-        { label: "Start with products", href: "/tutorials/create-product", primary: true },
+        { label: "Start with products", href: "/tutorials/create-product" },
         { label: "Help Centre", href: "/help" },
         { label: "Migration guide", href: "/migration" },
       ]}

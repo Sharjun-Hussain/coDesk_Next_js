@@ -211,12 +211,11 @@ export default function BatchExpiryTutorial() {
   return (
     <>
             <TutorialPage slug="batch-expiry" name="Batch & expiry"
-        eyebrow="Tutorials · A6 · Catalogue"
         title="Batch & expiry management (FEFO)"
         metaLabel="Capture at GRN → sell oldest-expiry-first → act on the four states"
         intro="Batch tracking only pays off if every lot carries its expiry and someone acts before it hits zero. This tutorial covers capture at receiving, how the daily watcher classifies batches (normal → warning → critical → expired), where to monitor them, and how to return, discount or write off stock on its way out."
         heroActions={[
-          { label: "All tutorials", href: "/tutorials", primary: true },
+          { label: "All tutorials", href: "/tutorials" },
           { label: "Next: Inventory control", href: "/tutorials/inventory" },
         ]}
         sections={sections}

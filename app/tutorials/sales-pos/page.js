@@ -268,12 +268,11 @@ export default function SalesPosTutorial() {
   return (
     <>
             <TutorialPage slug="sales-pos" name="Sell at the POS"
-        eyebrow="Tutorials · 03 · Sales"
         title="Sell at the POS"
         metaLabel="Shift → bill → split payments → B2B documents → returns → Z-report"
         intro="Open the drawer and trade: barcode billing at counter speed, holds and split payments for the awkward cases, B2B documents for the office, and returns that keep stock and history intact."
         heroActions={[
-          { label: "All tutorials", href: "/tutorials", primary: true },
+          { label: "All tutorials", href: "/tutorials" },
           { label: "Next: Inventory", href: "/tutorials/inventory" },
         ]}
         sections={sections}

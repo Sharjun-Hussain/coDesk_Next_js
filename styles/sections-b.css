@@ -27,15 +27,12 @@
   color: var(--ink);
 }
 
-.launch .eyebrow,
-.pricing .eyebrow {
+.launch .eyebrow {
   color: rgba(var(--ink-rgb), 0.8);
 }
 
 .launch .eyebrow-mark,
-.launch .eyebrow-mark::after,
-.pricing .eyebrow-mark,
-.pricing .eyebrow-mark::after {
+.launch .eyebrow-mark::after {
   background: var(--ink);
 }
 
@@ -51,9 +48,6 @@
   align-items: start;
 }
 
-.launch-copy .section-title {
-  font-size: var(--fs-3xl);
-}
 
 .launch .section-copy {
   color: rgba(var(--ink-rgb), 0.8);
@@ -132,12 +126,8 @@
 }
 
 .integration-head h3 {
+  font-size: var(--h3);
   max-width: 300px;
-  font-family: var(--font-display);
-  font-size: var(--fs-xl);
-  font-weight: 500;
-  line-height: 1.12;
-  letter-spacing: -0.02em;
 }
 
 /* Dual-track opposing big logo marquee --------------------------- */
@@ -373,7 +363,7 @@
 
 .testi-card-metric strong {
   font-family: var(--font-display);
-  font-size: var(--fs-3xl);
+  font-size: var(--h2);
   font-weight: 500;
   line-height: 1.12;
   letter-spacing: -0.02em;

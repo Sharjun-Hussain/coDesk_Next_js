@@ -182,12 +182,11 @@ export default function SerialsWarrantyTutorial() {
     <TutorialPage
       slug="serials-warranty"
       name="Serials & warranty"
-      eyebrow="Tutorials · A5 · Catalogue"
       title="Serials, IMEI & warranty"
       metaLabel="Receive with identity → sell the exact unit → honour the warranty"
       intro="The unit identity layer: serials and IMEIs captured at receiving (paste from the supplier's sheet), exact-unit claims at the POS that lock two terminals from double-selling one IMEI, the warranty type list and its variant → product → organization stamping chain, and the lookup your service desk answers warranty questions with."
       heroActions={[
-        { label: "All tutorials", href: "/tutorials", primary: true },
+        { label: "All tutorials", href: "/tutorials" },
         { label: "Next: Barcodes & labels", href: "/tutorials/barcodes" },
       ]}
       sections={sections}

@@ -158,12 +158,11 @@ export default function WastageReportsTutorial() {
     <TutorialPage
       slug="wastage-reports"
       name="Wastage & production reports"
-      eyebrow="Tutorials · D3 · Manufacturing"
       title="Wastage & production reports"
       metaLabel="Record loss with a reason → FIFO deduct → report it"
       intro="Everything the production process loses - raw material, semi-finished or finished goods - recorded with a mandatory reason and deducted FIFO from the right branch's batches, plus the three manufacturing reports that show planned vs produced vs lost."
       heroActions={[
-        { label: "All tutorials", href: "/tutorials", primary: true },
+        { label: "All tutorials", href: "/tutorials" },
         { label: "Next: Production orders", href: "/tutorials/production-orders" },
       ]}
       sections={sections}

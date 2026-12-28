@@ -459,7 +459,7 @@ export default function Header() {
           </div>
 
           <div className="nav-drawer-foot">
-            <button type="button" className="btn btn-acid btn-lg btn-block" data-demo="demo" onClick={closeAll}>
+            <button type="button" className="btn btn-acid btn-block" data-demo="demo" onClick={closeAll}>
               Book a 20-minute demo
               <ArrowUpRight size={18} />
             </button>

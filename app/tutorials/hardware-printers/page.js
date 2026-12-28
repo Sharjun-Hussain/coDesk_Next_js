@@ -228,12 +228,11 @@ export default function HardwarePrintersTutorial() {
     <TutorialPage
       slug="hardware-printers"
       name="Hardware & printers"
-      eyebrow="Tutorials · B9 · Sales & POS"
       title="Hardware & printers setup"
       metaLabel="QZ Tray · silent ESC/POS · drawer kick · scales & displays"
       intro="The physical counter: installing QZ Tray for silent thermal printing, selecting printers and matching templates to paper width, the cash-drawer kick through the printer's DK port, scanners, serial scales and the VFD customer display - plus the troubleshooting list for each."
       heroActions={[
-        { label: "All tutorials", href: "/tutorials", primary: true },
+        { label: "All tutorials", href: "/tutorials" },
         { label: "Next: Receipts & templates", href: "/tutorials/receipts" },
       ]}
       sections={sections}

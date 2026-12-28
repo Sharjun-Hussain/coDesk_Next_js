@@ -176,12 +176,11 @@ export default function PromotionsTutorial() {
     <TutorialPage
       slug="promotions"
       name="Promotions & loyalty"
-      eyebrow="Tutorials · B5 · Sales & POS"
       title="Promotions, coupons & loyalty"
       metaLabel="Seven promo types · Coupons with guards · Points that return honestly"
       intro="Discount with intent: the seven promotion types (percent, amount, fixed pack, buy-X-get-Y, bundle, price override, tiered), targeting by scope/schedule/channel, coupons with usage and per-customer limits, and the loyalty program - earn, VIP at 1,000 points, redeem, and automatic restoration on returns."
       heroActions={[
-        { label: "All tutorials", href: "/tutorials", primary: true },
+        { label: "All tutorials", href: "/tutorials" },
         { label: "Next: B2B sales lineage", href: "/tutorials/b2b-sales" },
       ]}
       sections={sections}

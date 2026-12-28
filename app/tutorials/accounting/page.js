@@ -233,12 +233,11 @@ export default function AccountingTutorial() {
   return (
     <>
             <TutorialPage slug="accounting" name="Accounting"
-        eyebrow="Tutorials · 06 · Accounting"
         title="Journals, payments & period close"
         metaLabel="Double-entry, mostly posted for you"
         intro="Sales, purchases and payroll book themselves - the Account Center is where you seed the chart, post what they can't, pay parties against open documents, age the balances and lock periods so the numbers stay final."
         heroActions={[
-          { label: "All tutorials", href: "/tutorials", primary: true },
+          { label: "All tutorials", href: "/tutorials" },
           { label: "Next: CRM", href: "/tutorials/crm" },
         ]}
         sections={sections}

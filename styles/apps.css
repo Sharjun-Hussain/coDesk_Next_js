@@ -31,9 +31,7 @@
 }
 
 .apps-item h3 {
-  font-size: var(--fs-xl);
-  font-weight: 600;
-  letter-spacing: -0.015em;
+  font-size: var(--h3);
 }
 
 .apps-item > p {

@@ -1,9 +1,8 @@
-"use client";
-
-import { useEffect, useState } from "react";
 import { SITE } from "@/data/site";
 import { ArrowUpRight } from "./Icons";
 import FaqAccordion from "./FaqAccordion";
+import PageHero from "./PageHero";
+import PageToc from "./PageToc";
 
 /*
  * Media support (add screenshots/video to any section):
@@ -53,128 +52,35 @@ function VideoBlock({ video }) {
 }
 
 export default function ResourcePage({
-  eyebrow,
   title,
   metaLabel,
   intro,
   heroActions,
-  heroStatus,
+  scene,
+  color = "#6a2ff0",
+  crumbs,
+  small,
   sections,
   contactTitle = "Still need a hand?",
   contactBody,
 }) {
-  const [activeId, setActiveId] = useState(sections[0]?.id ?? "");
-
-  useEffect(() => {
-    if (!sections.length) return;
-
-    const elements = sections
-      .map((s) => document.getElementById(s.id))
-      .filter(Boolean);
-
-    if (!elements.length) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-
-        if (visible.length > 0) {
-          setActiveId(visible[0].target.id);
-        }
-      },
-      {
-        rootMargin: "-18% 0px -62% 0px",
-        threshold: 0,
-      }
-    );
-
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, [sections]);
-
   return (
-    <article className="legal-page">
-      <div className="pricing-page-crumb">
-        <div className="container">
-          <nav className="breadcrumb" aria-label="Breadcrumb">
-            <a href="/">Home</a>
-            <span aria-hidden="true">/</span>
-            <span aria-current="page">{title}</span>
-          </nav>
-        </div>
-      </div>
+    <article className="page" style={{ "--c": color }}>
+      <PageHero
+        crumbs={crumbs}
+        title={title}
+        intro={small ? undefined : intro}
+        meta={metaLabel}
+        actions={heroActions}
+        scene={scene}
+        small={small}
+      />
 
-      <header className="legal-hero">
-        <div className="container">
-          <span className="eyebrow">
-            <span className="eyebrow-mark" aria-hidden="true" />
-            {eyebrow}
-          </span>
-          <h1>{title}</h1>
-          {heroStatus && (
-            <div className="resource-status-pill">
-              <i aria-hidden="true" />
-              <span>{heroStatus}</span>
-            </div>
-          )}
-          {metaLabel && <p className="legal-updated">{metaLabel}</p>}
-          <p className="legal-intro">{intro}</p>
-          {heroActions && heroActions.length > 0 && (
-            <div className="resource-hero-actions">
-              {heroActions.map((action) => (
-                <a
-                  key={action.label}
-                  href={action.href}
-                  className={
-                    action.primary ? "btn btn-primary" : "btn btn-ghost"
-                  }
-                >
-                  {action.label}
-                  <ArrowUpRight size={16} />
-                </a>
-              ))}
-            </div>
-          )}
-        </div>
-      </header>
+      <div className="container page-layout">
+        <PageToc items={sections.map(({ id, title: label }) => ({ id, title: label }))} />
 
-      <div className="container legal-layout">
-        <aside className="legal-toc" aria-label="On this page">
-          <span className="legal-toc-label">On this page</span>
-          <ol>
-            {sections.map((section, index) => {
-              const isActive = activeId === section.id;
-              return (
-                <li
-                  key={section.id}
-                  className={isActive ? "is-active" : undefined}
-                >
-                  <a
-                    href={`#${section.id}`}
-                    aria-current={isActive ? "location" : undefined}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      setActiveId(section.id);
-                      document
-                        .getElementById(section.id)
-                        ?.scrollIntoView({ behavior: "smooth", block: "start" });
-                    }}
-                  >
-                    <span>{String(index + 1).padStart(2, "0")}</span>
-                    {section.title}
-                  </a>
-                </li>
-              );
-            })}
-          </ol>
-          <a className="legal-back" href="/">
-            <span aria-hidden="true">←</span> Back to Homepage
-          </a>
-        </aside>
-
-        <div className="legal-body">
+        <div className="page-body">
+          {small && <p className="page-lead">{intro}</p>}
           {sections.map((section) => (
             <section id={section.id} key={section.id}>
               <h2>{section.title}</h2>
@@ -332,20 +238,20 @@ export default function ResourcePage({
             </section>
           ))}
 
-          <div className="legal-contact">
+          <div className="page-contact">
             <h2>{contactTitle}</h2>
             <p>
               {contactBody || (
                 <>
-                  Email <a href={`mailto:${SITE.email}`}>{SITE.email}</a> or
-                  call {SITE.phone} and our Colombo team will reply within one
+                  Email <a href={`mailto:${SITE.email}`}>{SITE.email}</a> or call{" "}
+                  <a href={`tel:${SITE.phone}`}>{SITE.phoneDisplay}</a>. We reply within one
                   business day.
                 </>
               )}
             </p>
-            <a className="link-arrow" href={`mailto:${SITE.email}`}>
-              Contact CoDesk Support
-              <ArrowUpRight size={17} />
+            <a className="mod-btn" href={`mailto:${SITE.email}`}>
+              Email us
+              <ArrowUpRight size={18} />
             </a>
           </div>
         </div>
@@ -353,4 +259,3 @@ export default function ResourcePage({
     </article>
   );
 }
-

@@ -287,12 +287,11 @@ export default function HrmTutorial() {
   return (
     <>
             <TutorialPage slug="hrm" name="HRM & payroll"
-        eyebrow="Tutorials · 08 · HRM & payroll"
         title="Employees to payslips"
         metaLabel="Org → employee → attendance → leave → payroll → lifecycle"
         intro="The full employment lifecycle in one module: structure your org, hire into a master record, capture time from biometric devices or manually, run monthly payroll with EPF/ETF exports, and handle everything from probation to full & final settlement."
         heroActions={[
-          { label: "All tutorials", href: "/tutorials", primary: true },
+          { label: "All tutorials", href: "/tutorials" },
           { label: "Back to start: products", href: "/tutorials/create-product" },
         ]}
         sections={sections}

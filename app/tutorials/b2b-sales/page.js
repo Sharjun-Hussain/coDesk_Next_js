@@ -157,12 +157,11 @@ export default function B2bSalesTutorial() {
     <TutorialPage
       slug="b2b-sales"
       name="B2B sales lineage"
-      eyebrow="Tutorials · B6 · Sales & POS"
       title="B2B sales lineage: quotation to payment"
       metaLabel="Quote → order → dispatch → invoice → money"
       intro="The document chain that carries a B2B deal from offer to bank: which conversions exist, what each one posts to stock and receivables (and what deliberately posts nothing), how channels split the same sales engine, and the PDFs customers approve, sign and file."
       heroActions={[
-        { label: "All tutorials", href: "/tutorials", primary: true },
+        { label: "All tutorials", href: "/tutorials" },
         { label: "Next: Payments & tenders", href: "/tutorials/payments-offline" },
       ]}
       sections={sections}

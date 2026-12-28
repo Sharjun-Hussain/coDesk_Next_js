@@ -493,12 +493,14 @@ export default function WebhooksDocPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
       <ResourcePage
-        eyebrow="Resources · Developers · Webhooks"
+        scene="hook"
+        color="#b8106f"
+        crumbs={[{ label: "API docs", href: "/docs" }]}
         title="Webhook Documentation"
         metaLabel="Outbound events · Shopify · WooCommerce · WhatsApp · Lead capture"
-        intro="Subscribe to CRM events with signed deliveries, and bring orders in from Shopify, WooCommerce, WhatsApp or your own storefront - every setup documented end to end."
+        intro="When something happens in CoDesk, your other systems know right away."
         heroActions={[
-          { label: "API reference", href: "/docs", primary: true },
+          { label: "API reference", href: "/docs" },
           { label: "Apps docs", href: "/docs/apps" },
           { label: "System status", href: "/status" },
         ]}

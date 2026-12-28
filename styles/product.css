@@ -9,11 +9,7 @@
 }
 
 .mod h2 {
-  font-size: clamp(30px, 3.4vw, 46px);
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.04em;
-  text-wrap: balance;
+  font-size: var(--h2);
 }
 
 /* Hero */
@@ -43,12 +39,8 @@
 }
 
 .mod-hero h1 {
+  font-size: var(--h1);
   margin: 20px 0 18px;
-  font-size: clamp(38px, 4.5vw, 66px);
-  font-weight: 700;
-  line-height: 1.03;
-  letter-spacing: -0.045em;
-  text-wrap: balance;
   animation: mod-rise 0.9s var(--ease) both;
 }
 
@@ -130,6 +122,7 @@
 }
 
 .mod-story h2 {
+  font-size: var(--h2-panel);
   margin-bottom: 12px;
 }
 
@@ -137,9 +130,6 @@
   padding: 0 14px;
 }
 
-.mod-story:not(:first-child) h2 {
-  font-size: clamp(27px, 2.5vw, 36px);
-}
 
 .mod p {
   text-wrap: pretty;
@@ -221,9 +211,7 @@
 }
 
 .mod-detail h3 {
-  font-size: 20px;
-  font-weight: 700;
-  letter-spacing: -0.025em;
+  font-size: var(--h3-small);
 }
 
 .mod-detail summary i {
@@ -953,7 +941,8 @@
 
 @keyframes m-bounce {
   0% {
-    transform: translateX(-16em);
+    opacity: 0;
+    transform: translateX(-3em);
   }
   45% {
     transform: translateX(4.6em);
@@ -1034,9 +1023,7 @@
   }
 
   .mod-btn {
-    height: 54px;
-    padding: 0 20px;
-    font-size: 16px;
+    padding: 0 22px;
   }
 
   .mod-stories {

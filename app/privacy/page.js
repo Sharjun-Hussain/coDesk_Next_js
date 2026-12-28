@@ -1,4 +1,4 @@
-import LegalPage from "@/components/LegalPage";
+import ResourcePage from "@/components/ResourcePage";
 import { pageMeta } from "@/data/seo";
 import { SITE } from "@/data/site";
 
@@ -109,12 +109,14 @@ export default function PrivacyPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
-      <LegalPage
-        eyebrow="Legal"
+      <ResourcePage
+        scene="guard"
+        color="#0a62c4"
         title="Privacy Policy"
-        updated="1 December 2026"
-        intro="Your business data is yours. This policy explains what we collect, why we collect it, and the controls you have. No dark patterns, no data sales."
+        metaLabel="Last updated 1 December 2026"
+        intro="Your business data is yours. We do not sell it."
         sections={sections}
+        contactTitle="Still have questions?"
       />
     </>
   );

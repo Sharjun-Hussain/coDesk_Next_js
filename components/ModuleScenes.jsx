@@ -2,7 +2,7 @@ import { Bolt, Box as BoxIcon, Cart, Chart, Check, IdCard, Mail, Phone, Receipt,
 
 /* Pictures for the module pages, drawn on a 30 x 22 em canvas.
    `m` picks a movement from styles/product.css and `t` says when it starts. */
-function Box({ x, y, w, h, m, t = 0, d, fx, fy, className = "", style, children }) {
+export function Box({ x, y, w, h, m, t = 0, d, fx, fy, className = "", style, children }) {
   const em = (n) => (n === undefined ? undefined : `${n}em`);
   return (
     <div
@@ -25,14 +25,14 @@ function Box({ x, y, w, h, m, t = 0, d, fx, fy, className = "", style, children 
   );
 }
 
-const T = ({ m = "up", t, className, children }) => (
+export const T = ({ m = "up", t, className, children }) => (
   <span className={className} data-m={m} style={{ "--t": `${t}s` }}>
     {children}
   </span>
 );
 
 /** Lines drawn between things. Each is [path, start time]. */
-function Lines({ paths, color = "rgba(255,255,255,.55)" }) {
+export function Lines({ paths, color = "rgba(255,255,255,.55)" }) {
   return (
     <svg className="ms-lines" viewBox="0 0 30 22" fill="none" stroke={color} strokeWidth=".22" strokeLinecap="round">
       {paths.map(([d, t]) => (
@@ -42,7 +42,7 @@ function Lines({ paths, color = "rgba(255,255,255,.55)" }) {
   );
 }
 
-function Tick({ t, x, y }) {
+export function Tick({ t, x, y }) {
   return (
     <Box x={x} y={y} w={2.6} h={2.6} m="pop" t={t} className="mi is-good">
       <Check size={20} />
@@ -50,7 +50,7 @@ function Tick({ t, x, y }) {
   );
 }
 
-function Face({ skin = "#c98a5b", hair = "#2a1a12", shirt = "#6a2ff0" }) {
+export function Face({ skin = "#c98a5b", hair = "#2a1a12", shirt = "#6a2ff0" }) {
   return (
     <svg className="ms-face" viewBox="0 0 40 40">
       <circle cx="20" cy="20" r="20" fill="#e9e2fb" />

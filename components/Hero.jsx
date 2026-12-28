@@ -91,11 +91,11 @@ export default function Hero() {
         </p>
 
         <div className="hero-actions">
-          <button type="button" className="btn btn-acid btn-lg" data-demo="trial">
+          <button type="button" className="btn btn-acid" data-demo="trial">
             Start free trial
             <ArrowUpRight size={18} />
           </button>
-          <button type="button" className="btn btn-ghost btn-lg" data-demo="demo">
+          <button type="button" className="btn btn-ghost" data-demo="demo">
             <span className="btn-play" aria-hidden="true">
               <Play size={12} />
             </span>

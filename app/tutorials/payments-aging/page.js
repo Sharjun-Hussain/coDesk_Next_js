@@ -205,12 +205,11 @@ export default function PaymentsAgingTutorial() {
   return (
     <>
             <TutorialPage slug="payments-aging" name="Payments & aging"
-        eyebrow="Tutorials · E3 · Accounting"
         title="Payments, bills & aging (AR/AP)"
         metaLabel="Record → allocate → reverse → statement → age"
         intro="The receivables and payables loop: record customer and supplier payments, allocate them against invoices and bills (or leave them unallocated), reverse mistakes without deleting anything, read party statements to settle disputes, and work the five aging buckets - Not due, 1-30, 31-60, 61-90, Over 90 - across AR, AP and distributor reports."
         heroActions={[
-          { label: "All tutorials", href: "/tutorials", primary: true },
+          { label: "All tutorials", href: "/tutorials" },
           { label: "Next: Accounting & journals", href: "/tutorials/accounting" },
         ]}
         sections={sections}

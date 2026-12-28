@@ -1,5 +1,5 @@
 import { Check, Truck } from "./Icons";
-import { ITEMS, Photo, TOTAL, money } from "./LiveScene";
+import { ITEMS, Photo, TOTAL, money } from "./samples";
 
 /* Small looping pictures, one per suite. The motion is in styles/scenes.css:
    `.a-*` picks the movement and `--t` says when it starts. */

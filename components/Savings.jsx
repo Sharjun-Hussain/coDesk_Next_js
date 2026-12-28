@@ -38,7 +38,7 @@ export default function Savings() {
       <div className="container">
         <div className="section-head section-head-split savings-head">
           <div>
-            <span className="eyebrow eyebrow-on-dark" data-reveal>
+            <span className="eyebrow" data-reveal>
               <span className="eyebrow-mark" aria-hidden="true" />
               ROI Calculator
             </span>
@@ -105,10 +105,6 @@ export default function Savings() {
           </div>
 
           <div className="savings-controls" data-reveal>
-            <div className="savings-controls-head">
-              <span>Your operation</span>
-            </div>
-
             <div className="range-field">
               <div className="range-label">
                 <label htmlFor="locations">Locations / branches</label>
@@ -116,6 +112,8 @@ export default function Savings() {
               </div>
               <input
                 id="locations"
+                className="slider"
+                style={{ "--fill": `${((locations - 1) / 24) * 100}%` }}
                 type="range"
                 min="1"
                 max="25"
@@ -137,6 +135,8 @@ export default function Savings() {
               </div>
               <input
                 id="orders"
+                className="slider"
+                style={{ "--fill": `${((orders - 1000) / 49000) * 100}%` }}
                 type="range"
                 min="1000"
                 max="50000"
@@ -161,7 +161,7 @@ export default function Savings() {
 
             <button
               type="button"
-              className="btn btn-acid btn-block"
+              className="mod-btn"
               data-demo="demo"
             >
               Get a tailored ROI report

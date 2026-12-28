@@ -22,11 +22,7 @@
 }
 
 .final-cta h2 {
-  font-size: clamp(44px, 5.6vw, 84px);
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.05em;
-  text-wrap: balance;
+  font-size: var(--h2);
 }
 
 .final-cta p {
@@ -48,16 +44,16 @@
   align-items: center;
   justify-content: center;
   gap: 10px;
-  height: 62px;
+  height: 58px;
   padding: 0 28px;
   border: 0;
   border-radius: 99px;
   background: #150e33;
   color: #fff;
   font: inherit;
-  font-size: 18px;
+  font-size: 17px;
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.015em;
   white-space: nowrap;
   cursor: pointer;
   transition: transform 0.35s cubic-bezier(0.34, 1.6, 0.5, 1);

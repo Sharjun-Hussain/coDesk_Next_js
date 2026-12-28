@@ -168,12 +168,11 @@ export default function ReturnsExchangesTutorial() {
     <TutorialPage
       slug="returns-exchanges"
       name="Returns & exchanges"
-      eyebrow="Tutorials · B7 · Sales & POS"
       title="Returns, exchanges & exchange slips"
       metaLabel="Return → restore → reverse · Slip → redeem within policy"
       intro="The counter when goods come back: sales returns that restore stock and reverse revenue (with loyalty points handed back automatically), exchange slips that hold credit within your policy window, the exchange counter settings that enforce it all, and settlement options from refund to offset."
       heroActions={[
-        { label: "All tutorials", href: "/tutorials", primary: true },
+        { label: "All tutorials", href: "/tutorials" },
         { label: "Next: Promotions & loyalty", href: "/tutorials/promotions" },
       ]}
       sections={sections}

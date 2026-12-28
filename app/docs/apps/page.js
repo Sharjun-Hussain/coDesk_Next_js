@@ -487,12 +487,14 @@ export default function AppsDocPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
       <ResourcePage
-        eyebrow="Resources · Developers · Apps"
+        scene="apps"
+        color="#04724f"
+        crumbs={[{ label: "API docs", href: "/docs" }]}
         title="Apps Documentation"
         metaLabel="Marketplace lifecycle · Shopify · WooCommerce · Daraz · WhatsApp · Text.lk"
-        intro="How apps install, gate by plan and connect to your workspace - with step-by-step setup for every live integration in the marketplace."
+        intro="Connect your online stores and messaging apps, step by step."
         heroActions={[
-          { label: "API reference", href: "/docs", primary: true },
+          { label: "API reference", href: "/docs" },
           { label: "Webhook guides", href: "/docs/webhooks" },
           { label: "Help Centre", href: "/help" },
         ]}

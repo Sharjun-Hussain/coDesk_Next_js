@@ -209,12 +209,11 @@ export default function InventoryTutorial() {
   return (
     <>
             <TutorialPage slug="inventory" name="Inventory"
-        eyebrow="Tutorials · 04 · Inventory"
         title="Transfers, adjustments & batch metadata"
         metaLabel="Aggregate + batches + serials, moved together"
         intro="Physical stock only matches the system if every discrepancy goes through a document. This tutorial covers adjustments for counts and shrinkage, branch-to-batch-faithful transfers, batch metadata fixes and the serial/IMEI rules that keep tracked products honest."
         heroActions={[
-          { label: "All tutorials", href: "/tutorials", primary: true },
+          { label: "All tutorials", href: "/tutorials" },
           { label: "Next: Permissions", href: "/tutorials/permissions" },
         ]}
         sections={sections}

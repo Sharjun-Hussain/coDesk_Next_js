@@ -1,4 +1,5 @@
 import { Check } from "./Icons";
+import SplitText from "./SplitText";
 
 const COMPARISON_GROUPS = [
   {
@@ -63,14 +64,14 @@ function CellValue({ value }) {
   if (value === true) {
     return (
       <span className="cmp-check" aria-label="Included">
-        <Check size={14} />
+        <Check size={18} />
       </span>
     );
   }
   if (value === false) {
     return (
       <span className="cmp-dash" aria-label="Not included">
-        -
+        –
       </span>
     );
   }
@@ -79,27 +80,12 @@ function CellValue({ value }) {
 
 export default function PricingComparison() {
   return (
-    <section className="cmp-section section" id="compare">
+    <section className="cmp section" id="compare">
       <div className="container">
-        <div className="section-head section-head-split cmp-head">
-          <div>
-            <span className="eyebrow">
-              <span className="eyebrow-mark" aria-hidden="true" />
-              Plan comparison
-            </span>
-            <h2 className="section-title">Compare every feature.</h2>
-          </div>
-          <div className="section-head-side">
-            <p>
-              See every real module included across Launch, Scale and
-              Enterprise - from offline POS, KOT and barcode inventory to
-              manufacturing, CRM, HRM payroll and accounting.
-            </p>
-          </div>
-        </div>
+        <SplitText text="Compare every feature." className="section-title" />
 
-        <div className="cmp-table-wrap">
-          <table className="cmp-table">
+        <div className="cmp-wrap" tabIndex={0} role="region" aria-label="Plan comparison">
+          <table>
             <thead>
               <tr>
                 <th scope="col">Feature</th>

@@ -274,12 +274,11 @@ export default function CreateProductTutorial() {
   return (
     <>
             <TutorialPage slug="create-product" name="Create a product"
-        eyebrow="Tutorials · 01 · Catalogue"
         title="Create a product"
         metaLabel="Categories → units → product → variants → opening stock → verify"
         intro="The complete catalogue workflow: structure your masters once, then create products with the right SKU, barcode, pricing and opening stock so they sell from the first scan."
         heroActions={[
-          { label: "All tutorials", href: "/tutorials", primary: true },
+          { label: "All tutorials", href: "/tutorials" },
           { label: "Next: Purchases", href: "/tutorials/purchases" },
         ]}
         sections={sections}

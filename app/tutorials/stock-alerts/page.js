@@ -164,12 +164,11 @@ export default function StockAlertsTutorial() {
     <TutorialPage
       slug="stock-alerts"
       name="Stock alerts & reports"
-      eyebrow="Tutorials · C3 · Purchasing & inventory"
       title="Stock alerts & inventory reports"
       metaLabel="Thresholds → 08:30 digest → the report set → weekly rhythm"
       intro="Never run out silently: per-variant and global low-stock thresholds, the daily 08:30 email digest that lists everything below them, the seven inventory reports (low stock, insights, current value, movement matrix, item history, adjustments, summary) and the weekly rhythm that keeps stock honest."
       heroActions={[
-        { label: "All tutorials", href: "/tutorials", primary: true },
+        { label: "All tutorials", href: "/tutorials" },
         { label: "Next: Inventory control", href: "/tutorials/inventory" },
       ]}
       sections={sections}

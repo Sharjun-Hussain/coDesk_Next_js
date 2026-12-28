@@ -214,12 +214,11 @@ export default function KotDiningTutorial() {
   return (
     <>
             <TutorialPage slug="kot-dining" name="Dining, KOT & kitchen display"
-        eyebrow="Tutorials · B8 · Sales & POS"
         title="Dining, KOT & kitchen display"
         metaLabel="Floor plan → table order → kitchen ticket → serve → settle"
         intro="The restaurant loop in CoDesk: build the floor plan, take table orders with modifiers, push kitchen order tickets to the display board, work the pending → preparing → ready → served flow, and settle the table so stock and accounting close the loop."
         heroActions={[
-          { label: "All tutorials", href: "/tutorials", primary: true },
+          { label: "All tutorials", href: "/tutorials" },
           { label: "Next: POS layouts", href: "/tutorials/pos-layouts" },
         ]}
         sections={sections}

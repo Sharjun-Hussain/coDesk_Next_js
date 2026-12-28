@@ -239,12 +239,11 @@ export default function PermissionsTutorial() {
   return (
     <>
             <TutorialPage slug="permissions" name="Roles & permissions"
-        eyebrow="Tutorials · 05 · Access control"
         title="Roles & permissions, fully explained"
         metaLabel="module:action keys → wildcards → fallbacks → branch → plan → capability"
         intro="One denial error, five possible causes. This tutorial walks the exact check chain CoDesk runs on every action - login, branch access, permission keys with their fallbacks, plan module gates and tenant capabilities - so you can grant the right thing the first time and diagnose denials in seconds."
         heroActions={[
-          { label: "All tutorials", href: "/tutorials", primary: true },
+          { label: "All tutorials", href: "/tutorials" },
           { label: "Next: Accounting", href: "/tutorials/accounting" },
         ]}
         sections={sections}

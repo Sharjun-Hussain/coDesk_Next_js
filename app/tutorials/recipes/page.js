@@ -186,12 +186,11 @@ export default function RecipesTutorial() {
   return (
     <>
             <TutorialPage slug="recipes" name="Recipes (BOM)"
-        eyebrow="Tutorials · D1 · Manufacturing"
         title="Recipes (BOM) setup"
         metaLabel="Finished good → raw materials → quantities → waste → cost"
         intro="The bill of materials behind every production run: which raw materials make one unit, in what quantities, with what waste - and how the cost roll-up tells you (before you produce) whether the finished good is priced to make money."
         heroActions={[
-          { label: "All tutorials", href: "/tutorials", primary: true },
+          { label: "All tutorials", href: "/tutorials" },
           { label: "Next: Production orders", href: "/tutorials/production-orders" },
         ]}
         sections={sections}

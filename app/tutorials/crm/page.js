@@ -246,12 +246,11 @@ export default function CrmTutorial() {
   return (
     <>
             <TutorialPage slug="crm" name="CRM"
-        eyebrow="Tutorials · 07 · CRM"
         title="From lead to won deal"
         metaLabel="Capture → qualify → pipeline → quote → close → hand off"
         intro="Leads come in from forms, chat, WhatsApp, LinkedIn and your marketplaces - this tutorial shows how to work them through the pipeline, quote without leaving the deal, and push every stage change to your own systems in real time."
         heroActions={[
-          { label: "All tutorials", href: "/tutorials", primary: true },
+          { label: "All tutorials", href: "/tutorials" },
           { label: "Next: HRM & payroll", href: "/tutorials/hrm" },
         ]}
         sections={sections}

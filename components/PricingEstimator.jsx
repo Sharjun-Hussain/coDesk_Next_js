@@ -1,7 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { ArrowUpRight } from "./Icons";
+import { ArrowUpRight, Store, Truck } from "./Icons";
+import SplitText from "./SplitText";
 
 const PLAN_CONFIG = {
   Launch: {
@@ -73,219 +74,113 @@ export default function PricingEstimator() {
     if (users < cfg.includedUsers) setUsers(cfg.includedUsers);
   };
 
+  const { cfg } = breakdown;
+  const sliders = [
+    ["est-branches", "Shops", `${cfg.includedBranches} included`, branches, setBranches, 1, 15],
+    ["est-users", "People", `${cfg.includedUsers} included`, users, setUsers, 1, 40],
+    ["est-dms", "Van sales reps", "Rs 3,500 each", dmsReps, setDmsReps, 0, 15],
+    !cfg.ecommerceIncluded && ["est-stores", "Online stores", "Rs 1,500 each", stores, setStores, 0, 4],
+  ].filter(Boolean);
+  const lines = [
+    [`${plan} plan`, formatRs(breakdown.base)],
+    [`${breakdown.extraBranches} extra shops`, formatRs(breakdown.branchCost)],
+    [`${breakdown.extraUsers} extra people`, formatRs(breakdown.userCost)],
+    [`${dmsReps} van sales reps`, formatRs(breakdown.dmsCost)],
+    ["Online store sync", cfg.ecommerceIncluded ? "Included" : formatRs(breakdown.ecomCost)],
+  ];
+
   return (
-    <section className="estimator-section section" id="estimator">
+    <section className="est section" id="estimator">
       <div className="container">
-        <div className="section-head section-head-split estimator-head">
-          <div>
-            <span className="eyebrow eyebrow-on-dark">
-              <span className="eyebrow-mark" aria-hidden="true" />
-              Estimate your bill
-            </span>
-            <h2 className="section-title">
-              Calculate your exact
-              <br />
-              monthly LKR total.
-            </h2>
-          </div>
-          <div className="section-head-side">
-            <p>
-              No guesswork when adding branches or staff. Pick your base plan
-              and adjust your team size below to see the exact monthly total.
-            </p>
-          </div>
-        </div>
-
-        <div className="estimator-grid">
-          <div className="estimator-controls">
-            <div className="estimator-row-switches">
-              <div className="estimator-switch-group">
-                <span className="estimator-label">Base plan</span>
-                <div className="estimator-seg" role="group" aria-label="Base plan">
-                  {["Launch", "Scale"].map((name) => (
-                    <button
-                      key={name}
-                      type="button"
-                      className={plan === name ? "is-active" : ""}
-                      onClick={() => handlePlanChange(name)}
-                    >
-                      {name}
-                    </button>
-                  ))}
-                </div>
+        <SplitText text="Build your price." className="section-title" />
+        <div className="est-grid">
+          <div className="est-play">
+            <div className="est-town" aria-hidden="true">
+              <div className="est-shops">
+                {Array.from({ length: branches }, (_, i) => (
+                  <i key={i}>
+                    <Store size={30} />
+                  </i>
+                ))}
               </div>
-
-              <div className="estimator-switch-group">
-                <span className="estimator-label">Billing cycle</span>
-                <div className="estimator-seg" role="group" aria-label="Billing cycle">
-                  <button
-                    type="button"
-                    className={!annual ? "is-active" : ""}
-                    onClick={() => setAnnual(false)}
-                  >
-                    Monthly
-                  </button>
-                  <button
-                    type="button"
-                    className={annual ? "is-active" : ""}
-                    onClick={() => setAnnual(true)}
-                  >
-                    Annual (−20%)
-                  </button>
-                </div>
+              <div className="est-people">
+                {Array.from({ length: users }, (_, i) => (
+                  <i key={i} />
+                ))}
+              </div>
+              <div className="est-vans">
+                {Array.from({ length: dmsReps }, (_, i) => (
+                  <i key={i}>
+                    <Truck size={24} />
+                  </i>
+                ))}
               </div>
             </div>
 
-            <div className="estimator-sliders">
-              <div className="range-field">
-                <div className="range-label">
-                  <label htmlFor="est-branches">
-                    Branches / outlets{" "}
-                    <small>({breakdown.cfg.includedBranches} included)</small>
+            <div className="est-sliders">
+              {sliders.map(([id, label, note, value, set, min, max]) => (
+                <div key={id}>
+                  <label htmlFor={id}>
+                    {label} <small>{note}</small>
                   </label>
-                  <output htmlFor="est-branches">{branches}</output>
-                </div>
-                <input
-                  id="est-branches"
-                  type="range"
-                  min={1}
-                  max={15}
-                  step={1}
-                  value={branches}
-                  onChange={(e) => setBranches(Number(e.target.value))}
-                />
-              </div>
-
-              <div className="range-field">
-                <div className="range-label">
-                  <label htmlFor="est-users">
-                    Team members / users{" "}
-                    <small>({breakdown.cfg.includedUsers} included)</small>
-                  </label>
-                  <output htmlFor="est-users">{users}</output>
-                </div>
-                <input
-                  id="est-users"
-                  type="range"
-                  min={1}
-                  max={40}
-                  step={1}
-                  value={users}
-                  onChange={(e) => setUsers(Number(e.target.value))}
-                />
-              </div>
-
-              <div className="range-field">
-                <div className="range-label">
-                  <label htmlFor="est-dms">
-                    CoDesk DMS field reps{" "}
-                    <small>(Rs 3,500 / rep)</small>
-                  </label>
-                  <output htmlFor="est-dms">{dmsReps}</output>
-                </div>
-                <input
-                  id="est-dms"
-                  type="range"
-                  min={0}
-                  max={15}
-                  step={1}
-                  value={dmsReps}
-                  onChange={(e) => setDmsReps(Number(e.target.value))}
-                />
-              </div>
-
-              {!breakdown.cfg.ecommerceIncluded && (
-                <div className="range-field">
-                  <div className="range-label">
-                    <label htmlFor="est-stores">
-                      E-commerce stores{" "}
-                      <small>(Shopify / Woo / Daraz · Rs 1,500 / store)</small>
-                    </label>
-                    <output htmlFor="est-stores">{stores}</output>
-                  </div>
+                  <output htmlFor={id}>{value}</output>
                   <input
-                    id="est-stores"
+                    id={id}
+                    className="slider"
                     type="range"
-                    min={0}
-                    max={4}
-                    step={1}
-                    value={stores}
-                    onChange={(e) => setStores(Number(e.target.value))}
+                    min={min}
+                    max={max}
+                    value={value}
+                    style={{ "--fill": `${((value - min) / (max - min)) * 100}%` }}
+                    onChange={(event) => set(Number(event.target.value))}
                   />
                 </div>
-              )}
+              ))}
             </div>
           </div>
 
-          <aside className="estimator-summary">
-            <div className="estimator-summary-head">
-              <span>Monthly breakdown</span>
-              <strong>{plan} Plan</strong>
+          <div className="est-bill">
+            <div className="plans-toggle" role="group" aria-label="Plan">
+              {["Launch", "Scale"].map((name) => (
+                <button
+                  key={name}
+                  type="button"
+                  aria-pressed={plan === name}
+                  onClick={() => handlePlanChange(name)}
+                >
+                  {name}
+                </button>
+              ))}
             </div>
-
-            <div className="estimator-lines">
-              <div className="estimator-line">
-                <span>
-                  {plan} base ({annual ? "annual rate" : "monthly"})
-                </span>
-                <b>{formatRs(breakdown.base)}</b>
-              </div>
-              <div className="estimator-line">
-                <span>
-                  Extra branches ({breakdown.extraBranches} ×{" "}
-                  {formatRs(breakdown.cfg.extraBranch)})
-                </span>
-                <b>{formatRs(breakdown.branchCost)}</b>
-              </div>
-              <div className="estimator-line">
-                <span>
-                  Extra team members ({breakdown.extraUsers} ×{" "}
-                  {formatRs(breakdown.cfg.extraUser)})
-                </span>
-                <b>{formatRs(breakdown.userCost)}</b>
-              </div>
-              <div className="estimator-line">
-                <span>CoDesk DMS field reps ({dmsReps} × Rs 3,500)</span>
-                <b>{formatRs(breakdown.dmsCost)}</b>
-              </div>
-              <div className="estimator-line">
-                <span>E-commerce channel sync</span>
-                <b>
-                  {breakdown.cfg.ecommerceIncluded
-                    ? "Included"
-                    : formatRs(breakdown.ecomCost)}
-                </b>
-              </div>
+            <div className="plans-toggle" role="group" aria-label="Billing period">
+              <button type="button" aria-pressed={!annual} onClick={() => setAnnual(false)}>
+                Monthly
+              </button>
+              <button type="button" aria-pressed={annual} onClick={() => setAnnual(true)}>
+                Annual <b>-20%</b>
+              </button>
             </div>
-
-            <div className="estimator-total">
-              <div>
-                <span>Estimated monthly total</span>
-                {breakdown.annualSavingsPerYear > 0 && (
-                  <small>
-                    Saves {formatRs(breakdown.annualSavingsPerYear)}/year on annual
-                  </small>
-                )}
-              </div>
-              <strong>
-                {formatRs(breakdown.total)}
-                <span>/mo</span>
-              </strong>
-            </div>
-
-            <button
-              type="button"
-              className="btn btn-acid btn-lg btn-block"
-              data-demo="trial"
-              data-plan={plan}
-            >
-              Start 14-day free trial
-              <ArrowUpRight size={17} />
+            <dl>
+              {lines.map(([label, amount]) => (
+                <div key={label.replace(/^\d+ /, "")}>
+                  <dt>{label}</dt>
+                  <dd>{amount}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="est-total">
+              <strong key={breakdown.total}>{formatRs(breakdown.total)}</strong> /month
+            </p>
+            {breakdown.annualSavingsPerYear > 0 && (
+              <p className="est-save">You save {formatRs(breakdown.annualSavingsPerYear)} a year</p>
+            )}
+            <button type="button" className="mod-btn" data-demo="trial" data-plan={plan}>
+              Start free for 14 days
+              <ArrowUpRight size={18} />
             </button>
-          </aside>
+          </div>
         </div>
       </div>
     </section>
   );
 }
-

@@ -208,12 +208,11 @@ export default function ProductionOrdersTutorial() {
   return (
     <>
             <TutorialPage slug="production-orders" name="Production orders"
-        eyebrow="Tutorials · D2 · Manufacturing"
         title="Production orders: plan, complete & cost a run"
         metaLabel="Plan (pending) → complete (FIFO deduct) → wastage → reports"
         intro="Turn a recipe into finished stock: plan the run with a reference cost, complete it so raw materials deduct FIFO and finished goods land as a new batch at the computed unit cost, record what the process lost, and verify it all in the manufacturing reports."
         heroActions={[
-          { label: "All tutorials", href: "/tutorials", primary: true },
+          { label: "All tutorials", href: "/tutorials" },
           { label: "Next: Recipes (BOM)", href: "/tutorials/recipes" },
         ]}
         sections={sections}

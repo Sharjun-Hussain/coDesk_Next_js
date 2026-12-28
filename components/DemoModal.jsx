@@ -321,7 +321,7 @@ export default function DemoModal() {
                 </label>
               </div>
 
-              <button type="submit" className="btn btn-acid btn-lg btn-block">
+              <button type="submit" className="btn btn-acid btn-block">
                 {copy.submit}
                 <ArrowUpRight size={18} />
               </button>

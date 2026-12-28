@@ -42,7 +42,7 @@ const sections = [
         tag: "02 · Learn",
         title: "Step-by-step tutorials",
         detail:
-          "Eight guided walkthroughs: products, purchases, POS, inventory, permissions, accounting, CRM and payroll.",
+          "Guided walkthroughs: products, purchases, POS, inventory, permissions, accounting, CRM and payroll.",
         href: "/tutorials",
       },
       {
@@ -227,7 +227,7 @@ const sections = [
       {
         tag: "Learn",
         title: "Tutorials",
-        detail: "Eight guided walkthroughs of real workflows, step by step.",
+        detail: "Guided walkthroughs of real workflows, step by step.",
         href: "/tutorials",
       },
       {
@@ -263,12 +263,13 @@ export default function HelpPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
       <ResourcePage
-        eyebrow="Resources · Help Centre"
+        scene="printer"
+        color="#0a62c4"
         title="Help Centre"
         metaLabel="Colombo support · Mon-Sat 8:30 AM - 6:30 PM IST"
-        intro="Everything you need to set up CoDesk, train your branch staff, and fix what went wrong - real troubleshooting for the POS, stock, permissions, accounting and integrations, plus direct channels to a human in Colombo."
+        intro="Something stuck? Find the fix here, or talk to a person in Colombo."
         heroActions={[
-          { label: "Browse FAQ", href: "/faq", primary: true },
+          { label: "Browse FAQ", href: "/faq" },
           { label: "Tutorials", href: "/tutorials" },
           { label: "Migration guide", href: "/migration" },
         ]}

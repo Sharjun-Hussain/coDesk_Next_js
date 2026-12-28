@@ -504,15 +504,15 @@ export default function DocsPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
       <ResourcePage
-        eyebrow="Resources · Developers"
+        scene="api"
+        color="#2b2059"
         title="API Documentation"
         metaLabel="REST API v1 · JSON · JWT & API keys · Webhooks"
-        intro="Connect custom storefronts, BI dashboards, scanners and external software directly to CoDesk inventory, sales, purchases and accounting - with the same permissions your team already uses."
+        intro="Connect your own website, app or dashboard straight to CoDesk."
         heroActions={[
           {
             label: "Request API access",
             href: `mailto:${SITE.salesEmail}?subject=API%20Sandbox%20Access`,
-            primary: true,
           },
           { label: "Webhook guides", href: "/docs/webhooks" },
           { label: "Apps docs", href: "/docs/apps" },
