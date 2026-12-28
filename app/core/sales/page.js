@@ -14,7 +14,7 @@ const stories = [
     scene: "offline",
     tone: "dark",
     title: "Internet down? Keep billing.",
-    body: "Every bill is saved and sent once when you are back online.",
+    body: "On plans with offline billing, every bill is saved and sent when you are back.",
   },
   {
     scene: "split",

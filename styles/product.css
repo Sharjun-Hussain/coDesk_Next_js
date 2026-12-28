@@ -262,6 +262,10 @@
   font-weight: 700;
 }
 
+.mod-detail dd {
+  margin: 0;
+}
+
 .mod-detail ul {
   display: grid;
   gap: 10px;
