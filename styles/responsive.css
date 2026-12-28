@@ -28,15 +28,6 @@
     position: static;
     max-width: 700px;
   }
-
-  .footer-top {
-    grid-template-columns: 1fr;
-    gap: 44px;
-  }
-
-  .footer-brand p {
-    max-width: 420px;
-  }
 }
 
 @media (max-width: 1023px) {
@@ -154,21 +145,6 @@
   .testi-sub {
     max-width: 560px;
     padding-bottom: 0;
-  }
-
-  .footer-columns {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 32px 24px;
-  }
-
-  .footer-newsletter {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 22px;
-  }
-
-  .newsletter {
-    width: min(460px, 100%);
   }
 
   .demo-modal-grid {
@@ -333,23 +309,6 @@
     width: 100%;
   }
 
-  .footer-columns {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .footer-bottom {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .footer-bottom-links {
-    margin-left: 0;
-  }
-
-  .footer-top-link {
-    display: none;
-  }
-
   .demo-fields {
     grid-template-columns: 1fr;
   }
@@ -476,15 +435,6 @@
 
   .faq-answer p {
     padding-left: 0;
-  }
-
-  .footer-columns {
-    grid-template-columns: 1fr;
-    gap: 26px;
-  }
-
-  .footer-wordmark {
-    font-size: 27vw;
   }
 
   

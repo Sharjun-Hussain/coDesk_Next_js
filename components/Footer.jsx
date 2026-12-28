@@ -1,6 +1,7 @@
+import FooterStreet from "./FooterStreet";
 import Logo from "./Logo";
 import NewsletterForm from "./NewsletterForm";
-import { ArrowUpRight } from "./Icons";
+import { ArrowUpRight, Mail, Phone } from "./Icons";
 import { SITE } from "@/data/site";
 
 const COLUMNS = [
@@ -58,6 +59,37 @@ const SOCIAL = [
   ["YouTube", SITE.social.youtube],
 ].filter(([, href]) => href);
 
+const ROLL = ["#ffd640", "#ff8fc2", "#6ee7b7", "#a9c9ff", "#ffab70", "#c3a6ff", "#ffd640"];
+
+/** The maker's name. Its letters roll over one after another. */
+function Credit() {
+  return (
+    <a
+      className="footer-credit"
+      href="https://www.inzeedo.lk"
+      rel="noopener noreferrer"
+      target="_blank"
+      aria-label={`A product of ${SITE.legalName}`}
+    >
+      <small>A product of</small>
+      <span className="footer-roll" aria-hidden="true">
+        {[..."Inzeedo"].map((letter, i) => (
+          <span key={i} style={{ "--i": i }}>
+            <i>
+              <b>{letter}</b>
+              <b style={{ color: ROLL[i] }}>{letter}</b>
+              <b>{letter}</b>
+            </i>
+          </span>
+        ))}
+      </span>
+      <span className="footer-credit-go" aria-hidden="true">
+        <ArrowUpRight size={24} />
+      </span>
+    </a>
+  );
+}
+
 export default function Footer() {
   return (
     <footer className="footer">
@@ -67,10 +99,22 @@ export default function Footer() {
             <a href="#top" aria-label="CoDesk - back to top">
               <Logo />
             </a>
-            <p>
-              All-in-one cloud ERP for Sri Lankan businesses -
-              uniting POS, sales, inventory, CRM, HRM and accounting.
-            </p>
+            <p>One system for your whole business, made for Sri Lanka.</p>
+            <ul className="footer-contact">
+              <li>
+                <a href={`tel:${SITE.phone}`}>
+                  <Phone size={18} />
+                  {SITE.phoneDisplay}
+                </a>
+              </li>
+              <li>
+                <a href={`mailto:${SITE.email}`}>
+                  <Mail size={18} />
+                  {SITE.email}
+                </a>
+              </li>
+            </ul>
+            <NewsletterForm />
             {SOCIAL.length > 0 && (
               <div className="footer-social">
                 {SOCIAL.map(([label, href]) => (
@@ -97,41 +141,23 @@ export default function Footer() {
             ))}
           </nav>
         </div>
+      </div>
 
-        <div className="footer-newsletter">
+      <FooterStreet />
+
+      <div className="container footer-bottom">
+        <Credit />
+        <div className="footer-legal">
           <div>
-            <span className="footer-newsletter-kicker">Stay in touch</span>
-            <h3>New features and tips, on WhatsApp.</h3>
-          </div>
-          <NewsletterForm />
-        </div>
-
-        <div className="footer-bottom">
-          <p>
-            © {new Date().getFullYear()} CoDesk. A product of{" "}
-            <a
-              href="https://www.inzeedo.lk"
-              rel="noopener noreferrer"
-              target="_blank"
-            >
-              {SITE.legalName}
-            </a>
-            . All rights reserved.
-          </p>
-          <div className="footer-bottom-links">
             <a href="/privacy">Privacy</a>
             <a href="/terms">Terms</a>
             <a href="/privacy#cookies">Cookies</a>
+            <a href="#top">Back to top</a>
           </div>
-          <a className="footer-top-link" href="#top">
-            Back to top
-            <ArrowUpRight size={14} />
-          </a>
+          <p>
+            © {new Date().getFullYear()} {SITE.legalName}. All rights reserved.
+          </p>
         </div>
-      </div>
-
-      <div className="footer-wordmark" aria-hidden="true">
-        CODESK
       </div>
     </footer>
   );
