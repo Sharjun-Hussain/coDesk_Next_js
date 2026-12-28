@@ -312,10 +312,6 @@ export default function OneProduct() {
     <section className="product1 section" id="one-product" ref={ref}>
       <div className="container op-grid">
         <div>
-          <span className="eyebrow" data-reveal>
-            <span className="eyebrow-mark" aria-hidden="true" />
-            Products
-          </span>
           <SplitText
             text={"One product.\nMany barcodes, prices and batches."}
             className="section-title"

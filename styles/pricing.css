@@ -9,7 +9,7 @@
 }
 
 .plans {
-  background: #f5f4fa;
+  background: var(--light);
 }
 
 .page .plans {
@@ -133,17 +133,15 @@
   line-height: 1.15;
   letter-spacing: -0.055em;
   white-space: nowrap;
-  animation: plan-price 0.5s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+/* Digits of one width, so the price does not shake while it counts. */
+.count-to {
+  font-variant-numeric: tabular-nums;
 }
 
 .plan-price span {
   font-weight: 600;
-}
-
-@keyframes plan-price {
-  from {
-    transform: translateY(100%);
-  }
 }
 
 .plan small {
@@ -182,10 +180,53 @@
   color: #ffd640;
 }
 
-.plan footer {
-  margin-top: 26px;
-  font-size: 15px;
-  font-weight: 700;
+/* Shops and users: what the plan includes, and the price of one more. */
+.plan-size {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 26px;
+}
+
+.plan-size > div {
+  display: grid;
+  align-content: start;
+  padding: 18px;
+  border-radius: 22px;
+  background: #f5f4fa;
+}
+
+.page .plan.is-white .plan-size > div {
+  background: #fff;
+}
+
+.plan.is-purple .plan-size > div {
+  background: #4a1cb8;
+}
+
+.plan.is-dark .plan-size > div {
+  background: #2a2152;
+}
+
+.plan-size svg {
+  margin-bottom: 12px;
+  color: #6a2ff0;
+}
+
+.plan:not(.is-white) .plan-size svg {
+  color: #ffd640;
+}
+
+.plan-size b {
+  font-size: var(--h3-small);
+  line-height: 1.25;
+}
+
+.plan-size span {
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 1.35;
+  white-space: pre-line;
 }
 
 .plans-included {
@@ -468,7 +509,6 @@
   font-weight: 800;
   line-height: 1.1;
   letter-spacing: -0.055em;
-  animation: plan-price 0.4s cubic-bezier(0.3, 1.4, 0.5, 1);
 }
 
 .est-save {

@@ -160,10 +160,6 @@ export default function OneTap() {
     <section className="tap section" id="one-tap" ref={ref}>
       <div className="container">
         <div className="tap-head">
-          <span className="eyebrow" data-reveal>
-            <span className="eyebrow-mark" aria-hidden="true" />
-            Connected
-          </span>
           <SplitText text="One tap. Everything moves." className="section-title" />
           <p className="section-copy" data-reveal>
             Take one payment, and your stock, sales, accounts and customer are

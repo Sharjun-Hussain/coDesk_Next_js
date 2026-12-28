@@ -143,7 +143,7 @@ export default function FinalCTA() {
       <div className="container final-cta-inner">
         <div className="final-cta-text">
           <h2>Ready to run the whole thing?</h2>
-          <p>Bring your stock and your team. Be live in 20 minutes, with a specialist beside you.</p>
+          <p>Bring your stock and your team. Your first shop can be live in 20 minutes, with a specialist beside you.</p>
           <div className="final-actions">
             <button type="button" className="final-btn" data-demo="trial">
               Start your 14-day trial

@@ -1,27 +1,27 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import CountTo from "./CountTo";
 import { ArrowUpRight, Store, Truck } from "./Icons";
 import SplitText from "./SplitText";
+
+const EXTRA_BRANCH = 2500;
+const EXTRA_USER = 1500;
 
 const PLAN_CONFIG = {
   Launch: {
     monthly: 7500,
     annual: 6000,
     includedBranches: 1,
-    includedUsers: 3,
-    extraBranch: 2500,
-    extraUser: 800,
+    includedUsers: 1,
     ecommerceIncluded: false,
     ecommercePerStore: 1500,
   },
   Scale: {
     monthly: 16500,
     annual: 13200,
-    includedBranches: 3,
-    includedUsers: 10,
-    extraBranch: 2000,
-    extraUser: 650,
+    includedBranches: 2,
+    includedUsers: 3,
     ecommerceIncluded: true,
     ecommercePerStore: 0,
   },
@@ -32,8 +32,8 @@ const formatRs = (amount) => `Rs ${Math.round(amount).toLocaleString("en-US")}`;
 export default function PricingEstimator() {
   const [plan, setPlan] = useState("Scale");
   const [annual, setAnnual] = useState(true);
-  const [branches, setBranches] = useState(3);
-  const [users, setUsers] = useState(10);
+  const [branches, setBranches] = useState(2);
+  const [users, setUsers] = useState(3);
   const [dmsReps, setDmsReps] = useState(0);
   const [stores, setStores] = useState(1);
 
@@ -42,8 +42,8 @@ export default function PricingEstimator() {
     const base = annual ? cfg.annual : cfg.monthly;
     const extraBranches = Math.max(0, branches - cfg.includedBranches);
     const extraUsers = Math.max(0, users - cfg.includedUsers);
-    const branchCost = extraBranches * cfg.extraBranch;
-    const userCost = extraUsers * cfg.extraUser;
+    const branchCost = extraBranches * EXTRA_BRANCH;
+    const userCost = extraUsers * EXTRA_USER;
     const dmsCost = dmsReps * 3500;
     const ecomCost = cfg.ecommerceIncluded ? 0 : stores * cfg.ecommercePerStore;
     const total = base + branchCost + userCost + dmsCost + ecomCost;
@@ -169,7 +169,7 @@ export default function PricingEstimator() {
               ))}
             </dl>
             <p className="est-total">
-              <strong key={breakdown.total}>{formatRs(breakdown.total)}</strong> /month
+              <CountTo value={breakdown.total} /> /month
             </p>
             {breakdown.annualSavingsPerYear > 0 && (
               <p className="est-save">You save {formatRs(breakdown.annualSavingsPerYear)} a year</p>

@@ -49,7 +49,7 @@ export default function PricingPage() {
       <Pricing page />
       <PricingEstimator />
       <PricingComparison />
-      <FAQ page />
+      <FAQ />
     </div>
   );
 }

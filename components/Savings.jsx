@@ -38,10 +38,6 @@ export default function Savings() {
       <div className="container">
         <div className="section-head section-head-split savings-head">
           <div>
-            <span className="eyebrow" data-reveal>
-              <span className="eyebrow-mark" aria-hidden="true" />
-              ROI Calculator
-            </span>
             <SplitText
               text={"Doing nothing\nhas a price."}
               className="section-title"

@@ -335,12 +335,11 @@ export const PLANS = [
     kicker: "Basic POS & stock for single stores",
     monthly: 7500,
     annual: 6000,
-    limits: "1 branch · 3 users included",
-    extraBranch: "Rs 2,500 / extra branch",
-    extraUser: "Rs 800 / extra member",
+    // [what is included, price of one more]
+    branches: ["1 branch", "+ Rs 2,500\nper extra branch"],
+    users: ["1 user", "+ Rs 1,500\nper extra user"],
     cta: "Start free trial",
     features: [
-      "1 branch · 3 team members included",
       "Basic offline-first POS & thermal receipts",
       "Single-store inventory & low-stock alerts",
       "Basic customer records & bill history",
@@ -353,13 +352,12 @@ export const PLANS = [
     kicker: "Full ERP for growing multi-branch SMEs",
     monthly: 16500,
     annual: 13200,
-    limits: "3 branches · 10 users included",
-    extraBranch: "Rs 2,000 / extra branch",
-    extraUser: "Rs 650 / extra member",
+    // [what is included, price of one more]
+    branches: ["2 branches", "+ Rs 2,500\nper extra branch"],
+    users: ["3 users", "+ Rs 1,500\nper extra user"],
     cta: "Start free trial",
     featured: true,
     features: [
-      "Up to 3 branches · 10 team members included",
       "Advanced POS, customer display & invoice builder",
       "Delivery notes, credit notes, returns & exchanges",
       "Multi-warehouse stock, barcodes, batches & expiry",
@@ -375,18 +373,17 @@ export const PLANS = [
     kicker: "For manufacturing, hospitality & distributors",
     monthly: null,
     annual: null,
-    limits: "10+ branches · custom users",
-    extraBranch: "Volume branch rates",
-    extraUser: "Volume member rates",
+    // [what is included, price of one more]
+    branches: ["10+ branches", "Volume price\nper extra branch"],
+    users: ["Custom users", "Volume price\nper extra user"],
     cta: "Talk to sales",
     features: [
-      "10+ branches · custom team seats",
       "Everything in Scale",
       "Manufacturing BOM, production & wastage control",
       "Custom manufacturing dashboards & project BOQ",
       "Restaurant dining, tables, waiter & KOT kitchen",
       "CoDesk DMS route sales, van stock & credit ledgers",
-      "Custom API webhooks, 99.99% SLA & onsite training",
+      "Custom API webhooks & onsite training",
     ],
   },
 ];
@@ -394,12 +391,12 @@ export const PLANS = [
 export const PLAN_ADDONS = [
   {
     name: "Additional branch",
-    price: "Rs 2,000 - 2,500 / mo",
+    price: "Rs 2,500 / mo",
     detail: "Separate POS counter, warehouse stock & branch P&L",
   },
   {
-    name: "Additional team member",
-    price: "Rs 650 - 800 / mo",
+    name: "Additional user",
+    price: "Rs 1,500 / mo",
     detail: "Full role-based access with unlimited transactions",
   },
   {
@@ -417,7 +414,7 @@ export const PLAN_ADDONS = [
 export const FAQS = [
   {
     q: "How long does it take to get live?",
-    a: "Most teams are live in under a week, and a single store can be selling on CoDesk the same day. We import your products, customers, opening stock and chart of accounts, configure taxes and receipts, connect your sales channels, then train your team in a live sandbox before you switch over.",
+    a: "One shop can be live in 20 minutes. Businesses with many branches usually take under a week. We import your products, customers, opening stock and chart of accounts, configure taxes and receipts, connect your sales channels, then train your team in a live sandbox before you switch over.",
   },
   {
     q: "Which sales channels can I connect?",
@@ -429,7 +426,7 @@ export const FAQS = [
   },
   {
     q: "Is my data secure and backed up?",
-    a: "Every workspace is isolated with role-based access, encrypted in transit and at rest, and backed up continuously with point-in-time recovery. Enterprise plans add SSO, custom retention policies and a 99.99% uptime SLA.",
+    a: "Every workspace is isolated with role-based access, encrypted in transit and at rest, and backed up continuously with point-in-time recovery. Enterprise plans add SSO and custom retention policies.",
   },
   {
     q: "Can I migrate from my current system?",
@@ -552,12 +549,12 @@ export const FULL_FAQS = [
   {
     category: "Pricing & Onboarding",
     q: "How much does CoDesk cost in LKR, and what do extra branches and users cost?",
-    a: "Launch starts at Rs 6,000/mo (annual) for 1 branch and 3 users (+Rs 2,500/extra branch, +Rs 800/extra member). Scale is Rs 13,200/mo (annual) for up to 3 branches and 10 users (+Rs 2,000/extra branch, +Rs 650/extra member). Enterprise plans offer custom volume pricing.",
+    a: "Launch starts at Rs 6,000/mo (annual) for 1 branch and 1 user. Scale is Rs 13,200/mo (annual) for 2 branches and 3 users. On both, an extra branch is Rs 2,500/mo and an extra user is Rs 1,500/mo. Enterprise plans offer custom volume pricing.",
   },
   {
     category: "Pricing & Onboarding",
     q: "How long does onboarding take, and can you migrate from Excel, Tally or QuickBooks?",
-    a: "Single stores can sell the same day, and full multi-branch operations typically go live in under a week. Our Colombo team imports your products, stock balances, customers, suppliers and chart of accounts from Excel, Tally, QuickBooks or legacy systems.",
+    a: "One shop can be live in 20 minutes. Businesses with many branches usually take under a week. Our Colombo team imports your products, stock balances, customers, suppliers and chart of accounts from Excel, Tally, QuickBooks or legacy systems.",
   },
   {
     category: "Pricing & Onboarding",

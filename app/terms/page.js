@@ -52,7 +52,7 @@ const sections = [
     id: "billing",
     title: "Subscriptions and billing",
     body: [
-      "Paid plans are billed in advance, monthly or annually, in US dollars unless your order form states otherwise. Prices exclude applicable taxes.",
+      "Paid plans are billed in advance, monthly or annually, in Sri Lankan rupees unless your order form states otherwise. Prices exclude applicable taxes.",
       "Annual plans renew automatically unless cancelled before the renewal date. Monthly plans can be cancelled at any time and remain active until the end of the paid period. We do not provide refunds for partial periods except where required by law.",
       "We may change prices with at least 30 days' notice before your next renewal. Increases do not apply to the period you have already paid for.",
     ],
@@ -77,8 +77,8 @@ const sections = [
     id: "availability",
     title: "Availability and support",
     body: [
-      "We aim for 99.9% monthly availability on standard plans and 99.99% on Enterprise plans with an SLA. Scheduled maintenance is announced in advance where practical.",
-      "Support is provided by email and chat during business hours, with priority 24/7 coverage on Scale and Enterprise plans. Response targets are not a guarantee of resolution time.",
+      "We aim for 99.9% monthly availability. Scheduled maintenance is announced in advance where practical.",
+      "Support is provided by email and chat during business hours, with priority support on Scale and Enterprise plans. Response targets are not a guarantee of resolution time.",
     ],
   },
   {
@@ -118,7 +118,7 @@ export default function TermsPage() {
         scene="sign"
         color="#6a2ff0"
         title="Terms of Service"
-        metaLabel="Last updated 1 December 2026"
+        metaLabel="Last updated 29 December 2026"
         intro="Clear rules for using CoDesk. You keep your data and we keep the platform running."
         sections={sections}
         contactTitle="Still have questions?"

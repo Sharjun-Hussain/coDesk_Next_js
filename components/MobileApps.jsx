@@ -11,10 +11,6 @@ export default function MobileApps() {
     <section className="apps section" id="mobile">
       <div className="container apps-grid">
         <div className="apps-copy">
-          <span className="eyebrow eyebrow-on-dark" data-reveal>
-            <span className="eyebrow-mark" aria-hidden="true" />
-            On the floor, on the road
-          </span>
           <SplitText
             text={"Your business,\nin your pocket."}
             className="section-title"

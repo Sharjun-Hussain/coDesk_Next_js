@@ -34,6 +34,8 @@
   --fs-lg: 18px;
   --fs-xl: 22px;
   --fs-2xl: clamp(26px, 2.6vw, 34px);
+  /* Light sections are white or this one shade, in turns. */
+  --light: #f5f4fa;
   /* Every heading on the site uses one of these. */
   --h1-home: clamp(38px, 5.6vw, 82px);
   --h1: clamp(38px, 4.5vw, 66px);
@@ -228,44 +230,8 @@ section[id],
    Type primitives
    --------------------------------------------------------- */
 
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-family: var(--font-body);
-  font-size: var(--fs-xs);
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-.eyebrow-mark {
-  position: relative;
-  width: 20px;
-  height: 2px;
-  background: var(--brand-gradient);
-  flex: none;
-}
-
-.eyebrow-mark::after {
-  content: "";
-  position: absolute;
-  right: -5px;
-  top: -2px;
-  width: 6px;
-  height: 6px;
-  background: #ff2ec4;
-  border-radius: 1px;
-}
-
-.eyebrow-on-dark {
-  color: var(--muted);
-}
-
 .section-title {
   font-size: var(--h2);
-  margin-top: 20px;
 }
 
 .title-line {

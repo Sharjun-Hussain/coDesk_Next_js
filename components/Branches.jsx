@@ -174,10 +174,6 @@ export default function Branches() {
     <section className="branches section" id="branches" ref={ref}>
       <div className="container br-grid">
         <div>
-          <span className="eyebrow" data-reveal>
-            <span className="eyebrow-mark" aria-hidden="true" />
-            Branches
-          </span>
           <SplitText text={"Every branch.\nOne screen."} className="section-title" />
           <p className="section-copy" data-reveal>
             See what each shop is selling, wherever you are. When one runs low,

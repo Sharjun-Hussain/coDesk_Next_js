@@ -75,7 +75,7 @@
 /* One tap, everything moves ---------------------------------------- */
 
 .tap {
-  background: #f5f2ff;
+  background: var(--light);
 }
 
 .tap-head {
@@ -331,7 +331,6 @@
   background: #ffd640;
 }
 
-.product1 .eyebrow,
 .op-step p {
   color: #3a2f10;
 }

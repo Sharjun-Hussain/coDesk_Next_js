@@ -5,10 +5,10 @@ const COMPARISON_GROUPS = [
   {
     group: "Capacity & Branches",
     rows: [
-      ["Included branches", "1 branch", "Up to 3 branches", "10+ branches"],
-      ["Included team members", "3 users", "10 users", "Custom seats"],
-      ["Additional branch rate", "Rs 2,500 / mo", "Rs 2,000 / mo", "Volume rate"],
-      ["Additional member rate", "Rs 800 / mo", "Rs 650 / mo", "Volume rate"],
+      ["Included branches", "1 branch", "2 branches", "10+ branches"],
+      ["Included users", "1 user", "3 users", "Custom users"],
+      ["Additional branch rate", "Rs 2,500 / mo", "Rs 2,500 / mo", "Volume rate"],
+      ["Additional user rate", "Rs 1,500 / mo", "Rs 1,500 / mo", "Volume rate"],
     ],
   },
   {
@@ -55,7 +55,7 @@ const COMPARISON_GROUPS = [
     rows: [
       ["Shopify, WooCommerce & Daraz 2-way sync", "Rs 1,500 / store", "Included", "Included"],
       ["Sri Lanka Post / courier & API webhooks", false, true, true],
-      ["Data migration & human support", "Email & Phone", "Priority 24/7", "Dedicated + Onsite"],
+      ["Data migration & human support", "Email & Phone", "Priority", "Dedicated + Onsite"],
     ],
   },
 ];

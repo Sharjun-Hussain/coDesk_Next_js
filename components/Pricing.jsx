@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { PLAN_ADDONS, PLANS } from "@/data/site";
-import { Check } from "./Icons";
+import CountTo from "./CountTo";
+import { Check, Store, Users } from "./Icons";
 import SplitText from "./SplitText";
 
 const INCLUDED = [
@@ -24,12 +25,6 @@ export default function Pricing({ page = false }) {
       <div className="container">
         <div className="plans-head">
           <div>
-            {!page && (
-              <span className="eyebrow" data-reveal>
-                <span className="eyebrow-mark" aria-hidden="true" />
-                Pricing
-              </span>
-            )}
             <SplitText
               id="pricing-title"
               text={page ? "Pick your plan." : "Clear pricing.\nAll in rupees."}
@@ -55,9 +50,7 @@ export default function Pricing({ page = false }) {
                 <h3>{plan.name}</h3>
                 <p>{plan.kicker}</p>
                 <div className="plan-price">
-                  <strong key={String(annual)}>
-                    {price === null ? "Custom" : `Rs ${price.toLocaleString("en-US")}`}
-                  </strong>
+                  {price === null ? <strong>Custom</strong> : <CountTo value={price} />}
                   {price !== null && <span>/month</span>}
                 </div>
                 <small>
@@ -75,6 +68,18 @@ export default function Pricing({ page = false }) {
                 >
                   {plan.cta}
                 </button>
+                <div className="plan-size">
+                  {[
+                    [Store, plan.branches],
+                    [Users, plan.users],
+                  ].map(([Icon, [included, more]]) => (
+                    <div key={included}>
+                      <Icon size={22} />
+                      <b>{included}</b>
+                      <span>{more}</span>
+                    </div>
+                  ))}
+                </div>
                 <ul>
                   {plan.features.map((feature) => (
                     <li key={feature}>
@@ -83,11 +88,6 @@ export default function Pricing({ page = false }) {
                     </li>
                   ))}
                 </ul>
-                <footer>
-                  {plan.extraBranch}
-                  <br />
-                  {plan.extraUser}
-                </footer>
               </article>
             );
           })}

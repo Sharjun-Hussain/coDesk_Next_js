@@ -1,4 +1,5 @@
-/* Each shop is drawn on a 160 x 150 plot. `.w` is a window that lights up. */
+/* Each shop is drawn on a 160 x 150 plot. `.w` is a window that lights up,
+   `.stock` the boxes that ShopStory carries away. */
 const SHOPS = {
   pharmacy: (
     <>
@@ -29,7 +30,7 @@ const SHOPS = {
       <path className="w" d="M58 46h44v14H58z" />
       <path fill="#8f430a" d="M22 80h50v70H22zM88 80h50v70H88z" />
       <path fill="#b9601c" d="M22 90h50v4H22zM22 104h50v4H22zM88 90h50v4H88z" />
-      <path fill="#ffd9a8" d="M96 128h16v22H96zM114 134h16v16h-16z" />
+      <path className="stock" fill="#ffd9a8" d="M96 128h16v22H96zM114 134h16v16h-16z" />
     </>
   ),
   retail: (
@@ -51,8 +52,8 @@ const SHOPS = {
       <circle cx="71" cy="79" r="4" fill="#fff" />
       <circle cx="90" cy="79" r="4" fill="#fff" />
       <path fill="#4a16a8" d="M38 100h40v50H38z" />
-      <path fill="#e2b071" d="M88 122h30v28H88z" />
-      <path fill="#b98243" d="M100 122h6v28h-6z" />
+      <path className="stock" fill="#e2b071" d="M88 122h30v28H88z" />
+      <path className="stock" fill="#b98243" d="M100 122h6v28h-6z" />
     </>
   ),
   wholesale: (
@@ -60,15 +61,16 @@ const SHOPS = {
       <path className="wall" fill="#17a2b8" d="M6 58C40 30 120 30 154 58v92H6z" />
       <path className="w" d="M20 68h32v18H20zM64 68h32v18H64zM108 68h32v18h-32z" />
       <path fill="#0b5a68" d="M36 98h88v52H36z" />
-      <path fill="#ffd640" d="M44 128h22v22H44zM68 128h22v22H68zM56 105h22v22H56z" />
+      <path className="stock" fill="#ffd640" d="M44 128h22v22H44zM68 128h22v22H68zM56 105h22v22H56z" />
     </>
   ),
 };
 
-export function ShopArt({ id }) {
+export function ShopArt({ id, children }) {
   return (
     <svg viewBox="0 -14 160 164" aria-hidden="true">
       {SHOPS[id]}
+      {children}
     </svg>
   );
 }

@@ -1,14 +1,33 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { INDUSTRIES } from "@/data/site";
 import { ArrowUpRight, Check } from "./Icons";
 import { ShopArt } from "./ShopArt";
+import ShopStory from "./ShopStory";
 import SplitText from "./SplitText";
 import { useAutoTabs } from "./useAutoTabs";
 
+/* One shop: the truck arrives, then its four steps. */
+const STORY_MS = 8800;
+
 export default function Industries() {
-  const { ref, active, pick, onKeyDown, visible } = useAutoTabs(INDUSTRIES.length, 6500);
+  const { ref, active, pick, onKeyDown, auto, visible } = useAutoTabs(INDUSTRIES.length, STORY_MS);
+
+  // `run` counts how often the open shop has played; the truck turns round to go back.
+  const [trip, setTrip] = useState({ at: 0, back: false, run: 0, first: true });
+  if (trip.at !== active) setTrip({ at: active, back: active < trip.at, run: 0, first: false });
+
+  // A shop the visitor picked stays open and plays again.
+  useEffect(() => {
+    if (auto || !visible) return undefined;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+    const timer = setTimeout(
+      () => setTrip((now) => ({ ...now, run: now.run + 1, first: false })),
+      STORY_MS,
+    );
+    return () => clearTimeout(timer);
+  }, [auto, visible, active, trip.run]);
 
   // The header menu can ask for one shop, from this page or another one.
   useEffect(() => {
@@ -32,10 +51,6 @@ export default function Industries() {
       <div className="container">
         <div className="section-head section-head-split street-head">
           <div>
-            <span className="eyebrow" data-reveal>
-              <span className="eyebrow-mark" aria-hidden="true" />
-              Industries
-            </span>
             <SplitText
               id="industries-title"
               text={"One ERP.\nEvery industry."}
@@ -72,20 +87,43 @@ export default function Industries() {
                   className={`street-shop${index === active ? " is-active" : ""}`}
                   onClick={() => pick(index)}
                 >
-                  <ShopArt id={industry.id} />
+                  <ShopArt id={industry.id}>
+                    {index === active && <ShopStory id={industry.id} key={trip.run} />}
+                  </ShopArt>
                   <span>{industry.short}</span>
                 </button>
               ))}
             </div>
             <div className="street-road" aria-hidden="true">
-              <svg className="street-van" viewBox="0 0 96 50" key={`van-${active % 2}`}>
-                <path fill="#fff" d="M4 6h56v34H4z" />
-                <path fill="#ffd640" d="M60 14h18l14 14v12H60z" />
-                <path fill="#130c2e" d="M66 19h10l9 9H66z" />
-                <path fill="#6a2ff0" d="M12 18h38v8H12z" />
-                <circle cx="22" cy="41" r="8" fill="#150e33" stroke="#fff" strokeWidth="3" />
-                <circle cx="74" cy="41" r="8" fill="#150e33" stroke="#fff" strokeWidth="3" />
-              </svg>
+              <div className={`street-van${trip.back ? " is-back" : ""}`}>
+                <div
+                  className={[
+                    "street-drive",
+                    trip.first && "is-first",
+                    trip.run === 0 && "is-driving",
+                    INDUSTRIES[active].id === "distribution" && "is-route",
+                  ]
+                    .filter(Boolean)
+                    .join(" ")}
+                  key={`${active}-${trip.run}`}
+                >
+                  <svg viewBox="0 0 96 50">
+                    <path className="street-beam" fill="#ffe37a" d="M92 27l74-9v32l-74-15z" />
+                    <g className="street-body">
+                      <path fill="#fff" d="M4 6h56v34H4z" />
+                      <path fill="#ffd640" d="M60 14h18l14 14v12H60z" />
+                      <path fill="#130c2e" d="M66 19h10l9 9H66z" />
+                      <path fill="#6a2ff0" d="M12 18h38v8H12z" />
+                    </g>
+                    {[22, 74].map((x) => (
+                      <g className="street-wheel" key={x}>
+                        <circle cx={x} cy="41" r="8" fill="#150e33" stroke="#fff" strokeWidth="3" />
+                        <path d={`M${x - 6} 41h12M${x} 35v12`} stroke="#9d93c4" strokeWidth="2" />
+                      </g>
+                    ))}
+                  </svg>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -110,9 +148,9 @@ export default function Industries() {
                   <ArrowUpRight size={15} />
                 </button>
               </div>
-              <ol className="street-flow">
+              <ol className="street-flow" key={index === active ? trip.run : 0}>
                 {industry.flow.map((step, i) => (
-                  <li key={step.label} style={{ "--t": `${0.4 + i * 1.1}s` }}>
+                  <li className="street-step" key={step.label} style={{ "--t": `${2.45 + i * 1.7}s` }}>
                     <i aria-hidden="true">
                       <Check size={20} />
                     </i>
@@ -120,7 +158,9 @@ export default function Industries() {
                     <span>{step.note}</span>
                   </li>
                 ))}
-                <span className="street-parcel" aria-hidden="true" />
+                <li className="street-track" aria-hidden="true">
+                  <b />
+                </li>
               </ol>
             </div>
           ))}

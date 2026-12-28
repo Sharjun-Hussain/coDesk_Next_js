@@ -17,23 +17,13 @@
 
 .catalog {
   background: var(--ink);
-  border-top: 1px solid var(--line);
 }
 
 /* Launch ---------------------------------------------------------- */
 
 .launch {
-  background: var(--paper);
+  background: var(--light);
   color: var(--ink);
-}
-
-.launch .eyebrow {
-  color: rgba(var(--ink-rgb), 0.8);
-}
-
-.launch .eyebrow-mark,
-.launch .eyebrow-mark::after {
-  background: var(--ink);
 }
 
 .launch .link-arrow:hover {

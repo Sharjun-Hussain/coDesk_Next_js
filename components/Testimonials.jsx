@@ -9,10 +9,6 @@ export default function Testimonials() {
       <div className="container">
         <div className="testi-head">
           <div>
-            <span className="eyebrow" data-reveal>
-              <span className="eyebrow-mark" aria-hidden="true" />
-              Customer results
-            </span>
             <SplitText
               text={"Real teams.\nMeasurable results."}
               className="section-title"

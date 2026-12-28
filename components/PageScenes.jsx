@@ -58,7 +58,7 @@ function Plant() {
 function Plans() {
   return [
     ["Launch", 1, 9, "Rs 6,000"],
-    ["Scale", 3, 14, "Rs 13,200"],
+    ["Scale", 2, 14, "Rs 13,200"],
     ["Enterprise", 10, 20.4, "Custom"],
   ].map(([name, count, h, price], i) => (
     <Box

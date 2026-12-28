@@ -58,7 +58,7 @@ const softwareJsonLd = {
       priceCurrency: "LKR",
       availability: "https://schema.org/InStock",
       eligibleRegion: { "@type": "Country", name: "Sri Lanka" },
-      description: "For single-store retail & shops (1 branch, 3 users). Billed monthly.",
+      description: "For single-store retail & shops (1 branch, 1 user). Billed monthly.",
       url: `${SITE.url}/#pricing`,
     },
     {
@@ -68,7 +68,7 @@ const softwareJsonLd = {
       priceCurrency: "LKR",
       availability: "https://schema.org/InStock",
       eligibleRegion: { "@type": "Country", name: "Sri Lanka" },
-      description: "For growing multi-branch SMEs (3 branches, 10 users, CRM, HRM & Accounting). Billed monthly.",
+      description: "For growing multi-branch SMEs (2 branches, 3 users, CRM, HRM & Accounting). Billed monthly.",
       url: `${SITE.url}/#pricing`,
     },
     {
@@ -96,7 +96,7 @@ const mobileAppsJsonLd = {
       offers: {
         "@type": "Offer",
         price: "0",
-        priceCurrency: "USD",
+        priceCurrency: "LKR",
         description: "Free to download with a CoDesk subscription.",
       },
       publisher: { "@id": `${SITE.url}/#organization` },
@@ -112,7 +112,7 @@ const mobileAppsJsonLd = {
       offers: {
         "@type": "Offer",
         price: "0",
-        priceCurrency: "USD",
+        priceCurrency: "LKR",
         description: "Free to download with a CoDesk subscription.",
       },
       publisher: { "@id": `${SITE.url}/#organization` },

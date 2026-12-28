@@ -85,15 +85,13 @@ export default function Workflow() {
     <section className="launch section" id="launch">
       <div className="container launch-grid">
         <div className="launch-copy">
-          <span className="eyebrow" data-reveal>
-            <span className="eyebrow-mark" aria-hidden="true" />
-            Go live, fast
-          </span>
-
           <SplitText
             text={"Live in 20 minutes.\nNot 20 weeks."}
             className="section-title"
           />
+          <p className="section-copy" data-reveal>
+            One shop: 20 minutes. Many branches: under a week.
+          </p>
 
           <GoLive />
 

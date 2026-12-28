@@ -87,17 +87,8 @@
 /* Problems -------------------------------------------------------- */
 
 .problems {
-  background: var(--paper);
+  background: var(--light);
   color: var(--ink);
-}
-
-.problems .eyebrow {
-  color: rgba(var(--ink-rgb), 0.8);
-}
-
-.problems .eyebrow-mark,
-.problems .eyebrow-mark::after {
-  background: var(--ink);
 }
 
 .problems .section-copy {

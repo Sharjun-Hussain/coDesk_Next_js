@@ -190,10 +190,6 @@ export default function Showcase() {
       <div className="show-track" ref={trackRef}>
         <div className="show-pin" ref={pinRef}>
           <div className="container show-head">
-            <span className="eyebrow eyebrow-on-dark" data-reveal>
-              <span className="eyebrow-mark" aria-hidden="true" />
-              Inside CoDesk
-            </span>
             <SplitText
               text={"One system.\nEvery part of your day."}
               className="section-title"

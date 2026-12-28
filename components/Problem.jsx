@@ -99,10 +99,6 @@ export default function Problem() {
     <section className="problems section mess" id="why" ref={ref}>
       <div className="container">
         <div className="mess-head">
-          <span className="eyebrow" data-reveal>
-            <span className="eyebrow-mark" aria-hidden="true" />
-            The daily reality
-          </span>
           <SplitText
             text={"Your business isn't the problem.\nDisconnected tools are."}
             className="section-title"

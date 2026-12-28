@@ -28,7 +28,7 @@ const sections = [
     id: "getting-started",
     title: "Getting started",
     body: [
-      "Every new CoDesk workspace includes guided setup for branches, tax rules, user roles and opening stock. Most teams go live within 48 hours.",
+      "Every new CoDesk workspace includes guided setup for branches, tax rules, user roles and opening stock. One shop can be live in 20 minutes. Businesses with many branches usually take under a week.",
     ],
     items: [
       {

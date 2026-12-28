@@ -123,10 +123,6 @@ export default function ModuleCatalog() {
       <div className="container">
         <div className="section-head section-head-split suites-head">
           <div>
-            <span className="eyebrow eyebrow-on-dark" data-reveal>
-              <span className="eyebrow-mark" aria-hidden="true" />
-              Complete ERP suite
-            </span>
             <SplitText
               text={"Every workflow.\nReady out of the box."}
               className="section-title"
@@ -154,12 +150,14 @@ export default function ModuleCatalog() {
                 aria-selected={index === active}
                 aria-controls="suite-panel"
                 tabIndex={index === active ? 0 : -1}
-                className={`suites-tab${index === active ? " is-active" : ""}`}
+                className={`suites-tab${index === active ? " is-active" : ""}${
+                  index === active && auto ? " is-filling" : ""
+                }`}
                 style={{ "--c": item.color }}
                 onClick={() => pick(index)}
               >
                 {item.label}
-                {index === active && auto && <i className="suites-time" aria-hidden="true" />}
+                {index === active && auto && <i className="suites-liquid" aria-hidden="true" />}
               </button>
             ))}
           </div>
