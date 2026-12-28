@@ -13,6 +13,31 @@ const MenuScene = dynamic(() => import("./MenuScene"), { ssr: false });
 
 const ICONS = { sales: Receipt, accounting: Chart, crm: Users, hrm: IdCard };
 
+/* Holds every endless animation on the page still, and returns the undo. */
+function freezePage() {
+  gsap.globalTimeline.pause();
+  const held = document
+    .getAnimations()
+    .filter(
+      (a) =>
+        a instanceof CSSAnimation &&
+        a.playState === "running" &&
+        a.timeline === document.timeline,
+    );
+  for (const a of held) {
+    // The style keeps each section's own play and pause rules working.
+    if (a.effect.pseudoElement) a.pause();
+    else a.effect.target.style.animationPlayState = "paused";
+  }
+  return () => {
+    gsap.globalTimeline.resume();
+    for (const a of held) {
+      if (a.effect?.pseudoElement) a.play();
+      else a.effect?.target?.style.removeProperty("animation-play-state");
+    }
+  };
+}
+
 export default function Header() {
   const pathname = usePathname();
   const isHome = pathname === "/";
@@ -77,14 +102,26 @@ export default function Header() {
     return () => window.removeEventListener("resize", sync);
   }, [targetHref, pathname]);
 
-  // The panel grows or shrinks to the menu inside it.
+  // The panel takes the size of the menu inside it. Industries is a small one
+  // that sits under its own link.
   useEffect(() => {
     if (!menu) return undefined;
     const mega = megaRef.current;
     const fit = () => {
+      const link = navRef.current.querySelector(`[aria-controls="mega-${menu}"]`);
+      const middle = navRef.current.offsetLeft + link.offsetLeft + link.offsetWidth / 2;
+      mega.style.left = menu === "industries" ? `${middle}px` : "";
+      mega.style.width = menu === "industries" ? "560px" : "";
       mega.style.height = `${mega.querySelector(".mega-panel.is-open").offsetHeight}px`;
     };
+    // Opening from closed: be the right size at once. Between menus: glide.
+    const fresh = getComputedStyle(mega).opacity === "0";
+    if (fresh) mega.style.transition = "none";
     fit();
+    if (fresh) {
+      void mega.offsetWidth;
+      mega.style.transition = "";
+    }
     const onKey = (event) => {
       if (event.key !== "Escape") return;
       const inside = mega.contains(document.activeElement);
@@ -154,6 +191,12 @@ export default function Header() {
     if (!open) return undefined;
 
     document.documentElement.classList.add("menu-open");
+    // Nothing moves behind the menu. It stops just after the menu's first frame
+    // and starts again once the menu has closed, so neither moment stutters.
+    let unfreeze;
+    const freeze = setTimeout(() => {
+      unfreeze = freezePage();
+    }, 40);
     const onKey = (event) => {
       if (event.key === "Escape") setOpen(false);
     };
@@ -165,6 +208,8 @@ export default function Header() {
 
     return () => {
       document.documentElement.classList.remove("menu-open");
+      clearTimeout(freeze);
+      if (unfreeze) setTimeout(unfreeze, 460);
       window.removeEventListener("keydown", onKey);
       window.removeEventListener("resize", onResize);
     };
@@ -352,6 +397,10 @@ export default function Header() {
         </div>
       </header>
 
+      <div className={`nav-wave${open ? " is-open" : ""}`} aria-hidden="true">
+        <i />
+        <i />
+      </div>
       <div
         id="mobile-nav"
         className={`nav-drawer${open ? " is-open" : ""}`}
@@ -360,10 +409,10 @@ export default function Header() {
       >
         <nav className="nav-drawer-inner container" aria-label="Mobile navigation">
           <div className="nav-drawer-tiles">
-            {CORE_MENU.map((item) => {
+            {CORE_MENU.map((item, i) => {
               const Icon = ICONS[item.id];
               return (
-                <a key={item.id} href={item.href} style={{ "--c": item.color }} onClick={closeAll}>
+                <a key={item.id} href={item.href} style={{ "--c": item.color, "--i": i }} onClick={closeAll}>
                   <Icon size={26} />
                   {item.label}
                 </a>
@@ -372,10 +421,11 @@ export default function Header() {
           </div>
 
           <div className="nav-drawer-shops">
-            {INDUSTRIES.map((item) => (
+            {INDUSTRIES.map((item, i) => (
               <a
                 key={item.id}
                 className="mega-shop"
+                style={{ "--i": i + 3 }}
                 href={resolveHref("#industries")}
                 onClick={() => pickIndustry(item.id)}
               >
@@ -386,14 +436,15 @@ export default function Header() {
           </div>
 
           <div className="nav-drawer-links">
-            <a href={resolveHref("#platform")} onClick={closeAll}>
+            <a href={resolveHref("#platform")} style={{ "--i": 7 }} onClick={closeAll}>
               Platform
               <ArrowRight size={18} />
             </a>
-            {NAV.filter((item) => !item.menu).map((item) => (
+            {NAV.filter((item) => !item.menu).map((item, i) => (
               <a
                 key={item.href}
                 href={resolveHref(item.href)}
+                style={{ "--i": i + 8 }}
                 aria-current={activeHref === item.href ? "location" : undefined}
                 onClick={closeAll}
               >
@@ -401,7 +452,7 @@ export default function Header() {
                 <ArrowRight size={18} />
               </a>
             ))}
-            <a href={SITE.appUrl} rel="noopener noreferrer" onClick={closeAll}>
+            <a href={SITE.appUrl} rel="noopener noreferrer" style={{ "--i": 12 }} onClick={closeAll}>
               Sign in
               <ArrowUpRight size={18} />
             </a>
