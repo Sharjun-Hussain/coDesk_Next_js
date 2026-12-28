@@ -32,7 +32,7 @@ const sections = [
     statuses: [
       {
         name: "CoDesk Web App & Dashboard",
-        detail: "app.codesk.app · Multi-region cloud cluster",
+        detail: "app.codesk.lk · Multi-region cloud cluster",
         uptime: "99.99% uptime",
         state: "Operational",
       },

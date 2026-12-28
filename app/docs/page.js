@@ -33,7 +33,7 @@ const sections = [
     items: [
       {
         tag: "Base URL",
-        title: "https://api.codesk.app/api/v1",
+        title: "https://pos-api-v2.inzeedo.lk/api/v1",
         detail:
           "All paths in this reference are relative to the versioned base URL. Self-hosted deployments use the same /api/v1 prefix on your own domain.",
       },
@@ -91,7 +91,7 @@ const sections = [
     codes: [
       {
         label: "HTTP Request · Login",
-        snippet: `curl -X POST "https://api.codesk.app/api/v1/auth/login" \\
+        snippet: `curl -X POST "https://pos-api-v2.inzeedo.lk/api/v1/auth/login" \\
   -H "Content-Type: application/json" \\
   -d '{"email":"ops@yourcompany.lk","password":"••••••••"}'
 
@@ -99,12 +99,12 @@ const sections = [
       },
       {
         label: "HTTP Request · Authenticated call",
-        snippet: `curl -X GET "https://api.codesk.app/api/v1/products?page=1&limit=25" \\
+        snippet: `curl -X GET "https://pos-api-v2.inzeedo.lk/api/v1/products?page=1&limit=25" \\
   -H "Authorization: Bearer eyJhbGciOi…" \\
   -H "Accept: application/json"
 
 # Or with an API key instead of a JWT:
-curl -X GET "https://api.codesk.app/api/v1/crm/leads" \\
+curl -X GET "https://pos-api-v2.inzeedo.lk/api/v1/crm/leads" \\
   -H "X-API-Key: crm_live_9f8a2c…"`,
       },
     ],
@@ -203,7 +203,7 @@ X-RateLimit-Remaining: 0
     id: "endpoints",
     title: "Core endpoints",
     body: [
-      "The table below lists the endpoints most integrations start with. Every path is relative to https://api.codesk.app/api/v1. The permission column shows the required permission (or its accepted fallback).",
+      "The table below lists the endpoints most integrations start with. Every path is relative to https://pos-api-v2.inzeedo.lk/api/v1. The permission column shows the required permission (or its accepted fallback).",
     ],
     table: {
       head: ["Method & path", "Permission", "Purpose"],
@@ -357,7 +357,7 @@ X-RateLimit-Remaining: 0
     codes: [
       {
         label: "HTTP Request · Subscribe an endpoint",
-        snippet: `curl -X POST "https://api.codesk.app/api/v1/crm/integrations/webhooks" \\
+        snippet: `curl -X POST "https://pos-api-v2.inzeedo.lk/api/v1/crm/integrations/webhooks" \\
   -H "Authorization: Bearer eyJhbGciOi…" \\
   -H "Content-Type: application/json" \\
   -d '{
@@ -442,7 +442,7 @@ export function verifyCodesk(req, rawBody, secret) {
     ],
     code: {
       label: "Node.js · First request",
-      snippet: `const BASE = "https://api.codesk.app/api/v1";
+      snippet: `const BASE = "https://pos-api-v2.inzeedo.lk/api/v1";
 
 async function login(email, password) {
   const res = await fetch(\`\${BASE}/auth/login\`, {

@@ -132,7 +132,7 @@ export default async function OpengraphImage() {
               fontWeight: 600,
             }}
           >
-            codesk.app
+            codesk.lk
           </div>
         </div>
       </div>

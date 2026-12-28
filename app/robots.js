@@ -7,7 +7,7 @@ export default function robots() {
         disallow: ["/api/"],
       },
     ],
-    sitemap: "https://codesk.app/sitemap.xml",
-    host: "https://codesk.app",
+    sitemap: "https://codesk.lk/sitemap.xml",
+    host: "https://codesk.lk",
   };
 }

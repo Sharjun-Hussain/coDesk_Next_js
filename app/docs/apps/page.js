@@ -88,17 +88,17 @@ const sections = [
       {
         label: "HTTP Request · Browse and install",
         snippet: `# Catalogue (any signed-in employee)
-curl "https://api.codesk.app/api/v1/apps" \\
+curl "https://pos-api-v2.inzeedo.lk/api/v1/apps" \\
   -H "Authorization: Bearer eyJhbGciOi…"
 
 # One app with your state
-curl "https://api.codesk.app/api/v1/apps/shopify" \\
+curl "https://pos-api-v2.inzeedo.lk/api/v1/apps/shopify" \\
   -H "Authorization: Bearer eyJhbGciOi…"
 
 # Install / enable / disable / setup (administrator only, audit-logged)
-curl -X POST "https://api.codesk.app/api/v1/apps/shopify/install" \\
+curl -X POST "https://pos-api-v2.inzeedo.lk/api/v1/apps/shopify/install" \\
   -H "Authorization: Bearer eyJhbGciOi…"
-curl -X POST "https://api.codesk.app/api/v1/apps/shopify/setup" \\
+curl -X POST "https://pos-api-v2.inzeedo.lk/api/v1/apps/shopify/setup" \\
   -H "Authorization: Bearer eyJhbGciOi…" \\
   -H "Content-Type: application/json" \\
   -d '{"store_domain":"your-store.myshopify.com","api_key":"…","api_secret":"…"}'`,
@@ -421,7 +421,7 @@ curl -X POST "https://api.codesk.app/api/v1/apps/shopify/setup" \\
     id: "apps-api",
     title: "Apps API reference",
     body: [
-      "All paths relative to https://api.codesk.app/api/v1. The catalogue is read-only for regular employees; state changes require an administrator.",
+      "All paths relative to https://pos-api-v2.inzeedo.lk/api/v1. The catalogue is read-only for regular employees; state changes require an administrator.",
     ],
     table: {
       head: ["Method & path", "Access", "Purpose"],

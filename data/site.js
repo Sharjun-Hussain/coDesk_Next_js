@@ -13,11 +13,11 @@
 export const SITE = {
   name: "CoDesk",
   legalName: "Inzeedo (PVT) Ltd",
-  url: "https://codesk.app",
+  url: "https://codesk.lk",
   tagline: "All-in-one Cloud ERP, POS, Accounting, CRM & HR Software.",
   description:
     "All-in-one cloud ERP for growing businesses worldwide. Manage POS, sales, inventory, CRM, HR & payroll (EPF/ETF), and VAT-ready accounting—with Shopify, WooCommerce & Daraz sync.",
-  appUrl: "https://app.codesk.app",
+  appUrl: "https://app.codesk.lk",
   email: "support@codesk.lk",
   salesEmail: "support@codesk.lk",
   phone: "+94785706441",

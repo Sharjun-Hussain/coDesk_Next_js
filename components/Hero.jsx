@@ -151,7 +151,7 @@ export default function Hero() {
                   <span />
                   <span />
                 </div>
-                <span className="hv-url">app.codesk.app / command</span>
+                <span className="hv-url">app.codesk.lk / command</span>
                 <span className="hv-live">
                   <i aria-hidden="true" /> Live
                 </span>

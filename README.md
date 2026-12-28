@@ -120,7 +120,7 @@ The following are illustrative and must be verified or replaced:
 - Testimonial quotes and result metrics
 - Pricing amounts and plan limits
 - Contact details: `support@codesk.lk`, `+94785706441`, Orion City address
-- Domain: `https://codesk.app`, `https://app.codesk.app`
+- Domain: `https://codesk.lk`, `https://app.codesk.lk`
 - Social profile URLs
 - Legal page copy (review with counsel)
 

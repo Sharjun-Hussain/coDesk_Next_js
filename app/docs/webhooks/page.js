@@ -110,7 +110,7 @@ const sections = [
     codes: [
       {
         label: "HTTP Request · Create a subscription",
-        snippet: `curl -X POST "https://api.codesk.app/api/v1/crm/integrations/webhooks" \\
+        snippet: `curl -X POST "https://pos-api-v2.inzeedo.lk/api/v1/crm/integrations/webhooks" \\
   -H "Authorization: Bearer eyJhbGciOi…" \\
   -H "Content-Type: application/json" \\
   -d '{
@@ -348,7 +348,7 @@ def hook():
     codes: [
       {
         label: "HTTP Request · Push an order",
-        snippet: `curl -X POST "https://api.codesk.app/api/v1/webhooks/custom-ecommerce/order-created" \\
+        snippet: `curl -X POST "https://pos-api-v2.inzeedo.lk/api/v1/webhooks/custom-ecommerce/order-created" \\
   -H "Authorization: Bearer <store-token>" \\
   -H "Content-Type: application/json" \\
   -d '{
