@@ -32,7 +32,7 @@ const sections = [
         tag: "Stock",
         title: "Products with quantity",
         detail:
-          "Nothing sells from zero — complete the create-product tutorial and load opening stock first.",
+          "Nothing sells from zero - complete the create-product tutorial and load opening stock first.",
       },
       {
         tag: "Hardware",
@@ -62,7 +62,7 @@ const sections = [
       {
         title: "Start billing",
         detail:
-          "Only one shift can be open at a time per cashier — the POS checks for an active shift before it will bill.",
+          "Only one shift can be open at a time per cashier - the POS checks for an active shift before it will bill.",
       },
     ],
     note:
@@ -83,7 +83,7 @@ const sections = [
       {
         title: "Adjust the line",
         detail:
-          "Quantity, discount and price per line. Line-level discounts keep margin reporting honest — don't discount at the header if you can avoid it.",
+          "Quantity, discount and price per line. Line-level discounts keep margin reporting honest - don't discount at the header if you can avoid it.",
       },
       {
         title: "Attach the customer",
@@ -113,7 +113,7 @@ const sections = [
       rows: [
         [
           "Customer forgets their wallet",
-          "Hold the bill, serve the next person, resume the held bill when they return — held bills survive a browser reload",
+          "Hold the bill, serve the next person, resume the held bill when they return - held bills survive a browser reload",
         ],
         [
           "Pays half cash, half card",
@@ -121,11 +121,11 @@ const sections = [
         ],
         [
           "Wrong price scanned",
-          "Price edits need the price-edit right — cashiers without it can't override. Grant it deliberately, not by default",
+          "Price edits need the price-edit right - cashiers without it can't override. Grant it deliberately, not by default",
         ],
         [
           "Wrong item on the bill",
-          "Delete and re-add before payment. After payment, run a sales return instead — history must not be edited",
+          "Delete and re-add before payment. After payment, run a sales return instead - history must not be edited",
         ],
         [
           "Internet drops mid-bill",
@@ -152,7 +152,7 @@ const sections = [
     id: "return",
     title: "Step 5 · Sales return & exchange",
     body: [
-      "Returns go back against the original invoice — never by editing it. Stock returns to the sale's branch automatically and the customer's payment is reversed in the ledger.",
+      "Returns go back against the original invoice - never by editing it. Stock returns to the sale's branch automatically and the customer's payment is reversed in the ledger.",
     ],
     steps: [
       {
@@ -162,7 +162,7 @@ const sections = [
       {
         title: "Pick the lines and quantities",
         detail:
-          "Return only what came back. Quantity caps apply — you can't return more than was sold.",
+          "Return only what came back. Quantity caps apply - you can't return more than was sold.",
       },
       {
         title: "Choose the settlement",
@@ -176,17 +176,17 @@ const sections = [
       },
     ],
     note:
-      "Marketplace returns arrive automatically — refunds synced from your online stores are restock-accounted so units are never double-counted.",
+      "Marketplace returns arrive automatically - refunds synced from your online stores are restock-accounted so units are never double-counted.",
   },
   {
     id: "close",
     title: "Step 6 · Close the shift",
     body: [
-      "End of day: close the shift from the POS. Count the drawer, enter the expected vs actual cash, and the close records variances with your remark. The Z-report that follows is the day's truth: sales by method, returns, discounts and the cash difference — reconcile against the float before handing over the drawer.",
+      "End of day: close the shift from the POS. Count the drawer, enter the expected vs actual cash, and the close records variances with your remark. The Z-report that follows is the day's truth: sales by method, returns, discounts and the cash difference - reconcile against the float before handing over the drawer.",
     ],
     list: [
       "Print the Z-report and keep it with the physical cash bag.",
-      "A variance isn't a crime — an unexplained one is. Note the reason at close.",
+      "A variance isn't a crime - an unexplained one is. Note the reason at close.",
       "Shift history stays queryable while open, and the shift list lives in reports afterwards.",
     ],
   },
@@ -195,8 +195,8 @@ const sections = [
     title: "Troubleshooting",
     faqs: [
       {
-        q: "The POS won't let me bill — 'Access Denied'.",
-        a: "You need sale-create rights AND the POS access right, plus the POS module on your plan. If quotations also fail, the B2B module is separate — check both.",
+        q: "The POS won't let me bill - 'Access Denied'.",
+        a: "You need sale-create rights AND the POS access right, plus the POS module on your plan. If quotations also fail, the B2B module is separate - check both.",
       },
       {
         q: "The printer prints nothing (or the wrong width).",
@@ -204,7 +204,7 @@ const sections = [
       },
       {
         q: "Stock went negative after an offline rush.",
-        a: "It shouldn't — offline sales sync with conflict handling. Check for unreceived transfers (the stock may be sitting at another branch) and review recent adjustments before correcting.",
+        a: "It shouldn't - offline sales sync with conflict handling. Check for unreceived transfers (the stock may be sitting at another branch) and review recent adjustments before correcting.",
       },
       {
         q: "I need to reprint yesterday's receipt.",
@@ -212,11 +212,11 @@ const sections = [
       },
       {
         q: "The shift won't close.",
-        a: "Closing a shift needs shift-management rights. If variances block you, your workspace may require a remark — enter one and retry.",
+        a: "Closing a shift needs shift-management rights. If variances block you, your workspace may require a remark - enter one and retry.",
       },
       {
         q: "A marketplace order landed as a POS sale.",
-        a: "It didn't — marketplace orders are tagged with their own source. Filter Sales history by source to see them separately from counter sales.",
+        a: "It didn't - marketplace orders are tagged with their own source. Filter Sales history by source to see them separately from counter sales.",
       },
     ],
   },
@@ -280,7 +280,7 @@ export default function SalesPosTutorial() {
         contactTitle="Training a new cashier?"
         contactBody={
           <>
-            This page doubles as a counter-training handout — print it, or ask
+            This page doubles as a counter-training handout - print it, or ask
             us for a live session at{" "}
             <a href={`mailto:${SITE.salesEmail}`}>{SITE.salesEmail}</a>.
           </>

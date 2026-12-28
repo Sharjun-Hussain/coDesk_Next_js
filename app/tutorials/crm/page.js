@@ -21,7 +21,7 @@ const sections = [
       {
         title: "Capture",
         detail:
-          "Leads arrive from web forms, live chat, WhatsApp, the LinkedIn prospector, CSV import, manual entry or your marketplace apps — all landing in the Leads inbox.",
+          "Leads arrive from web forms, live chat, WhatsApp, the LinkedIn prospector, CSV import, manual entry or your marketplace apps - all landing in the Leads inbox.",
       },
       {
         title: "Qualify",
@@ -31,7 +31,7 @@ const sections = [
       {
         title: "Convert",
         detail:
-          "A qualified lead becomes a deal on the pipeline board. The lead stays linked — nothing is deleted, and the timeline follows.",
+          "A qualified lead becomes a deal on the pipeline board. The lead stays linked - nothing is deleted, and the timeline follows.",
       },
       {
         title: "Close",
@@ -41,11 +41,11 @@ const sections = [
       {
         title: "Hand off",
         detail:
-          "The won deal creates the customer record and sale — accounting, stock and the ledger pick it up from there.",
+          "The won deal creates the customer record and sale - accounting, stock and the ledger pick it up from there.",
       },
     ],
     note:
-      "Permissions are granular per area: leads, deals, contacts, companies, campaigns, automations, webforms, chat and reports each have their own view/manage keys — with crm:view / crm:manage as full access. Integrations (webhooks, API keys) need crm:manage.",
+      "Permissions are granular per area: leads, deals, contacts, companies, campaigns, automations, webforms, chat and reports each have their own view/manage keys - with crm:view / crm:manage as full access. Integrations (webhooks, API keys) need crm:manage.",
   },
   {
     id: "capture",
@@ -59,14 +59,14 @@ const sections = [
         ["Live chat", "Chat widget on your site (CRM → Live chat / Inbox)", "Inbox, then convert to a lead"],
         ["WhatsApp", "WhatsApp Business integration", "Inbox with the conversation attached"],
         ["LinkedIn prospector", "CRM → Prospector", "Leads list with prospect data"],
-        ["CSV import", "CRM → Import", "Leads list — duplicates are flagged"],
+        ["CSV import", "CRM → Import", "Leads list - duplicates are flagged"],
         ["Marketplace apps", "Shopify / WooCommerce / Daraz orders", "Tagged with their source"],
       ],
     },
     list: [
       "Duplicates: the contacts screen has a Duplicates finder, and merging keeps one record with the combined history.",
-      "Contacts and companies are shared masters — a deal, a lead and a quote all reference the same person, so one timeline shows everything.",
-      "Recycle bin: deleted CRM records go soft-delete first — restore them from CRM → Restore, only purge from there.",
+      "Contacts and companies are shared masters - a deal, a lead and a quote all reference the same person, so one timeline shows everything.",
+      "Recycle bin: deleted CRM records go soft-delete first - restore them from CRM → Restore, only purge from there.",
     ],
   },
   {
@@ -84,7 +84,7 @@ const sections = [
       {
         title: "Set values and probabilities",
         detail:
-          "Each deal carries an expected value — the dashboard rolls these into pipeline totals and forecasts by stage.",
+          "Each deal carries an expected value - the dashboard rolls these into pipeline totals and forecasts by stage.",
       },
       {
         title: "Assign owners",
@@ -98,7 +98,7 @@ const sections = [
       },
     ],
     note:
-      "Lost deals aren't deleted — they close into a Lost stage with a reason, which is exactly what the conversion report needs.",
+      "Lost deals aren't deleted - they close into a Lost stage with a reason, which is exactly what the conversion report needs.",
   },
   {
     id: "quote",
@@ -120,11 +120,11 @@ const sections = [
       {
         title: "Convert on acceptance",
         detail:
-          "Accepted quotes convert into the ERP's sales documents — the customer, lines and prices carry across, and the deal moves to Won.",
+          "Accepted quotes convert into the ERP's sales documents - the customer, lines and prices carry across, and the deal moves to Won.",
       },
     ],
     note:
-      "Quote events are among the triggers your outbound webhooks can push (quote created, quote status changed) — see Step 5.",
+      "Quote events are among the triggers your outbound webhooks can push (quote created, quote status changed) - see Step 5.",
   },
   {
     id: "grow",
@@ -134,8 +134,8 @@ const sections = [
     ],
     list: [
       "Campaigns (CRM → Campaigns): broadcast email campaigns to a segment, with open/click tracking on the timeline.",
-      "Sequences (CRM → Sequences): multi-step follow-up drips — a lead that goes quiet gets touched automatically.",
-      "Automations (CRM → Automations): if-this-then-that rules across CRM events — e.g. a new web-form lead assigns an owner and creates a task.",
+      "Sequences (CRM → Sequences): multi-step follow-up drips - a lead that goes quiet gets touched automatically.",
+      "Automations (CRM → Automations): if-this-then-that rules across CRM events - e.g. a new web-form lead assigns an owner and creates a task.",
       "Assignment rules (CRM → Assignment): automatic owner routing with an audit log of every auto-assignment.",
       "Tickets (CRM → Tickets): support conversations tied to the contact, visible next to their deals.",
       "Insights & dashboards: overview, leads and tasks dashboards roll up the same data.",
@@ -168,7 +168,7 @@ const sections = [
       {
         title: "Copy the secret once",
         detail:
-          "The signing secret is shown only at creation — store it. Every delivery is signed so your endpoint can verify it really came from CoDesk.",
+          "The signing secret is shown only at creation - store it. Every delivery is signed so your endpoint can verify it really came from CoDesk.",
       },
       {
         title: "Send a test",
@@ -190,11 +190,11 @@ const sections = [
     faqs: [
       {
         q: "Where did my lead come from?",
-        a: "Every lead carries its source tag — manual, web form, chat, WhatsApp, import, prospector or a marketplace app. Filter the Leads list by source, or check the timeline on the record.",
+        a: "Every lead carries its source tag - manual, web form, chat, WhatsApp, import, prospector or a marketplace app. Filter the Leads list by source, or check the timeline on the record.",
       },
       {
         q: "Can I move a won deal back?",
-        a: "Reopen it — deal status changes are reversible and logged. The converted sale, however, is a separate document: handle it with a sales return, not by reopening the deal.",
+        a: "Reopen it - deal status changes are reversible and logged. The converted sale, however, is a separate document: handle it with a sales return, not by reopening the deal.",
       },
       {
         q: "The webhook stopped delivering.",
@@ -202,7 +202,7 @@ const sections = [
       },
       {
         q: "Who can see the CRM?",
-        a: "CRM permissions are per area (leads, deals, contacts, companies, campaigns, automations, webforms, chat, reports). A viewer-only role can read leads without being able to edit deals — see the permissions tutorial.",
+        a: "CRM permissions are per area (leads, deals, contacts, companies, campaigns, automations, webforms, chat, reports). A viewer-only role can read leads without being able to edit deals - see the permissions tutorial.",
       },
       {
         q: "Two people created the same contact.",
@@ -249,7 +249,7 @@ export default function CrmTutorial() {
         eyebrow="Tutorials · 07 · CRM"
         title="From lead to won deal"
         metaLabel="Capture → qualify → pipeline → quote → close → hand off"
-        intro="Leads come in from forms, chat, WhatsApp, LinkedIn and your marketplaces — this tutorial shows how to work them through the pipeline, quote without leaving the deal, and push every stage change to your own systems in real time."
+        intro="Leads come in from forms, chat, WhatsApp, LinkedIn and your marketplaces - this tutorial shows how to work them through the pipeline, quote without leaving the deal, and push every stage change to your own systems in real time."
         heroActions={[
           { label: "All tutorials", href: "/tutorials", primary: true },
           { label: "Next: HRM & payroll", href: "/tutorials/hrm" },
@@ -259,7 +259,7 @@ export default function CrmTutorial() {
         contactBody={
           <>
             We configure pipelines, sources and webhook destinations during
-            onboarding — email <a href={`mailto:${SITE.salesEmail}`}>{SITE.salesEmail}</a>{" "}
+            onboarding - email <a href={`mailto:${SITE.salesEmail}`}>{SITE.salesEmail}</a>{" "}
             or work through the <a href="/tutorials">tutorials</a> in order.
           </>
         }

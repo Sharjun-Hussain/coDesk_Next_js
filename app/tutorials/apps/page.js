@@ -14,7 +14,7 @@ const sections = [
     id: "model",
     title: "Two different things: apps vs integrations",
     body: [
-      "CoDesk separates capability from connection — knowing which one you're reaching for halves the confusion:",
+      "CoDesk separates capability from connection - knowing which one you're reaching for halves the confusion:",
     ],
     table: {
       head: ["", "Apps (modules)", "Integrations (channels)"],
@@ -27,7 +27,7 @@ const sections = [
     },
     list: [
       "Both are per-organization: two orgs under one account can have different apps and channels.",
-      "Payload-level reference for every integration lives in Documentation — this tutorial is the in-app path only.",
+      "Payload-level reference for every integration lives in Documentation - this tutorial is the in-app path only.",
     ],
   },
   {
@@ -38,17 +38,17 @@ const sections = [
       {
         title: "Read what's already on",
         detail:
-          "The catalog shows enabled capabilities at a glance — useful after a plan change or when someone asks 'do we have offline POS?'.",
+          "The catalog shows enabled capabilities at a glance - useful after a plan change or when someone asks 'do we have offline POS?'.",
       },
       {
         title: "Enable what you need",
         detail:
-          "Flip a capability on and the corresponding screens appear in the sidebar immediately — no re-login, no deploy. Disable removes the screens but keeps existing data.",
+          "Flip a capability on and the corresponding screens appear in the sidebar immediately - no re-login, no deploy. Disable removes the screens but keeps existing data.",
       },
       {
         title: "Mind the plan gate",
         detail:
-          "Some apps belong to higher tiers (Essential, for instance, is deliberately online-only and lighter). A disabled-by-plan app shows why — upgrading unlocks it, nothing else changes.",
+          "Some apps belong to higher tiers (Essential, for instance, is deliberately online-only and lighter). A disabled-by-plan app shows why - upgrading unlocks it, nothing else changes.",
       },
     ],
     note: "Disabling an app hides its screens; it doesn't delete its history. Turning accounting off today and on next month shows every entry you ever posted.",
@@ -73,12 +73,12 @@ const sections = [
       {
         title: "Authorize the channel",
         detail:
-          "Follow the channel's connection flow — OAuth where the platform supports it, credentials otherwise. The callback screens (Daraz) complete the loop back to CoDesk.",
+          "Follow the channel's connection flow - OAuth where the platform supports it, credentials otherwise. The callback screens (Daraz) complete the loop back to CoDesk.",
       },
       {
         title: "Map products deliberately",
         detail:
-          "Matching runs on SKU first. Products without matching SKUs won't sync — fix the SKU on your variants (see Barcodes & labels) before wondering why listings are missing.",
+          "Matching runs on SKU first. Products without matching SKUs won't sync - fix the SKU on your variants (see Barcodes & labels) before wondering why listings are missing.",
       },
       {
         title: "Let one test order prove it",
@@ -88,10 +88,10 @@ const sections = [
       {
         title: "Watch the shared stock",
         detail:
-          "All channels draw from the same stock as your counter — one unit sold online is one unit less at the POS. That's the point; just don't oversell without stock synced.",
+          "All channels draw from the same stock as your counter - one unit sold online is one unit less at the POS. That's the point; just don't oversell without stock synced.",
       },
     ],
-    note: "Channel sales arrive with their own tender and return rules (e-commerce channel) — the B2B lineage tutorial's channel table explains what each source can do.",
+    note: "Channel sales arrive with their own tender and return rules (e-commerce channel) - the B2B lineage tutorial's channel table explains what each source can do.",
   },
   {
     id: "faqs",
@@ -103,7 +103,7 @@ const sections = [
       },
       {
         q: "Which plan includes which app?",
-        a: "The Apps screen shows the gate on each card — it's the live answer, better than any list in docs, because it reflects your current subscription.",
+        a: "The Apps screen shows the gate on each card - it's the live answer, better than any list in docs, because it reflects your current subscription.",
       },
       {
         q: "My Shopify products aren't appearing.",
@@ -111,7 +111,7 @@ const sections = [
       },
       {
         q: "Can two stores connect to one CoDesk?",
-        a: "Yes — multiple integrations run side by side (two Shopify stores, or Shopify + Daraz). Each has its own connection and settings screen.",
+        a: "Yes - multiple integrations run side by side (two Shopify stores, or Shopify + Daraz). Each has its own connection and settings screen.",
       },
       {
         q: "Where's the technical detail?",
@@ -168,7 +168,7 @@ export default function AppsTutorial() {
       contactTitle="Connecting a new channel?"
       contactBody={
         <>
-          We run channel connections and first test orders during onboarding —
+          We run channel connections and first test orders during onboarding -
           email <a href={`mailto:${SITE.salesEmail}`}>{SITE.salesEmail}</a>.
         </>
       }

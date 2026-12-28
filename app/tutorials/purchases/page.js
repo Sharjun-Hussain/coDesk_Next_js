@@ -21,7 +21,7 @@ const sections = [
       {
         title: "Supplier master",
         detail:
-          "Create the supplier once — contact details, VAT/TIN, payment terms and credit limit. Every PO, GRN and payment hangs off this record.",
+          "Create the supplier once - contact details, VAT/TIN, payment terms and credit limit. Every PO, GRN and payment hangs off this record.",
       },
       {
         title: "Purchase order (PO)",
@@ -31,7 +31,7 @@ const sections = [
       {
         title: "Goods received note (GRN)",
         detail:
-          "What actually arrived. Receiving against the PO posts stock into the branch and updates cost prices — the moment quantities become real.",
+          "What actually arrived. Receiving against the PO posts stock into the branch and updates cost prices - the moment quantities become real.",
       },
       {
         title: "Purchase return",
@@ -54,7 +54,7 @@ const sections = [
         ["Payment terms", "Drives due dates on bills and the aging report"],
         ["Credit limit", "Warns before payables exceed what you agreed"],
         ["Opening balance", "What you already owe when migrating (see Migration Guide)"],
-        ["Branch association", "Optional — restricts the supplier to specific branches"],
+        ["Branch association", "Optional - restricts the supplier to specific branches"],
       ],
     },
   },
@@ -68,7 +68,7 @@ const sections = [
       {
         title: "Pick the supplier and branch",
         detail:
-          "The branch receives the stock — choose the warehouse that will physically hold it, or transfers will be needed later.",
+          "The branch receives the stock - choose the warehouse that will physically hold it, or transfers will be needed later.",
       },
       {
         title: "Add lines",
@@ -78,12 +78,12 @@ const sections = [
       {
         title: "Attach documents",
         detail:
-          "Up to 10 files (quotations, specs) can ride along with the PO — they're manageable later from the PO's attachments.",
+          "Up to 10 files (quotations, specs) can ride along with the PO - they're manageable later from the PO's attachments.",
       },
       {
         title: "Save, then approve",
         detail:
-          "A draft can still be edited. Approve it from the PO actions — approval is what the GRN expects.",
+          "A draft can still be edited. Approve it from the PO actions - approval is what the GRN expects.",
       },
       {
         title: "Send it to the supplier",
@@ -92,7 +92,7 @@ const sections = [
       },
     ],
     note:
-      "Low-stock alerts can raise a PO for you: products below their reorder level surface in inventory insights — one click turns the alert into a draft PO.",
+      "Low-stock alerts can raise a PO for you: products below their reorder level surface in inventory insights - one click turns the alert into a draft PO.",
   },
   {
     id: "grn",
@@ -104,12 +104,12 @@ const sections = [
       {
         title: "Open the PO",
         detail:
-          "The GRN screen pre-fills ordered quantities so you enter what arrived — partial deliveries are fine, the balance stays open.",
+          "The GRN screen pre-fills ordered quantities so you enter what arrived - partial deliveries are fine, the balance stays open.",
       },
       {
         title: "Enter received quantities and costs",
         detail:
-          "Received quantity posts stock to the branch. If the supplier invoiced at a different cost, update it here — cost prices are revised as goods arrive.",
+          "Received quantity posts stock to the branch. If the supplier invoiced at a different cost, update it here - cost prices are revised as goods arrive.",
       },
       {
         title: "Record batch details (if tracked)",
@@ -123,17 +123,17 @@ const sections = [
       },
     ],
     note:
-      "Every GRN posts to accounting automatically: stock asset up, supplier payable up. No manual journal needed — that's the point of the double-entry ledger.",
+      "Every GRN posts to accounting automatically: stock asset up, supplier payable up. No manual journal needed - that's the point of the double-entry ledger.",
   },
   {
     id: "pay",
     title: "Step 4 · Pay the supplier",
     body: [
-      "Payments settle bills against the supplier ledger. Record what you paid, how, and when — cash, bank transfer, cheque (post-dated cheques have their own pending/cleared/bounced lifecycle).",
+      "Payments settle bills against the supplier ledger. Record what you paid, how, and when - cash, bank transfer, cheque (post-dated cheques have their own pending/cleared/bounced lifecycle).",
     ],
     list: [
       "Accounting → Payments → New: pick the supplier, allocate against open bills, choose cash/bank/cheque.",
-      "Partial payments are supported — allocation keeps the aging report accurate.",
+      "Partial payments are supported - allocation keeps the aging report accurate.",
       "Cheques: create under Accounting → Cheques, then clear or bounce them as the bank confirms.",
       "The supplier ledger (Accounting → Supplier ledgers) shows every bill, payment and credit in one running balance.",
     ],
@@ -142,7 +142,7 @@ const sections = [
     id: "return",
     title: "Step 5 · Purchase return (damaged / rejected goods)",
     body: [
-      "Goods that arrive damaged, wrong or past expiry go back through a purchase return — never by deleting the GRN. The return reverses stock, issues the supplier a credit and keeps the audit trail intact.",
+      "Goods that arrive damaged, wrong or past expiry go back through a purchase return - never by deleting the GRN. The return reverses stock, issues the supplier a credit and keeps the audit trail intact.",
     ],
     steps: [
       {
@@ -157,7 +157,7 @@ const sections = [
       {
         title: "Add returned items",
         detail:
-          "Per line: product, quantity and reason. If the product is batch-tracked, enter the batch number — CoDesk refuses to return more than the batch holds.",
+          "Per line: product, quantity and reason. If the product is batch-tracked, enter the batch number - CoDesk refuses to return more than the batch holds.",
       },
       {
         title: "Save the return",
@@ -167,11 +167,11 @@ const sections = [
       {
         title: "Settle with the supplier",
         detail:
-          "The credit offsets future bills — or request a cash refund and record it as a payment against the credit.",
+          "The credit offsets future bills - or request a cash refund and record it as a payment against the credit.",
       },
     ],
     note:
-      "Insufficient stock is blocked at the line level — global stock or batch stock, whichever applies. The error names the batch, the product and both quantities so you can fix the line immediately. This is deliberate: returns can never drive stock negative.",
+      "Insufficient stock is blocked at the line level - global stock or batch stock, whichever applies. The error names the batch, the product and both quantities so you can fix the line immediately. This is deliberate: returns can never drive stock negative.",
   },
   {
     id: "reports",
@@ -192,7 +192,7 @@ const sections = [
       {
         tag: "Audit",
         title: "Audit logs",
-        detail: "Who approved, amended or returned — every mutation is logged.",
+        detail: "Who approved, amended or returned - every mutation is logged.",
         href: "/help",
       },
     ],
@@ -202,16 +202,16 @@ const sections = [
         a: "The PO must be approved (drafts can't be received) and the inventory module must be active. Also confirm you're on the branch the PO was raised for.",
       },
       {
-        q: "I received the wrong quantity — can I edit the GRN?",
-        a: "Record a correction: if the goods never entered stock, amend before others sell from it. If they did, raise a purchase return for the excess — stock, ledger and audit trail all stay correct.",
+        q: "I received the wrong quantity - can I edit the GRN?",
+        a: "Record a correction: if the goods never entered stock, amend before others sell from it. If they did, raise a purchase return for the excess - stock, ledger and audit trail all stay correct.",
       },
       {
         q: "Do purchase returns work without a PO?",
-        a: "Yes — leave the source document blank and pick supplier + branch + items directly. Linking the source document is better for reconciliation but not required.",
+        a: "Yes - leave the source document blank and pick supplier + branch + items directly. Linking the source document is better for reconciliation but not required.",
       },
       {
         q: "Which permission do I need?",
-        a: "Browse with view-purchase rights; raise and approve with create/edit purchase rights; remove drafts with delete-purchase rights. Returns use purchase-return rights, which fall back to purchase rights if you haven't separated them — see the permissions tutorial.",
+        a: "Browse with view-purchase rights; raise and approve with create/edit purchase rights; remove drafts with delete-purchase rights. Returns use purchase-return rights, which fall back to purchase rights if you haven't separated them - see the permissions tutorial.",
       },
     ],
   },
@@ -254,7 +254,7 @@ export default function PurchasesTutorial() {
         eyebrow="Tutorials · 02 · Purchasing"
         title="Purchases, GRN & purchase returns"
         metaLabel="Supplier → PO → GRN → payment → purchase return"
-        intro="Buy stock the way auditors like it: a purchase order for intent, a GRN for reality, a payment for settlement — and a purchase return that reverses stock and credits the supplier without touching history."
+        intro="Buy stock the way auditors like it: a purchase order for intent, a GRN for reality, a payment for settlement - and a purchase return that reverses stock and credits the supplier without touching history."
         heroActions={[
           { label: "All tutorials", href: "/tutorials", primary: true },
           { label: "Next: POS selling", href: "/tutorials/sales-pos" },
@@ -263,7 +263,7 @@ export default function PurchasesTutorial() {
         contactTitle="Setting up purchasing for the first time?"
         contactBody={
           <>
-            We configure suppliers, terms and GRN workflows during onboarding —
+            We configure suppliers, terms and GRN workflows during onboarding -
             email <a href={`mailto:${SITE.salesEmail}`}>{SITE.salesEmail}</a>{" "}
             or work through the <a href="/tutorials">tutorials</a> in order.
           </>

@@ -1,6 +1,6 @@
 export default function manifest() {
   return {
-    name: "CoDesk — Cloud ERP, POS, Accounting, CRM & HR Software",
+    name: "CoDesk - Cloud ERP, POS, Accounting, CRM & HR Software",
     short_name: "CoDesk",
     description:
       "All-in-one cloud ERP for growing businesses: POS, sales, inventory, CRM, HR & payroll, and accounting.",

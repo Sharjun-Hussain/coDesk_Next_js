@@ -56,7 +56,7 @@ const sections = [
     id: "sharing",
     title: "Sharing and sub-processors",
     body: [
-      "We do not sell your data. We share it only with vetted service providers that help us run CoDesk — for example cloud hosting, payments, email delivery and error monitoring — under contracts that limit their use of your data.",
+      "We do not sell your data. We share it only with vetted service providers that help us run CoDesk - for example cloud hosting, payments, email delivery and error monitoring - under contracts that limit their use of your data.",
       "We may disclose information if required by law, or in connection with a merger or acquisition, with notice to affected customers where legally permitted.",
     ],
   },

@@ -14,34 +14,34 @@ const sections = [
     id: "lineage",
     title: "The chain",
     body: [
-      "B2B sales are documents that convert into each other. Each step has one job — and each conversion is where stock or money moves. Learn the chain and the accounting explains itself.",
+      "B2B sales are documents that convert into each other. Each step has one job - and each conversion is where stock or money moves. Learn the chain and the accounting explains itself.",
     ],
     table: {
       head: ["Document", "Job", "What it does when created"],
       rows: [
-        ["Quotation", "A priced offer to the customer", "Nothing — it's a draft, no stock, no money"],
-        ["Sales order", "The accepted commitment", "Still nothing physical — it locks what was agreed"],
+        ["Quotation", "A priced offer to the customer", "Nothing - it's a draft, no stock, no money"],
+        ["Sales order", "The accepted commitment", "Still nothing physical - it locks what was agreed"],
         ["Delivery note", "Goods leaving the building", "Stock out + COGS posted on dispatch"],
         ["Invoice", "The demand for payment", "Revenue + accounts receivable posted"],
         ["Payment", "Money arriving", "Cash/bank up, receivable down (allocated)"],
       ],
     },
-    note: "The ordering is not optional: invoice a delivery note, not a quotation — revenue posts when goods are dispatched, not when you make an offer. CoDesk's conversion buttons enforce the sequence.",
+    note: "The ordering is not optional: invoice a delivery note, not a quotation - revenue posts when goods are dispatched, not when you make an offer. CoDesk's conversion buttons enforce the sequence.",
   },
   {
     id: "convert",
     title: "Step 1 · Convert along the chain",
-    body: ["Each arrow is a button on the source document — never a re-typed copy."],
+    body: ["Each arrow is a button on the source document - never a re-typed copy."],
     steps: [
       {
         title: "Quotation → Sales order",
         detail:
-          "From the quotation: convert. Line items, prices and the customer carry over exactly — nothing is re-keyed, so nothing drifts.",
+          "From the quotation: convert. Line items, prices and the customer carry over exactly - nothing is re-keyed, so nothing drifts.",
       },
       {
         title: "Sales order → Delivery note",
         detail:
-          "Create the delivery note against the order: quantities actually shipped (partial shipments allowed — ship what you have, the rest stays on the order).",
+          "Create the delivery note against the order: quantities actually shipped (partial shipments allowed - ship what you have, the rest stays on the order).",
       },
       {
         title: "Delivery note (or order) → Invoice",
@@ -51,12 +51,12 @@ const sections = [
       {
         title: "Invoice → Payment",
         detail:
-          "Record the customer's payment against the invoice (or leave it unallocated for later — see Payments, bills & aging).",
+          "Record the customer's payment against the invoice (or leave it unallocated for later - see Payments, bills & aging).",
       },
     ],
     list: [
       "A faster path exists for simple deals: quotation → convert straight to invoice. Use it when nothing ships before billing (services, deposits).",
-      "Every step keeps a reference to its parent — open any document and walk back up the chain to the quotation it came from.",
+      "Every step keeps a reference to its parent - open any document and walk back up the chain to the quotation it came from.",
       "Each conversion has its own permission: conversion rights are separate from creation rights, so a junior salesperson can draft quotes but only a manager converts.",
     ],
   },
@@ -70,29 +70,29 @@ const sections = [
       head: ["Channel", "Sources", "Typical features"],
       rows: [
         ["b2b", "quotation, sales_order, delivery_note, invoice", "The full document chain, terms, receivables"],
-        ["pos", "pos", "Shifts, tenders, receipts, holds — the counter"],
+        ["pos", "pos", "Shifts, tenders, receipts, holds - the counter"],
         ["ecommerce", "shopify, woocommerce, daraz, custom e-commerce", "Channel order IDs, online payments, returns from the channel"],
       ],
     },
     list: [
-      "The same customer, product and stock serve all three — no separate catalogues.",
+      "The same customer, product and stock serve all three - no separate catalogues.",
       "A quotation is a draft Sale with source 'quotation'; converting it changes what the document is allowed to become, not the underlying record.",
-      "Cross-channel returns are normal (bought online, returned in store) — handled through the returns workflow.",
+      "Cross-channel returns are normal (bought online, returned in store) - handled through the returns workflow.",
     ],
   },
   {
     id: "pdfs",
     title: "Step 2 · The documents customers see",
     body: [
-      "Each step can produce a printed/PDF document on your A4 template — the same four styles as receipts (professional, basic, modern, classic). What matters for B2B:",
+      "Each step can produce a printed/PDF document on your A4 template - the same four styles as receipts (professional, basic, modern, classic). What matters for B2B:",
     ],
     list: [
-      "Quotation PDF: your offer, valid per your terms — the document customers approve.",
-      "Delivery note PDF: proof of dispatch — what left, in what quantity, signed at the door.",
-      "Tax invoice PDF: the legally filed document — tax breakdown, document numbers, both parties' details. Never renumber or edit after issue; corrections are credit notes, not edits.",
-      "Document numbering follows your voucher settings (prefixes, auto-numbering) — configure once in accounting settings.",
+      "Quotation PDF: your offer, valid per your terms - the document customers approve.",
+      "Delivery note PDF: proof of dispatch - what left, in what quantity, signed at the door.",
+      "Tax invoice PDF: the legally filed document - tax breakdown, document numbers, both parties' details. Never renumber or edit after issue; corrections are credit notes, not edits.",
+      "Document numbering follows your voucher settings (prefixes, auto-numbering) - configure once in accounting settings.",
     ],
-    note: "Print documents from their own screens, not from screenshots of the UI — the templates carry the required legal fields the app screens don't.",
+    note: "Print documents from their own screens, not from screenshots of the UI - the templates carry the required legal fields the app screens don't.",
   },
   {
     id: "faqs",
@@ -100,7 +100,7 @@ const sections = [
     faqs: [
       {
         q: "Can I convert a quotation directly to an invoice?",
-        a: "Yes — for anything that doesn't physically ship first. For goods, go through the delivery note so stock and COGS post at dispatch, not at quote acceptance.",
+        a: "Yes - for anything that doesn't physically ship first. For goods, go through the delivery note so stock and COGS post at dispatch, not at quote acceptance.",
       },
       {
         q: "The customer only takes half the order.",
@@ -112,7 +112,7 @@ const sections = [
       },
       {
         q: "Which permissions do I need?",
-        a: "Sale rights to create the documents, conversion rights to advance them, finance rights to invoice and record payments — split deliberately so drafting and committing are different jobs.",
+        a: "Sale rights to create the documents, conversion rights to advance them, finance rights to invoice and record payments - split deliberately so drafting and committing are different jobs.",
       },
       {
         q: "Does the POS share this chain?",
@@ -169,7 +169,7 @@ export default function B2bSalesTutorial() {
         contactTitle="Standardising your quote-to-invoice flow?"
       contactBody={
         <>
-          We map your document flow onto the chain during onboarding — email{" "}
+          We map your document flow onto the chain during onboarding - email{" "}
           <a href={`mailto:${SITE.salesEmail}`}>{SITE.salesEmail}</a>.
         </>
       }

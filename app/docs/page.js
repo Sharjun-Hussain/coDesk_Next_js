@@ -42,7 +42,7 @@ const sections = [
         tag: "Format",
         title: "JSON in, JSON out",
         detail:
-          "Send Content-Type: application/json (file uploads use multipart/form-data). Dates are ISO 8601, money is decimal — never float-formatted strings.",
+          "Send Content-Type: application/json (file uploads use multipart/form-data). Dates are ISO 8601, money is decimal - never float-formatted strings.",
       },
       {
         tag: "Envelopes",
@@ -79,15 +79,15 @@ const sections = [
     title: "Authentication",
     body: [
       "Machine integrations authenticate in one of two ways: a session JWT (issued by /auth/login) or an API key (issued in CRM → Settings → Integrations).",
-      "Session JWTs are short-lived access tokens paired with a refresh token — use them for server-side apps that act on behalf of a signed-in user. API keys are long-lived secrets prefixed crm_live_…, sent in the X-API-Key header, and inherit the live role and permissions of the employee who created them (so revoking that employee's access instantly locks the key out).",
+      "Session JWTs are short-lived access tokens paired with a refresh token - use them for server-side apps that act on behalf of a signed-in user. API keys are long-lived secrets prefixed crm_live_…, sent in the X-API-Key header, and inherit the live role and permissions of the employee who created them (so revoking that employee's access instantly locks the key out).",
     ],
     list: [
       "POST /auth/login with email + password → returns access and refresh tokens.",
       "Send Authorization: Bearer <access token> on every request.",
       "POST /auth/refresh with your refresh token before the access token expires.",
       "POST /auth/logout to invalidate the session; GET /auth/sessions lists active sessions.",
-      "Alternatively send X-API-Key: crm_live_… — valid on CRM and integration routes, attributed to the key's creator.",
-      "API keys are shown exactly once at creation. Only a SHA-256 hash is stored — if you lose it, revoke and reissue.",
+      "Alternatively send X-API-Key: crm_live_… - valid on CRM and integration routes, attributed to the key's creator.",
+      "API keys are shown exactly once at creation. Only a SHA-256 hash is stored - if you lose it, revoke and reissue.",
     ],
     codes: [
       {
@@ -116,14 +116,14 @@ curl -X GET "https://pos-api-v2.inzeedo.lk/api/v1/crm/leads" \\
     id: "permissions",
     title: "Permissions & module gating",
     body: [
-      "API requests run through the same permission engine as the app. Permissions follow the module:action pattern — product:view, sale:create, purchase_return:view, stock:transfer, journal:post — and are granted through roles.",
+      "API requests run through the same permission engine as the app. Permissions follow the module:action pattern - product:view, sale:create, purchase_return:view, stock:transfer, journal:post - and are granted through roles.",
       "Many routes accept a fallback: purchase_return:view is accepted where purchase:view is required, sale_return:view where sale:view is required, and so on. Dedicated permissions always win over their broader fallback.",
       "Three additional gates run before a handler:",
     ],
     list: [
-      "Branch access — branch-scoped routes (sales, stocks, reports) validate that the caller may act for the requested branch_id.",
-      "Module check — routes such as /products require the inventory_basic module, /sales requires pos_billing or b2b_sales, /stocks/transfers requires inventory_transfers.",
-      "Capability check — /sales further validates the channel (pos, b2b, ecommerce) the sale's source belongs to, so a POS-only workspace cannot post marketplace invoices.",
+      "Branch access - branch-scoped routes (sales, stocks, reports) validate that the caller may act for the requested branch_id.",
+      "Module check - routes such as /products require the inventory_basic module, /sales requires pos_billing or b2b_sales, /stocks/transfers requires inventory_transfers.",
+      "Capability check - /sales further validates the channel (pos, b2b, ecommerce) the sale's source belongs to, so a POS-only workspace cannot post marketplace invoices.",
     ],
     table: {
       head: ["Status", "Meaning", "What to do"],
@@ -141,7 +141,7 @@ curl -X GET "https://pos-api-v2.inzeedo.lk/api/v1/crm/leads" \\
         [
           "404",
           "Resource not found, or it belongs to another organization",
-          "Verify the ID — every query is scoped to your organization_id",
+          "Verify the ID - every query is scoped to your organization_id",
         ],
         [
           "429",
@@ -180,7 +180,7 @@ curl -X GET "https://pos-api-v2.inzeedo.lk/api/v1/crm/leads" \\
         [
           "refresh",
           "60 requests / 60 s",
-          "Token refresh — deliberately separate so offices behind one NAT never share a bucket",
+          "Token refresh - deliberately separate so offices behind one NAT never share a bucket",
         ],
       ],
     },
@@ -198,7 +198,7 @@ X-RateLimit-Remaining: 0
 }`,
     },
     note:
-      "Need more than 1,000 requests per 15 minutes for a bulk sync? Scale and Enterprise plans can raise the general tier — email support@codesk.lk with your workspace ID.",
+      "Need more than 1,000 requests per 15 minutes for a bulk sync? Scale and Enterprise plans can raise the general tier - email support@codesk.lk with your workspace ID.",
   },
   {
     id: "endpoints",
@@ -222,7 +222,7 @@ X-RateLimit-Remaining: 0
         [
           "GET /products/barcode/:barcode",
           "product:view",
-          "Resolve a scanned barcode to a variant — built for POS scanners",
+          "Resolve a scanned barcode to a variant - built for POS scanners",
         ],
         [
           "POST /products/import",
@@ -247,7 +247,7 @@ X-RateLimit-Remaining: 0
         [
           "POST /sales/returns",
           "sale_return:create",
-          "Create a sales return — stock returns to the original branch",
+          "Create a sales return - stock returns to the original branch",
         ],
         [
           "GET /sales/invoice/:id/pdf",
@@ -306,7 +306,7 @@ X-RateLimit-Remaining: 0
     id: "apps",
     title: "Apps API",
     body: [
-      "The Apps Marketplace is itself an API. Apps are code-defined utilities that plug into a workspace — Shopify, WooCommerce, Daraz, WhatsApp, Text.lk, API & Webhooks and more — and their state lives per organization.",
+      "The Apps Marketplace is itself an API. Apps are code-defined utilities that plug into a workspace - Shopify, WooCommerce, Daraz, WhatsApp, Text.lk, API & Webhooks and more - and their state lives per organization.",
     ],
     table: {
       head: ["Method & path", "Access", "Purpose"],
@@ -383,7 +383,7 @@ X-Inzeedo-Signature-256: sha256=3a7f9c…   # HMAC-SHA256 of the raw body
   "event": "deal_stage_changed",
   "organization_id": 41,
   "triggered_at": "2026-12-06T07:45:12.411Z",
-  "deal": { "id": 88, "title": "Metro Mart — 40 van units", "status": "open" },
+  "deal": { "id": 88, "title": "Metro Mart - 40 van units", "status": "open" },
   "from": "Negotiation",
   "to": "Closed Won"
 }`,
@@ -422,7 +422,7 @@ export function verifyCodesk(req, rawBody, secret) {
         ["409", "Duplicate / conflict", "A product with this barcode already exists"],
         ["413", "Payload too large", "Webhook body exceeds 1mb"],
         ["429", "Rate limited", "Too many requests, please try again later."],
-        ["500", "Server error", "Unexpected server error — contact support with the request ID"],
+        ["500", "Server error", "Unexpected server error - contact support with the request ID"],
       ],
     },
     code: {
@@ -431,7 +431,7 @@ export function verifyCodesk(req, rawBody, secret) {
 // 1. Generate an idempotency key (UUID) per logical operation.
 // 2. Retry on 429 (after Retry-After) and on 5xx with exponential backoff.
 // 3. On 409, treat the operation as already applied and re-GET the resource.
-// Webhook deliveries from CoDesk are at-least-once — de-duplicate on
+// Webhook deliveries from CoDesk are at-least-once - de-duplicate on
 // (event, organization_id, triggered_at) or an event id in your own store.`,
     },
   },
@@ -439,7 +439,7 @@ export function verifyCodesk(req, rawBody, secret) {
     id: "sdks",
     title: "SDKs, sandboxes & support",
     body: [
-      "The API is plain REST — any HTTP client works. Below is a minimal Node example using the built-in fetch, plus how to get sandbox credentials.",
+      "The API is plain REST - any HTTP client works. Below is a minimal Node example using the built-in fetch, plus how to get sandbox credentials.",
     ],
     code: {
       label: "Node.js · First request",
@@ -475,14 +475,14 @@ console.log(products.data);`,
         tag: "Webhooks",
         title: "Webhook setup guides",
         detail:
-          "Shopify, WooCommerce, WhatsApp, custom storefronts and outbound CRM events — step by step.",
+          "Shopify, WooCommerce, WhatsApp, custom storefronts and outbound CRM events - step by step.",
         href: "/docs/webhooks",
       },
       {
         tag: "Marketplace",
         title: "Apps documentation",
         detail:
-          "How apps are installed, gated by plan and connected — with per-app setup walkthroughs.",
+          "How apps are installed, gated by plan and connected - with per-app setup walkthroughs.",
         href: "/docs/apps",
       },
       {
@@ -507,7 +507,7 @@ export default function DocsPage() {
         eyebrow="Resources · Developers"
         title="API Documentation"
         metaLabel="REST API v1 · JSON · JWT & API keys · Webhooks"
-        intro="Connect custom storefronts, BI dashboards, scanners and external software directly to CoDesk inventory, sales, purchases and accounting — with the same permissions your team already uses."
+        intro="Connect custom storefronts, BI dashboards, scanners and external software directly to CoDesk inventory, sales, purchases and accounting - with the same permissions your team already uses."
         heroActions={[
           {
             label: "Request API access",
@@ -523,7 +523,7 @@ export default function DocsPage() {
           <>
             Email <a href={`mailto:${SITE.salesEmail}`}>{SITE.salesEmail}</a>{" "}
             for full OpenAPI specifications, webhook test tools and sandbox
-            tokens — or browse the{" "}
+            tokens - or browse the{" "}
             <a href="/docs/webhooks">webhook guides</a> and{" "}
             <a href="/tutorials">tutorials</a> first.
           </>

@@ -15,7 +15,7 @@ const sections = [
     id: "flow",
     title: "The production flow",
     body: [
-      "Four beats: plan the run, complete it (stock moves), record what was lost, read the reports. Everything happens in one transaction at completion — either the whole run lands or nothing does.",
+      "Four beats: plan the run, complete it (stock moves), record what was lost, read the reports. Everything happens in one transaction at completion - either the whole run lands or nothing does.",
     ],
     steps: [
       {
@@ -26,7 +26,7 @@ const sections = [
       {
         title: "2 · Complete the run",
         detail:
-          "The one irreversible step. Raw materials deduct FIFO from batches, finished goods land as a new batch with a computed cost — all atomically.",
+          "The one irreversible step. Raw materials deduct FIFO from batches, finished goods land as a new batch with a computed cost - all atomically.",
       },
       {
         title: "3 · Record wastage",
@@ -40,7 +40,7 @@ const sections = [
       },
     ],
     note:
-      "Permissions: production:create to plan, production:manage to complete (deliberately a stronger key — completion moves real stock), production:view to read. Wastage recording also needs production:manage.",
+      "Permissions: production:create to plan, production:manage to complete (deliberately a stronger key - completion moves real stock), production:view to read. Wastage recording also needs production:manage.",
   },
   {
     id: "plan",
@@ -55,7 +55,7 @@ const sections = [
       {
         title: "Review planned lines",
         detail:
-          "Lines populate from the recipe with per-line cost at creation. If a raw material's stock at this branch is short, you'll see it here — fix it with a GRN or a transfer before completing.",
+          "Lines populate from the recipe with per-line cost at creation. If a raw material's stock at this branch is short, you'll see it here - fix it with a GRN or a transfer before completing.",
       },
       {
         title: "Save as pending",
@@ -64,7 +64,7 @@ const sections = [
       },
     ],
     note:
-      "Plan against stock you actually have. Completion deducts FIFO from the branch's batches — an under-stocked raw material fails the whole run, not part of it.",
+      "Plan against stock you actually have. Completion deducts FIFO from the branch's batches - an under-stocked raw material fails the whole run, not part of it.",
   },
   {
     id: "complete",
@@ -73,19 +73,19 @@ const sections = [
       "Production → open the order → Complete. This is where inventory changes:",
     ],
     list: [
-      "Raw materials deduct oldest-batch-first (FIFO) from the branch — batch quantities and expiry data move with them.",
+      "Raw materials deduct oldest-batch-first (FIFO) from the branch - batch quantities and expiry data move with them.",
       "Finished goods create a NEW batch at the branch: quantity = units produced, cost = total consumed cost ÷ units produced.",
       "The whole thing is one transaction: if any line can't be satisfied, nothing is deducted and the order stays pending with an error naming the shortage.",
       "Order status flips to completed; it can't be completed twice.",
     ],
     note:
-      "The finished-good batch's cost price is the AVERAGE of what was consumed — that batch cost then flows into COGS when the goods sell, and into stock valuation on the balance sheet. This is why FIFO deduction matters: cheap old batches make cheap new goods.",
+      "The finished-good batch's cost price is the AVERAGE of what was consumed - that batch cost then flows into COGS when the goods sell, and into stock valuation on the balance sheet. This is why FIFO deduction matters: cheap old batches make cheap new goods.",
   },
   {
     id: "costing",
     title: "How the unit cost is computed",
     body: [
-      "Worked example — produce 100 boxes of Ceylon Gold Tea:",
+      "Worked example - produce 100 boxes of Ceylon Gold Tea:",
     ],
     table: {
       head: ["Consumed", "Batches (FIFO)", "Cost"],
@@ -98,7 +98,7 @@ const sections = [
       ],
     },
     list: [
-      "The 100 finished units land at 616.00 cost each — sell above it or lose money per unit.",
+      "The 100 finished units land at 616.00 cost each - sell above it or lose money per unit.",
       "Waste beyond the recipe's percentage shows up here too: you consumed more per unit than planned.",
       "The plan's snapshot cost (at order creation) vs the completion cost tells you how much input prices moved during the run.",
     ],
@@ -107,7 +107,7 @@ const sections = [
     id: "wastage",
     title: "Step 3 · Record wastage",
     body: [
-      "Sidebar → Production → Wastage → New. Wastage is for material lost outside a planned run — spillage, damage, rejected output.",
+      "Sidebar → Production → Wastage → New. Wastage is for material lost outside a planned run - spillage, damage, rejected output.",
     ],
     steps: [
       {
@@ -118,7 +118,7 @@ const sections = [
       {
         title: "Choose the wastage type",
         detail:
-          "Raw material vs finished good — it changes which stock layer is decremented.",
+          "Raw material vs finished good - it changes which stock layer is decremented.",
       },
       {
         title: "Save",
@@ -127,7 +127,7 @@ const sections = [
       },
     ],
     note:
-      "Wastage is not an accounting posting by itself — it's the stock-side record. If your chart needs an explicit loss entry, post it from accounting against the wastage report's totals.",
+      "Wastage is not an accounting posting by itself - it's the stock-side record. If your chart needs an explicit loss entry, post it from accounting against the wastage report's totals.",
   },
   {
     id: "reports",
@@ -142,8 +142,8 @@ const sections = [
     },
     list: [
       "Cross-check raw-material usage against the wastage report: consumed should equal produced-inputs + waste, within the recipe's waste percentage.",
-      "Production → Orders list filters by status and branch — pending orders older than a week are plans someone forgot.",
-      "Stock reports show the finished batch like any other — with its computed cost price.",
+      "Production → Orders list filters by status and branch - pending orders older than a week are plans someone forgot.",
+      "Stock reports show the finished batch like any other - with its computed cost price.",
     ],
   },
   {
@@ -152,15 +152,15 @@ const sections = [
     faqs: [
       {
         q: "Completion failed with a shortage error.",
-        a: "A raw material didn't have enough stock at that branch (batch quantities count, not just the aggregate). Receive or transfer more, then complete again — the failed attempt moved nothing.",
+        a: "A raw material didn't have enough stock at that branch (batch quantities count, not just the aggregate). Receive or transfer more, then complete again - the failed attempt moved nothing.",
       },
       {
         q: "Can I edit a completed order?",
-        a: "No — completion is final because stock, batches and costs already moved. Fix forward: the finished batch's metadata can be corrected, or adjust stock with a documented adjustment.",
+        a: "No - completion is final because stock, batches and costs already moved. Fix forward: the finished batch's metadata can be corrected, or adjust stock with a documented adjustment.",
       },
       {
         q: "Can I partially complete a run?",
-        a: "No — complete for a smaller quantity by creating a smaller order. Partial completion would need partial FIFO deductions and partial batch creation, which the flow doesn't model.",
+        a: "No - complete for a smaller quantity by creating a smaller order. Partial completion would need partial FIFO deductions and partial batch creation, which the flow doesn't model.",
       },
       {
         q: "The finished cost looks too high.",
@@ -220,7 +220,7 @@ export default function ProductionOrdersTutorial() {
         contactTitle="Running your first production batch?"
         contactBody={
           <>
-            We walk teams through their first live run during onboarding —
+            We walk teams through their first live run during onboarding -
             email <a href={`mailto:${SITE.salesEmail}`}>{SITE.salesEmail}</a>.
           </>
         }

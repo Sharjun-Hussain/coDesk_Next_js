@@ -68,7 +68,7 @@ const sections = [
       ],
     },
     note:
-      "All endpoints live under /api/v1 — and the inbound routes are also aliased at the domain root (e.g. https://your-erp.com/webhooks/shopify) for platforms that dislike deep paths.",
+      "All endpoints live under /api/v1 - and the inbound routes are also aliased at the domain root (e.g. https://your-erp.com/webhooks/shopify) for platforms that dislike deep paths.",
   },
   {
     id: "outbound-setup",
@@ -95,7 +95,7 @@ const sections = [
       {
         title: "Copy the signing secret",
         detail:
-          "A 48-character hex secret is generated per endpoint and returned exactly once. Store it in your vault — it signs every delivery as X-Inzeedo-Signature-256: sha256=<hex>.",
+          "A 48-character hex secret is generated per endpoint and returned exactly once. Store it in your vault - it signs every delivery as X-Inzeedo-Signature-256: sha256=<hex>.",
       },
       {
         title: "Send a test event",
@@ -105,7 +105,7 @@ const sections = [
       {
         title: "Go live and watch delivery health",
         detail:
-          "Each delivery updates last_status, last_triggered_at and failure_count on the endpoint. Ten consecutive failures auto-pause the endpoint — fix your receiver, then PATCH is_active: true to resume.",
+          "Each delivery updates last_status, last_triggered_at and failure_count on the endpoint. Ten consecutive failures auto-pause the endpoint - fix your receiver, then PATCH is_active: true to resume.",
       },
     ],
     codes: [
@@ -136,7 +136,7 @@ X-Inzeedo-Signature-256: sha256=5d2b…
   "event": "lead_created",
   "organization_id": 41,
   "triggered_at": "2026-12-06T09:12:44.108Z",
-  "lead": { "id": 517, "title": "Nimal Perera — Website form", "state": "new" }
+  "lead": { "id": 517, "title": "Nimal Perera - Website form", "state": "new" }
 }`,
       },
       {
@@ -145,7 +145,7 @@ X-Inzeedo-Signature-256: sha256=5d2b…
 import express from "express";
 
 const app = express();
-// IMPORTANT: keep the raw bytes — verify against the body as sent
+// IMPORTANT: keep the raw bytes - verify against the body as sent
 app.post("/hooks/codesk", express.raw({ type: "application/json" }), (req, res) => {
   const secret = process.env.CODESK_WEBHOOK_SECRET;
   const expected = "sha256=" + crypto
@@ -204,7 +204,7 @@ def hook():
         [
           "POST /crm/integrations/webhooks",
           "crm:manage",
-          "Create — url + events[]; returns the secret once",
+          "Create - url + events[]; returns the secret once",
         ],
         [
           "PATCH /crm/integrations/webhooks/:id",
@@ -269,11 +269,11 @@ def hook():
       {
         title: "Verify in the logs",
         detail:
-          "Every delivery logs one line: [Shopify HMAC] topic=… shop=… org=… result=SUCCESS|FAILED|SKIPPED_NO_SECRET action=…. If result=NO_ORG the shop domain isn't matched to any workspace — check the store connection.",
+          "Every delivery logs one line: [Shopify HMAC] topic=… shop=… org=… result=SUCCESS|FAILED|SKIPPED_NO_SECRET action=…. If result=NO_ORG the shop domain isn't matched to any workspace - check the store connection.",
       },
     ],
     note:
-      "HMAC enforcement mode is controlled by SHOPIFY_WEBHOOK_HMAC_MODE: 'enforce' rejects bad signatures with 401, 'log' accepts them while you correct a mismatched client_secret. Never leave 'log' in production — the endpoint is public.",
+      "HMAC enforcement mode is controlled by SHOPIFY_WEBHOOK_HMAC_MODE: 'enforce' rejects bad signatures with 401, 'log' accepts them while you correct a mismatched client_secret. Never leave 'log' in production - the endpoint is public.",
   },
   {
     id: "woocommerce",
@@ -295,12 +295,12 @@ def hook():
       {
         title: "Set the delivery URL",
         detail:
-          "https://your-erp-domain/api/v1/webhooks/woocommerce — append ?org_id=<your workspace id> if you run several workspaces. Without it CoDesk resolves the org by store URL, then by matching line-item SKUs against your product variants, then falls back to your active WooCommerce setting.",
+          "https://your-erp-domain/api/v1/webhooks/woocommerce - append ?org_id=<your workspace id> if you run several workspaces. Without it CoDesk resolves the org by store URL, then by matching line-item SKUs against your product variants, then falls back to your active WooCommerce setting.",
       },
       {
         title: "Set the secret (recommended)",
         detail:
-          "Enter the same secret you saved in the ERP's WooCommerce integration settings — CoDesk validates X-WC-Webhook-Signature against it.",
+          "Enter the same secret you saved in the ERP's WooCommerce integration settings - CoDesk validates X-WC-Webhook-Signature against it.",
       },
       {
         title: "Fire a test order",
@@ -324,7 +324,7 @@ def hook():
       {
         title: "Complete the verification handshake",
         detail:
-          "Meta sends GET ?hub.mode=subscribe&hub.verify_token=…&hub.challenge=…. CoDesk answers with the challenge only when hub.verify_token matches the verify token stored in your WhatsApp integration settings — set that value first or Meta will reject the subscription.",
+          "Meta sends GET ?hub.mode=subscribe&hub.verify_token=…&hub.challenge=…. CoDesk answers with the challenge only when hub.verify_token matches the verify token stored in your WhatsApp integration settings - set that value first or Meta will reject the subscription.",
       },
       {
         title: "Configure the app secret",
@@ -338,13 +338,13 @@ def hook():
       },
     ],
     note:
-      "The raw body is preserved for this route specifically — signature verification always runs against the exact bytes Meta sent, never a re-serialised object.",
+      "The raw body is preserved for this route specifically - signature verification always runs against the exact bytes Meta sent, never a re-serialised object.",
   },
   {
     id: "custom-store",
     title: "Inbound · Custom storefront",
     body: [
-      "Building your own storefront? Push paid orders straight into CoDesk with a token-authenticated webhook — the same path Shopify and WooCommerce use internally.",
+      "Building your own storefront? Push paid orders straight into CoDesk with a token-authenticated webhook - the same path Shopify and WooCommerce use internally.",
     ],
     codes: [
       {
@@ -377,10 +377,10 @@ def hook():
       },
     ],
     list: [
-      "The store token is issued with the Custom E-commerce app setup — it authenticates the delivery, not a user.",
+      "The store token is issued with the Custom E-commerce app setup - it authenticates the delivery, not a user.",
       "Matching line-item SKUs create/attach customers and post general-ledger entries just like a POS sale.",
       "CoDesk pushes inventory back to your storefront through the outbound /api/webhooks/pos-inventory-sync call configured in the same app.",
-      "Deliveries are idempotent per order_number — safe to retry on network failure.",
+      "Deliveries are idempotent per order_number - safe to retry on network failure.",
     ],
   },
   {
@@ -410,7 +410,7 @@ def hook():
       headers: { "Content-Type": "text/plain" },   // keeps it CORS-simple
       body: JSON.stringify(Object.fromEntries(new FormData(e.target))),
     }).then((r) => r.json());
-    if (res.status === "success") e.target.innerHTML = "<p>Thank you — we'll be in touch.</p>";
+    if (res.status === "success") e.target.innerHTML = "<p>Thank you - we'll be in touch.</p>";
   });
 </script>`,
     },
@@ -425,12 +425,12 @@ def hook():
     ],
     faqs: [
       {
-        q: "My endpoint shows failed (timeout) — what now?",
+        q: "My endpoint shows failed (timeout) - what now?",
         a: "CoDesk waits 8 seconds per attempt. Check that your receiver responds 200 within that window and does heavy work asynchronously. After 10 consecutive failures the endpoint auto-pauses; re-enable it with PATCH { is_active: true } once fixed (this resets failure_count).",
       },
       {
         q: "Signature verification always fails.",
-        a: "Verify against the raw request bytes, not a re-serialised JSON object — key order and whitespace change the HMAC. In Node use express.raw(); in Python use request.get_data(). Compare with a timing-safe equality check.",
+        a: "Verify against the raw request bytes, not a re-serialised JSON object - key order and whitespace change the HMAC. In Node use express.raw(); in Python use request.get_data(). Compare with a timing-safe equality check.",
       },
       {
         q: "Shopify deliveries log result=NO_ORG.",
@@ -446,7 +446,7 @@ def hook():
       },
       {
         q: "I rotated my API key and everything broke.",
-        a: "Keys are shown once — rotation means creating a new key and revoking the old one. Update your integration's X-API-Key header first, then revoke the old key from CRM → Settings → Integrations.",
+        a: "Keys are shown once - rotation means creating a new key and revoking the old one. Update your integration's X-API-Key header first, then revoke the old key from CRM → Settings → Integrations.",
       },
     ],
   },
@@ -465,7 +465,7 @@ def hook():
         tag: "Marketplace",
         title: "Apps documentation",
         detail:
-          "How apps install, gate by plan and connect — including Shopify, WooCommerce and WhatsApp setup.",
+          "How apps install, gate by plan and connect - including Shopify, WooCommerce and WhatsApp setup.",
         href: "/docs/apps",
       },
       {
@@ -496,7 +496,7 @@ export default function WebhooksDocPage() {
         eyebrow="Resources · Developers · Webhooks"
         title="Webhook Documentation"
         metaLabel="Outbound events · Shopify · WooCommerce · WhatsApp · Lead capture"
-        intro="Subscribe to CRM events with signed deliveries, and bring orders in from Shopify, WooCommerce, WhatsApp or your own storefront — every setup documented end to end."
+        intro="Subscribe to CRM events with signed deliveries, and bring orders in from Shopify, WooCommerce, WhatsApp or your own storefront - every setup documented end to end."
         heroActions={[
           { label: "API reference", href: "/docs", primary: true },
           { label: "Apps docs", href: "/docs/apps" },

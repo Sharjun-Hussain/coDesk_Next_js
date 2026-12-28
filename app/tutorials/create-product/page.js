@@ -15,20 +15,20 @@ const sections = [
     id: "before",
     title: "Before you start",
     body: [
-      "Products are only as good as the structure behind them. Spend five minutes on the four masters below — every report, reorder alert and barcode scan depends on them.",
+      "Products are only as good as the structure behind them. Spend five minutes on the four masters below - every report, reorder alert and barcode scan depends on them.",
     ],
     items: [
       {
         tag: "Permission",
         title: "Create products",
         detail:
-          "Your role needs the create-products right to add items and view-products to browse them. Category and brand creation are separate rights — ask an admin to pre-create them if you don't have them.",
+          "Your role needs the create-products right to add items and view-products to browse them. Category and brand creation are separate rights - ask an admin to pre-create them if you don't have them.",
       },
       {
         tag: "Plan",
         title: "Inventory module",
         detail:
-          "Products only appear when the inventory module is active on your plan — if the sidebar hides Products entirely, this is why.",
+          "Products only appear when the inventory module is active on your plan - if the sidebar hides Products entirely, this is why.",
       },
       {
         tag: "Prerequisites",
@@ -48,7 +48,7 @@ const sections = [
       {
         title: "Units of measure",
         detail:
-          "Sidebar → Units → New. Create how you actually buy and sell: Piece, Box, Kg, Litre. The unit drives stock math — a 'Box' product sold as pieces needs a conversion, so keep units honest.",
+          "Sidebar → Units → New. Create how you actually buy and sell: Piece, Box, Kg, Litre. The unit drives stock math - a 'Box' product sold as pieces needs a conversion, so keep units honest.",
       },
       {
         title: "Main categories",
@@ -58,7 +58,7 @@ const sections = [
       {
         title: "Brands",
         detail:
-          "Sidebar → Brands → New. Optional but worth it — brand filters make fast-moving reports readable and supplier negotiations easier.",
+          "Sidebar → Brands → New. Optional but worth it - brand filters make fast-moving reports readable and supplier negotiations easier.",
       },
       {
         title: "Attributes (optional)",
@@ -67,7 +67,7 @@ const sections = [
       },
     ],
     note:
-      "Anything you create here can be edited later, but renaming a category after 5,000 sales means re-reading old reports to find them — get the top level right first.",
+      "Anything you create here can be edited later, but renaming a category after 5,000 sales means re-reading old reports to find them - get the top level right first.",
   },
   {
     id: "create",
@@ -101,13 +101,13 @@ const sections = [
       ],
     },
     note:
-      "Fill cost price even if you never look at it — every margin report, COGS posting and purchasing insight is built from it. It can be hidden from cashiers with field-level permissions.",
+      "Fill cost price even if you never look at it - every margin report, COGS posting and purchasing insight is built from it. It can be hidden from cashiers with field-level permissions.",
   },
   {
     id: "variants",
     title: "Step 3 · Variants (sizes, colours, pack sizes)",
     body: [
-      "If one product sells in several forms, don't create three products — create variants under the parent. Each variant gets its own SKU, barcode, price and stock.",
+      "If one product sells in several forms, don't create three products - create variants under the parent. Each variant gets its own SKU, barcode, price and stock.",
     ],
     steps: [
       {
@@ -122,7 +122,7 @@ const sections = [
       {
         title: "Set the numbers",
         detail:
-          "Variant-specific SKU, barcode, cost and selling price. A 1kg pack costs more than a 500g one — price each independently.",
+          "Variant-specific SKU, barcode, cost and selling price. A 1kg pack costs more than a 500g one - price each independently.",
       },
       {
         title: "Activate",
@@ -131,7 +131,7 @@ const sections = [
       },
     ],
     note:
-      "Need a near-identical item with a new SKU? Use Duplicate on the product page — it clones the structure so you only change what differs.",
+      "Need a near-identical item with a new SKU? Use Duplicate on the product page - it clones the structure so you only change what differs.",
   },
   {
     id: "opening",
@@ -155,7 +155,7 @@ const sections = [
       ],
     },
     note:
-      "Opening stock posts a real stock-in movement — it appears in the audit trail with your remark, so month-one reconciliation stays explainable. Always pick the branch where the goods physically sit.",
+      "Opening stock posts a real stock-in movement - it appears in the audit trail with your remark, so month-one reconciliation stays explainable. Always pick the branch where the goods physically sit.",
   },
   {
     id: "verify",
@@ -164,7 +164,7 @@ const sections = [
       "Before training the team, prove the product behaves:",
     ],
     list: [
-      "Scan the barcode (or search the SKU) in the POS — the product must resolve instantly.",
+      "Scan the barcode (or search the SKU) in the POS - the product must resolve instantly.",
       "Check Inventory → Stock shows the right quantity at the right branch (stock is branch-specific!).",
       "Sell one unit at the POS, then confirm the quantity dropped and the sale appears in Sales history.",
       "Open Reports → Stock and confirm the item appears with its value.",
@@ -191,7 +191,7 @@ const sections = [
       {
         title: "Dry run",
         detail:
-          "Import a copy first and read the response — it lists which rows succeeded and which failed with reasons.",
+          "Import a copy first and read the response - it lists which rows succeeded and which failed with reasons.",
       },
       {
         title: "Fix and re-upload",
@@ -210,19 +210,19 @@ const sections = [
       },
       {
         q: "Barcode scan returns nothing.",
-        a: "The barcode must be unique across your workspace and typed exactly (no spaces). Scanners in keyboard-wedge mode also append an Enter — if searches fail only from the scanner, switch the scanner to send no terminator or trim input.",
+        a: "The barcode must be unique across your workspace and typed exactly (no spaces). Scanners in keyboard-wedge mode also append an Enter - if searches fail only from the scanner, switch the scanner to send no terminator or trim input.",
       },
       {
         q: "Stock shows on the product but not at this branch.",
-        a: "Stock is branch-specific. Open Inventory → Stock and pick the branch — an unreceived transfer or wrong opening-stock branch explains most 'missing' stock.",
+        a: "Stock is branch-specific. Open Inventory → Stock and pick the branch - an unreceived transfer or wrong opening-stock branch explains most 'missing' stock.",
       },
       {
         q: "I need to change prices without losing history.",
-        a: "Use Price revision (with a reason — it's required for audit compliance) instead of editing the price field directly. The old prices stay in the price history.",
+        a: "Use Price revision (with a reason - it's required for audit compliance) instead of editing the price field directly. The old prices stay in the price history.",
       },
       {
         q: "Import failed with 'Product name is required'.",
-        a: "A row had an empty name column (often a blank line or shifted columns). Fix those rows only and re-upload — successful rows are skipped.",
+        a: "A row had an empty name column (often a blank line or shifted columns). Fix those rows only and re-upload - successful rows are skipped.",
       },
     ],
   },
@@ -233,7 +233,7 @@ const sections = [
       {
         tag: "Tutorial A2",
         title: "Product masters",
-        detail: "Categories, brands, units and attributes — the structure this product sits in.",
+        detail: "Categories, brands, units and attributes - the structure this product sits in.",
         href: "/tutorials/masters",
       },
       {
@@ -288,7 +288,7 @@ export default function CreateProductTutorial() {
           <>
             Send a sample export to{" "}
             <a href={`mailto:${SITE.salesEmail}`}>{SITE.salesEmail}</a> and our
-            onboarding engineers will prepare your import file during trial —
+            onboarding engineers will prepare your import file during trial -
             see the <a href="/migration">Migration Guide</a>.
           </>
         }

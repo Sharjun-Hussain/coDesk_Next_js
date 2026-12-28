@@ -64,11 +64,11 @@ export default function Footer() {
       <div className="container">
         <div className="footer-top">
           <div className="footer-brand">
-            <a href="#top" aria-label="CoDesk — back to top">
+            <a href="#top" aria-label="CoDesk - back to top">
               <Logo />
             </a>
             <p>
-              All-in-one cloud ERP for Sri Lankan businesses —
+              All-in-one cloud ERP for Sri Lankan businesses -
               uniting POS, sales, inventory, CRM, HRM and accounting.
             </p>
             {SOCIAL.length > 0 && (

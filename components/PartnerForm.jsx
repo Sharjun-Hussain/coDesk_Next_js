@@ -102,7 +102,7 @@ export default function PartnerForm() {
               Referral Partner (20% recurring)
             </option>
             <option value="Reseller & Implementation Partner">
-              Reseller &amp; Implementation (25%–30% margin)
+              Reseller &amp; Implementation (25%-30% margin)
             </option>
           </select>
         </label>

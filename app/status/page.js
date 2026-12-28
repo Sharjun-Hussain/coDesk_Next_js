@@ -43,7 +43,7 @@ const sections = [
     id: "maintenance",
     title: "Planned maintenance",
     body: [
-      "Scheduled maintenance windows are announced inside your workspace banner at least 48 hours in advance and always run outside Sri Lankan business hours (2:00 AM – 4:00 AM IST).",
+      "Scheduled maintenance windows are announced inside your workspace banner at least 48 hours in advance and always run outside Sri Lankan business hours (2:00 AM - 4:00 AM IST).",
     ],
   },
 ];

@@ -15,7 +15,7 @@ const sections = [
     id: "overview",
     title: "What a layout actually is",
     body: [
-      "The same POS engine, five different workstations. A layout changes how the screen is organized — product grid, cart, numpad and category rail — never how sales, stock or accounting behave. Switch it any time; nothing about open shifts or held bills is lost.",
+      "The same POS engine, five different workstations. A layout changes how the screen is organized - product grid, cart, numpad and category rail - never how sales, stock or accounting behave. Switch it any time; nothing about open shifts or held bills is lost.",
     ],
     table: {
       head: ["Layout", "Style", "Best for"],
@@ -28,7 +28,7 @@ const sections = [
       ],
     },
     note:
-      "Changing layout is cosmetic and instant — Settings → POS → Layout, pick a card, save. Cashiers can be on different layouts in different branches; the setting is per organization, so agree on one before training day.",
+      "Changing layout is cosmetic and instant - Settings → POS → Layout, pick a card, save. Cashiers can be on different layouts in different branches; the setting is per organization, so agree on one before training day.",
   },
   {
     id: "choose",
@@ -72,7 +72,7 @@ const sections = [
       ],
     },
     note:
-      "Restaurant and manufacturing layouts aren't pickable in the layout cards — they're driven by the business type under Settings → Business → Commercial Environment, an Organization Admin setting. If your restaurant POS looks 'different', that's why. See the dining & KOT tutorial for the restaurant flow.",
+      "Restaurant and manufacturing layouts aren't pickable in the layout cards - they're driven by the business type under Settings → Business → Commercial Environment, an Organization Admin setting. If your restaurant POS looks 'different', that's why. See the dining & KOT tutorial for the restaurant flow.",
   },
   {
     id: "columns",
@@ -81,19 +81,19 @@ const sections = [
       "Under the same POS settings you control what the bill grid shows and how it feels under the finger:",
     ],
     list: [
-      "Cart columns: toggle Item Code, Name, Qty, MRP, Price, Discount, Net, Batch, Expiry per column — hide MRP on a simple counter, show Batch/Expiry in a pharmacy.",
+      "Cart columns: toggle Item Code, Name, Qty, MRP, Price, Discount, Net, Batch, Expiry per column - hide MRP on a simple counter, show Batch/Expiry in a pharmacy.",
       "Touch UI mode: bigger targets for touch screens; turn off for keyboard-first Classic stations.",
-      "Line-item discounts, extra checkout discount and wholesale mode: each is a toggle — enable only what your counters actually use, because every visible control is a possible mis-tap.",
-      "Pricing mode (FIFO vs manual batch) and batch picker: decide here whether cashiers choose batches — see the batch & expiry tutorial.",
+      "Line-item discounts, extra checkout discount and wholesale mode: each is a toggle - enable only what your counters actually use, because every visible control is a possible mis-tap.",
+      "Pricing mode (FIFO vs manual batch) and batch picker: decide here whether cashiers choose batches - see the batch & expiry tutorial.",
       "Insufficient-stock alerts, sound effects: on for training weeks, tune down later.",
     ],
     note:
-      "Column and behaviour settings apply to the whole organization. If one branch needs Batch and Expiry columns and another doesn't — show them everywhere; hiding is easier than explaining a missing column.",
+      "Column and behaviour settings apply to the whole organization. If one branch needs Batch and Expiry columns and another doesn't - show them everywhere; hiding is easier than explaining a missing column.",
   },
   {
     id: "hardware",
     title: "Step 4 · Hardware & terminal behaviour tabs",
-    body: ["Settings → POS has four tabs — set them once per counter type:"],
+    body: ["Settings → POS has four tabs - set them once per counter type:"],
     table: {
       head: ["Tab", "Configure here"],
       rows: [
@@ -104,9 +104,9 @@ const sections = [
       ],
     },
     list: [
-      "Printer templates: thermal_58, raw_escpos_80, raw_escpos_58 — match the physical paper width, then print a test receipt.",
-      "Receipt/A4 invoice templates (professional/basic/modern/classic) live under invoice/receipt settings, not here — that's document design, this is terminal behaviour.",
-      "Hardware signing exists for printer/drawer commands — if printing silently fails after a layout change, verify the hardware tab first, not the layout.",
+      "Printer templates: thermal_58, raw_escpos_80, raw_escpos_58 - match the physical paper width, then print a test receipt.",
+      "Receipt/A4 invoice templates (professional/basic/modern/classic) live under invoice/receipt settings, not here - that's document design, this is terminal behaviour.",
+      "Hardware signing exists for printer/drawer commands - if printing silently fails after a layout change, verify the hardware tab first, not the layout.",
     ],
   },
   {
@@ -116,7 +116,7 @@ const sections = [
       {
         title: "Pick one layout per counter type",
         detail:
-          "Grocery checkout, pharmacy counter and warehouse despatch may legitimately differ — but write it down. 'Everyone on Modern except warehouse on Classic' beats a mystery.",
+          "Grocery checkout, pharmacy counter and warehouse despatch may legitimately differ - but write it down. 'Everyone on Modern except warehouse on Classic' beats a mystery.",
       },
       {
         title: "Reprint the cheat sheet",
@@ -131,29 +131,29 @@ const sections = [
       {
         title: "Change safely later",
         detail:
-          "Switching layouts mid-day is safe — held bills and the open shift are independent of layout. Don't switch the morning of a training session.",
+          "Switching layouts mid-day is safe - held bills and the open shift are independent of layout. Don't switch the morning of a training session.",
       },
     ],
     faqs: [
       {
         q: "The POS opened in a layout I didn't choose.",
-        a: "The layout comes from the server setting first, with a local fallback to Modern. Confirm the setting saved (Settings → POS → Layout) and that you're looking at the same organization — a second browser may have been set before the change.",
+        a: "The layout comes from the server setting first, with a local fallback to Modern. Confirm the setting saved (Settings → POS → Layout) and that you're looking at the same organization - a second browser may have been set before the change.",
       },
       {
         q: "Can each cashier have their own layout?",
-        a: "No — layout is an organization-wide setting, not a per-user one. Different branches can't differ either. Per-user variation comes from permissions and the branch selector, not layout.",
+        a: "No - layout is an organization-wide setting, not a per-user one. Different branches can't differ either. Per-user variation comes from permissions and the branch selector, not layout.",
       },
       {
         q: "Where did the restaurant tables go after switching layout?",
-        a: "Tables belong to the restaurant business-type page. If the business type changed (or you picked a retail layout on a restaurant org), table selection disappears — an Organization Admin restores it under Settings → Business → Commercial Environment, and the tables come straight back.",
+        a: "Tables belong to the restaurant business-type page. If the business type changed (or you picked a retail layout on a restaurant org), table selection disappears - an Organization Admin restores it under Settings → Business → Commercial Environment, and the tables come straight back.",
       },
       {
         q: "Do layouts change receipts?",
-        a: "No — receipts follow the receipt template and report layout settings. Layout only changes the live billing screen.",
+        a: "No - receipts follow the receipt template and report layout settings. Layout only changes the live billing screen.",
       },
       {
         q: "Which permission opens POS settings?",
-        a: "The POS settings right (settings:pos:update) or full system settings. Cashiers with only sale rights can't change layout — by design.",
+        a: "The POS settings right (settings:pos:update) or full system settings. Cashiers with only sale rights can't change layout - by design.",
       },
     ],
   },
@@ -196,7 +196,7 @@ export default function PosLayoutsTutorial() {
         eyebrow="Tutorials · B2 · Sales & POS"
         title="POS layouts & terminal setup"
         metaLabel="Five visual styles + business-type pages + hardware tabs"
-        intro="Same engine, five workstations: Modern Desktop, Classic Industrial, Retail Workstation, Odoo Style and Shopify Style — how to pick one, what the restaurant and manufacturing pages add on top, and how to tune columns, touch UI and hardware so the counter feels right on day one."
+        intro="Same engine, five workstations: Modern Desktop, Classic Industrial, Retail Workstation, Odoo Style and Shopify Style - how to pick one, what the restaurant and manufacturing pages add on top, and how to tune columns, touch UI and hardware so the counter feels right on day one."
         heroActions={[
           { label: "All tutorials", href: "/tutorials", primary: true },
           { label: "Next: Sell at the POS", href: "/tutorials/sales-pos" },
@@ -206,7 +206,7 @@ export default function PosLayoutsTutorial() {
         contactBody={
           <>
             We set up layouts, printers and tender rules per counter during
-            onboarding — email{" "}
+            onboarding - email{" "}
             <a href={`mailto:${SITE.salesEmail}`}>{SITE.salesEmail}</a>.
           </>
         }

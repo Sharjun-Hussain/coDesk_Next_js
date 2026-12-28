@@ -31,7 +31,7 @@ const sections = [
       ],
     },
     list: [
-      "Turn methods on/off per organization — a cash-only kiosk shouldn't show six options it never uses.",
+      "Turn methods on/off per organization - a cash-only kiosk shouldn't show six options it never uses.",
       "Default method: pick what the till should pre-select (cash for most counters).",
       "Every tender choice lands in the sale's payment record and, where accounting is on, in the ledger against the right account.",
     ],
@@ -41,7 +41,7 @@ const sections = [
     id: "split",
     title: "Step 1 · Split payments",
     body: [
-      "The checkout accepts multiple payment lines against one sale — part cash, part card; or three tenders from a group splitting the bill.",
+      "The checkout accepts multiple payment lines against one sale - part cash, part card; or three tenders from a group splitting the bill.",
     ],
     steps: [
       {
@@ -52,7 +52,7 @@ const sections = [
       {
         title: "Balance to zero",
         detail:
-          "The sale completes when the lines cover the net amount exactly. Overpayment is change (cash) — the dialog won't let the numbers drift silently.",
+          "The sale completes when the lines cover the net amount exactly. Overpayment is change (cash) - the dialog won't let the numbers drift silently.",
       },
       {
         title: "Read it back later",
@@ -61,7 +61,7 @@ const sections = [
       },
     ],
     list: [
-      "One tender line for the full amount is the default — splits are the exception, not friction.",
+      "One tender line for the full amount is the default - splits are the exception, not friction.",
       "Card-portion + cash-portion is the most common split at counters where terminals cap per-transaction amounts.",
     ],
   },
@@ -69,23 +69,23 @@ const sections = [
     id: "offline",
     title: "Step 2 · Selling offline",
     body: [
-      "Internet drops shouldn't stop a counter. The offline POS keeps billing locally and syncs when the line returns — and it's built so a retry can never double-charge your books.",
+      "Internet drops shouldn't stop a counter. The offline POS keeps billing locally and syncs when the line returns - and it's built so a retry can never double-charge your books.",
     ],
     steps: [
       {
         title: "Bill as normal while offline",
         detail:
-          "The POS records the sale locally with a unique client reference. The cashier sees no difference — same layout, same tenders, same receipt.",
+          "The POS records the sale locally with a unique client reference. The cashier sees no difference - same layout, same tenders, same receipt.",
       },
       {
         title: "Sync when you're back",
         detail:
-          "The queue replays each sale to the server on reconnect. The server recognizes the client reference — a sale that already landed is accepted, not created again.",
+          "The queue replays each sale to the server on reconnect. The server recognizes the client reference - a sale that already landed is accepted, not created again.",
       },
       {
         title: "Watch the offline monitor",
         detail:
-          "Sales → Offline shows the queue: what synced, what's pending, what failed. Clear this screen at close of day — pending items there are sales you haven't fully booked yet.",
+          "Sales → Offline shows the queue: what synced, what's pending, what failed. Clear this screen at close of day - pending items there are sales you haven't fully booked yet.",
       },
     ],
     table: {
@@ -113,7 +113,7 @@ const sections = [
       },
       {
         title: "Check yesterday's sync",
-        detail: "After any offline day, spot-check sales history for duplicates or missing times — the protections should make this boring. If it isn't, that's a support ticket.",
+        detail: "After any offline day, spot-check sales history for duplicates or missing times - the protections should make this boring. If it isn't, that's a support ticket.",
       },
     ],
   },
@@ -122,12 +122,12 @@ const sections = [
     title: "Common questions",
     faqs: [
       {
-        q: "The internet dropped mid-sale — is it lost?",
+        q: "The internet dropped mid-sale - is it lost?",
         a: "No. Finish the bill; it's held locally with its client reference and replays on reconnect. Check the offline monitor afterwards to confirm it landed.",
       },
       {
         q: "A synced sale shows twice.",
-        a: "It shouldn't — the client reference makes sync idempotent. If you genuinely see two, one was a manual second entry: reverse or delete the duplicate, then report it.",
+        a: "It shouldn't - the client reference makes sync idempotent. If you genuinely see two, one was a manual second entry: reverse or delete the duplicate, then report it.",
       },
       {
         q: "Can I choose which tenders each counter shows?",
@@ -135,11 +135,11 @@ const sections = [
       },
       {
         q: "Which tender for a customer paying on their account?",
-        a: "Credit / Account — it posts to AR instead of moving money now. The payment gets allocated later from the customer's ledger (see Payments, bills & aging).",
+        a: "Credit / Account - it posts to AR instead of moving money now. The payment gets allocated later from the customer's ledger (see Payments, bills & aging).",
       },
       {
         q: "Why is the exchange-slip tender blocked?",
-        a: "Exchanges are disabled in your POS settings. The tender only exists when the exchange workflow is on — it's a returns feature, not a payment type.",
+        a: "Exchanges are disabled in your POS settings. The tender only exists when the exchange workflow is on - it's a returns feature, not a payment type.",
       },
     ],
   },
@@ -193,7 +193,7 @@ export default function PaymentsOfflineTutorial() {
       contactBody={
         <>
           We configure offline queues and tender rules per outlet during
-          onboarding — email <a href={`mailto:${SITE.salesEmail}`}>{SITE.salesEmail}</a>.
+          onboarding - email <a href={`mailto:${SITE.salesEmail}`}>{SITE.salesEmail}</a>.
         </>
       }
     />

@@ -18,17 +18,17 @@ const sections = [
       "Documents (invoices to customers, bills from GRNs) carry an outstanding balance. Payments come in with money; allocations are the links that say which document the money clears. The ledger, the aging reports and the party statements are all just views over those three things.",
     ],
     list: [
-      "A payment without allocations is 'unallocated' — cash on account, applied later.",
+      "A payment without allocations is 'unallocated' - cash on account, applied later.",
       "An allocation can never exceed what the document still owes (validated to the cent).",
       "Allocating reduces the document's outstanding; the party's balance drops by the same amount.",
-      "Nothing is ever deleted — mistakes are reversed, keeping the audit trail intact.",
+      "Nothing is ever deleted - mistakes are reversed, keeping the audit trail intact.",
     ],
     note: "Permissions: reading needs any finance/payment/bill/invoice view right. Recording payments needs payment:create or finance:manage; reversing needs payment:reverse or finance:manage. Your accountant can hold all of these with zero sales rights.",
   },
   {
     id: "record",
     title: "Step 1 · Record a payment",
-    body: ["Two doors into the same machinery — pick by who's paying:"],
+    body: ["Two doors into the same machinery - pick by who's paying:"],
     table: {
       head: ["Direction", "Screen", "Books"],
       rows: [
@@ -40,7 +40,7 @@ const sections = [
     steps: [
       {
         title: "Pick the party and date",
-        detail: "Customer or supplier, payment date, amount and tender (cash, card, bank transfer — the base currency amount is what posts).",
+        detail: "Customer or supplier, payment date, amount and tender (cash, card, bank transfer - the base currency amount is what posts).",
       },
       {
         title: "Allocate against documents",
@@ -51,14 +51,14 @@ const sections = [
         detail: "Overpay or pay on account deliberately: the excess sits as unallocated on the payment and can be allocated later from the payment's detail view.",
       },
     ],
-    note: "The service rejects any allocation larger than the document's outstanding — if you see that error, the document was already partly paid by someone else or another payment. Check the payment list before retrying.",
+    note: "The service rejects any allocation larger than the document's outstanding - if you see that error, the document was already partly paid by someone else or another payment. Check the payment list before retrying.",
   },
   {
     id: "allocate",
     title: "Step 2 · Allocate & re-allocate later",
     body: ["Money often arrives before you know where to put it. That's fine:"],
     list: [
-      "Record the payment with no allocations — it lands as unallocated cash against the party.",
+      "Record the payment with no allocations - it lands as unallocated cash against the party.",
       "Later, open the payment (Accounting → Payments → detail) and allocate against specific documents.",
       "Partial allocation across several documents is normal: one bank transfer clearing three invoices.",
       "The payment detail shows every allocation line with its document reference and amount.",
@@ -76,7 +76,7 @@ const sections = [
     id: "reverse",
     title: "Step 3 · Reverse instead of deleting",
     body: [
-      "Bounced cheque, wrong amount, wrong party: reverse the payment (Accounting → Payments → Reverse). A reversal posts the opposite entry on the reversal date and marks the original reversed — both stay visible forever.",
+      "Bounced cheque, wrong amount, wrong party: reverse the payment (Accounting → Payments → Reverse). A reversal posts the opposite entry on the reversal date and marks the original reversed - both stay visible forever.",
     ],
     steps: [
       {
@@ -89,10 +89,10 @@ const sections = [
       },
       {
         title: "Re-record correctly",
-        detail: "New payment, correct party/amount, fresh allocations. Two records now exist — original and reversal — which is exactly the audit trail you want.",
+        detail: "New payment, correct party/amount, fresh allocations. Two records now exist - original and reversal - which is exactly the audit trail you want.",
       },
     ],
-    note: "The same pattern applies to journal entries (journal:reverse). In accounting, nothing is ever destroyed — errors are cancelled by their opposite.",
+    note: "The same pattern applies to journal entries (journal:reverse). In accounting, nothing is ever destroyed - errors are cancelled by their opposite.",
   },
   {
     id: "statements",
@@ -102,7 +102,7 @@ const sections = [
     ],
     list: [
       "Use it to answer 'what do we owe this supplier' without reconciling a spreadsheet.",
-      "Closing balance should equal the sum of that party's open documents' outstanding — if it doesn't, there's an unallocated payment or a stray reversal.",
+      "Closing balance should equal the sum of that party's open documents' outstanding - if it doesn't, there's an unallocated payment or a stray reversal.",
       "Distributors have their own ledger view because their flow (consignment/distribution) doesn't fit plain AR or AP.",
       "Permission: finance:view plus the accounting-ledger module for that party type.",
     ],
@@ -111,35 +111,35 @@ const sections = [
     id: "aging",
     title: "Step 5 · Read the aging reports",
     body: [
-      "Accounting → Aging. Three reports — AR (who owes you), AP (who you owe), Distributors — each bucketing open amounts by how overdue they are. Buckets are driven by the document's DUE DATE, not its issue date, as of a date you choose:",
+      "Accounting → Aging. Three reports - AR (who owes you), AP (who you owe), Distributors - each bucketing open amounts by how overdue they are. Buckets are driven by the document's DUE DATE, not its issue date, as of a date you choose:",
     ],
     table:      {
       head: ["Bucket", "Days past due", "Read as"],
       rows: [
-        ["Not due", "Due date still ahead", "Normal — nothing to chase"],
-        ["1–30 days", "1 to 30 days overdue", "Gentle reminder territory"],
-        ["31–60 days", "31 to 60 days overdue", "Active chase; call, don't email"],
-        ["61–90 days", "61 to 90 days overdue", "Serious; consider hold on new orders"],
+        ["Not due", "Due date still ahead", "Normal - nothing to chase"],
+        ["1-30 days", "1 to 30 days overdue", "Gentle reminder territory"],
+        ["31-60 days", "31 to 60 days overdue", "Active chase; call, don't email"],
+        ["61-90 days", "61 to 90 days overdue", "Serious; consider hold on new orders"],
         ["Over 90 days", "91+ days overdue", "Escalation or write-off discussion"],
       ],
     },
     list: [
       "Each row shows the party with their outstanding split across the five buckets plus a total.",
       "The dashboard summary shows AR and AP totals side by side as of the same date.",
-      "Bills (from GRNs) age into AP; invoices age into AR — the same buckets both sides.",
-      "Change the as-of date to age the book at any point in history — useful for month-end packs.",
+      "Bills (from GRNs) age into AP; invoices age into AR - the same buckets both sides.",
+      "Change the as-of date to age the book at any point in history - useful for month-end packs.",
     ],
-    note: "Aging is only as good as your due dates. If every bill is saved with a due date of today, everything lands in 'Not due' then slides into 1–30 together. Set real payment terms at receiving/invoicing time.",
+    note: "Aging is only as good as your due dates. If every bill is saved with a due date of today, everything lands in 'Not due' then slides into 1-30 together. Set real payment terms at receiving/invoicing time.",
   },
   {
     id: "bills",
     title: "Bills & invoices screens",
     body: [
-      "Two read-focused screens back the aging: Accounting → Bills (documents created when GRNs are received — edit the due date and terms here) and Accounting → Invoices (documents created from quotations, sales orders or delivery notes).",
+      "Two read-focused screens back the aging: Accounting → Bills (documents created when GRNs are received - edit the due date and terms here) and Accounting → Invoices (documents created from quotations, sales orders or delivery notes).",
     ],
     list: [
       "Both list outstanding, paid and status per document, filterable by party and date.",
-      "Bill edits (permission bill:manage) are for terms and due dates — amounts follow the source documents.",
+      "Bill edits (permission bill:manage) are for terms and due dates - amounts follow the source documents.",
       "Payment history per document is visible from its row: what was allocated, when.",
     ],
   },
@@ -149,7 +149,7 @@ const sections = [
     faqs: [
       {
         q: "A payment shows unallocated and I can't find where to place it.",
-        a: "Open the payment's detail view from Accounting → Payments — allocations are edited there, not on the list. You'll see every open document for that party with remaining outstanding.",
+        a: "Open the payment's detail view from Accounting → Payments - allocations are edited there, not on the list. You'll see every open document for that party with remaining outstanding.",
       },
       {
         q: "The aging shows a party at zero but they swear they owe me.",
@@ -157,7 +157,7 @@ const sections = [
       },
       {
         q: "Can I delete a payment I recorded twice?",
-        a: "No — reverse it. The reversal and the original both remain, so your audit trail shows the mistake and its correction rather than a suspicious gap.",
+        a: "No - reverse it. The reversal and the original both remain, so your audit trail shows the mistake and its correction rather than a suspicious gap.",
       },
       {
         q: "Which payment should I use for a customer's part payment?",
@@ -208,7 +208,7 @@ export default function PaymentsAgingTutorial() {
         eyebrow="Tutorials · E3 · Accounting"
         title="Payments, bills & aging (AR/AP)"
         metaLabel="Record → allocate → reverse → statement → age"
-        intro="The receivables and payables loop: record customer and supplier payments, allocate them against invoices and bills (or leave them unallocated), reverse mistakes without deleting anything, read party statements to settle disputes, and work the five aging buckets — Not due, 1–30, 31–60, 61–90, Over 90 — across AR, AP and distributor reports."
+        intro="The receivables and payables loop: record customer and supplier payments, allocate them against invoices and bills (or leave them unallocated), reverse mistakes without deleting anything, read party statements to settle disputes, and work the five aging buckets - Not due, 1-30, 31-60, 61-90, Over 90 - across AR, AP and distributor reports."
         heroActions={[
           { label: "All tutorials", href: "/tutorials", primary: true },
           { label: "Next: Accounting & journals", href: "/tutorials/accounting" },
@@ -218,7 +218,7 @@ export default function PaymentsAgingTutorial() {
         contactBody={
           <>
             We configure payment terms, due dates and aging routines during
-            onboarding — email <a href={`mailto:${SITE.salesEmail}`}>{SITE.salesEmail}</a>.
+            onboarding - email <a href={`mailto:${SITE.salesEmail}`}>{SITE.salesEmail}</a>.
           </>
         }
       />

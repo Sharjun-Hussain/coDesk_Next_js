@@ -2,7 +2,7 @@
   "name": "codesk-landing",
   "version": "1.0.0",
   "private": true,
-  "description": "CoDesk — sales, CRM, HRM and accounting in one platform. Animated marketing site.",
+  "description": "CoDesk - sales, CRM, HRM and accounting in one platform. Animated marketing site.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

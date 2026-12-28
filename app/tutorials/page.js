@@ -14,7 +14,7 @@ const sections = [
     id: "start",
     title: "Start here",
     body: [
-      "Every CoDesk workflow, written as a walkthrough of the actual screens — the same sequence our onboarding team runs with you. 31 walkthroughs across 7 tracks, all published.",
+      "Every CoDesk workflow, written as a walkthrough of the actual screens - the same sequence our onboarding team runs with you. 31 walkthroughs across 7 tracks, all published.",
       "Tutorials assume a fresh workspace with at least one branch and one administrator account. Mid-migration? Do the Migration Guide first so your opening balances are in place.",
     ],
     items: [
@@ -22,7 +22,7 @@ const sections = [
         tag: "Tutorial 01",
         title: "Create a product",
         detail:
-          "Categories, brands, units, SKUs, barcodes, pricing, variants, opening stock and CSV import — the full catalogue workflow.",
+          "Categories, brands, units, SKUs, barcodes, pricing, variants, opening stock and CSV import - the full catalogue workflow.",
         href: "/tutorials/create-product",
       },
       {
@@ -66,7 +66,7 @@ const sections = [
         tag: "A2",
         title: "Product masters: categories, brands, units & attributes",
         detail:
-          "The six masters behind every product — main/sub categories, brands, units vs measurement units, containers, attributes — and the order to create them.",
+          "The six masters behind every product - main/sub categories, brands, units vs measurement units, containers, attributes - and the order to create them.",
         href: "/tutorials/masters",
       },
       {
@@ -117,7 +117,7 @@ const sections = [
         tag: "B2",
         title: "POS layouts & terminal setup",
         detail:
-          "Modern Desktop, Classic Industrial, Retail, Odoo and Shopify styles — plus restaurant/manufacturing pages, cart columns, touch UI and hardware tabs.",
+          "Modern Desktop, Classic Industrial, Retail, Odoo and Shopify styles - plus restaurant/manufacturing pages, cart columns, touch UI and hardware tabs.",
         href: "/tutorials/pos-layouts",
       },
       {
@@ -131,7 +131,7 @@ const sections = [
         tag: "B4",
         title: "Receipts & invoice templates",
         detail:
-          "Thermal receipt styles (58mm, raw ESC/POS 80/58) and the four A4 invoice templates — with the test-print routine.",
+          "Thermal receipt styles (58mm, raw ESC/POS 80/58) and the four A4 invoice templates - with the test-print routine.",
         href: "/tutorials/receipts",
       },
       {
@@ -259,14 +259,14 @@ const sections = [
         tag: "E4",
         title: "Expenses & cheques",
         detail:
-          "Expense categories and claims with receipt attachments, plus the cheque lifecycle — pending, cleared, bounced, cancelled — and what each transition posts.",
+          "Expense categories and claims with receipt attachments, plus the cheque lifecycle - pending, cleared, bounced, cancelled - and what each transition posts.",
         href: "/tutorials/expenses-cheques",
       },
       {
         tag: "E5",
         title: "Financial reports & auto-posting map",
         detail:
-          "Trial balance, P&L, balance sheet, ledger and parity check — plus the map of which business event posts what, and why it never posts twice.",
+          "Trial balance, P&L, balance sheet, ledger and parity check - plus the map of which business event posts what, and why it never posts twice.",
         href: "/tutorials/financial-reports",
       },
     ],
@@ -308,7 +308,7 @@ const sections = [
         tag: "G2",
         title: "Apps & integrations setup",
         detail:
-          "Toggle capabilities in the module catalog and connect Shopify, WooCommerce, Daraz and custom e-commerce — one shared stock across all channels.",
+          "Toggle capabilities in the module catalog and connect Shopify, WooCommerce, Daraz and custom e-commerce - one shared stock across all channels.",
         href: "/tutorials/apps",
       },
       {
@@ -338,7 +338,7 @@ const sections = [
         tag: "Reference",
         title: "Documentation",
         detail:
-          "API reference, permission keys and settings — the field-by-field side of the product.",
+          "API reference, permission keys and settings - the field-by-field side of the product.",
         href: "/docs",
       },
       {
@@ -366,7 +366,7 @@ export default function TutorialsPage() {
       eyebrow="Resources · Learn"
       title="Tutorials"
       metaLabel="31 walkthroughs · 7 tracks · In-app, step by step"
-      intro="Every CoDesk workflow as a guided walkthrough of the real screens — catalogue, sales & POS, purchasing, manufacturing, accounting, people and growth. All 31 published; pick your track."
+      intro="Every CoDesk workflow as a guided walkthrough of the real screens - catalogue, sales & POS, purchasing, manufacturing, accounting, people and growth. All 31 published; pick your track."
       heroActions={[
         { label: "Start with products", href: "/tutorials/create-product", primary: true },
         { label: "Help Centre", href: "/help" },
@@ -377,7 +377,7 @@ export default function TutorialsPage() {
       contactBody={
         <>
           Our onboarding team walks you through every tutorial
-          live — email{" "}
+          live - email{" "}
           <a href={`mailto:${SITE.salesEmail}`}>{SITE.salesEmail}</a> to book
           a session.
         </>

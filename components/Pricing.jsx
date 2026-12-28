@@ -38,7 +38,7 @@ export default function Pricing({ page = false }) {
             />
             <p className="pricing-sub" data-reveal>
               One subscription for <strong>sales, inventory, CRM, HRM and
-              accounting</strong> — with offline POS, marketplace sync and
+              accounting</strong> - with offline POS, marketplace sync and
               support included, wherever you trade. Start free for 14 days. No
               credit card, no setup fee, no hidden line items.
             </p>

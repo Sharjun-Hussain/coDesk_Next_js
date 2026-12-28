@@ -14,14 +14,14 @@ const sections = [
     id: "supported",
     title: "Supported POS hardware",
     body: [
-      "CoDesk talks to standard retail hardware through QZ Tray — a lightweight local bridge that lets the web POS print silently (no browser print dialogs) and drive peripherals directly. No proprietary dongles required.",
+      "CoDesk talks to standard retail hardware through QZ Tray - a lightweight local bridge that lets the web POS print silently (no browser print dialogs) and drive peripherals directly. No proprietary dongles required.",
     ],
     items: [
       {
         tag: "Printing",
         title: "Thermal receipt printers (58 / 80mm)",
         detail:
-          "ESC/POS printers (Xprinter, SAM4S, Epson TM-series and compatibles) print receipts two ways: raw ESC/POS bytes or rendered HTML — both through QZ Tray.",
+          "ESC/POS printers (Xprinter, SAM4S, Epson TM-series and compatibles) print receipts two ways: raw ESC/POS bytes or rendered HTML - both through QZ Tray.",
       },
       {
         tag: "Scanning",
@@ -33,7 +33,7 @@ const sections = [
         tag: "Drawer",
         title: "Cash drawers (RJ11/RJ12)",
         detail:
-          "Daisy-chained to the printer's DK port — CoDesk sends the standard ESC/POS kick command through the printer to pop it on cash sales.",
+          "Daisy-chained to the printer's DK port - CoDesk sends the standard ESC/POS kick command through the printer to pop it on cash sales.",
       },
       {
         tag: "Scale",
@@ -45,13 +45,13 @@ const sections = [
         tag: "Display",
         title: "VFD customer display (20×2)",
         detail:
-          "Customer-facing display showing the running total — driven over serial with the standard clear + two-line commands.",
+          "Customer-facing display showing the running total - driven over serial with the standard clear + two-line commands.",
       },
       {
         tag: "Documents",
         title: "Barcode label & A4 printers",
         detail:
-          "Label stickers from the label designer; A4 laser/inkjet for VAT invoices, POs and statements — via the normal browser print path.",
+          "Label stickers from the label designer; A4 laser/inkjet for VAT invoices, POs and statements - via the normal browser print path.",
       },
     ],
     note: "Kitchen tickets are a screen, not a printer: restaurants work the kitchen display (see Dining, KOT & kitchen display). Receipt, label and document printing are what hardware covers.",
@@ -71,20 +71,20 @@ const sections = [
       {
         title: "Install the printer's OS driver first",
         detail:
-          "USB or network IP — print a plain Windows/macOS test page before involving CoDesk. A printer that can't print from the OS will never print from the browser.",
+          "USB or network IP - print a plain Windows/macOS test page before involving CoDesk. A printer that can't print from the OS will never print from the browser.",
       },
       {
         title: "Connect from CoDesk",
         detail:
-          "The POS connects to the local QZ Tray service on demand. If it can't, the console reports 'QZ Tray not found — ensure QZ Tray is running'.",
+          "The POS connects to the local QZ Tray service on demand. If it can't, the console reports 'QZ Tray not found - ensure QZ Tray is running'.",
       },
       {
         title: "Approve the signing once",
         detail:
-          "Silent printing is certificate-signed: the browser asks CoDesk's backend to sign the print request. That approval happens behind the scenes — you'll only notice if it fails (see troubleshooting).",
+          "Silent printing is certificate-signed: the browser asks CoDesk's backend to sign the print request. That approval happens behind the scenes - you'll only notice if it fails (see troubleshooting).",
       },
     ],
-    note: "QZ Tray must be running on every workstation that prints. It's local software — installing it on the manager's laptop doesn't help the counter PC.",
+    note: "QZ Tray must be running on every workstation that prints. It's local software - installing it on the manager's laptop doesn't help the counter PC.",
   },
   {
     id: "printers",
@@ -94,7 +94,7 @@ const sections = [
       {
         title: "Pick the receipt printer",
         detail:
-          "The bridge finds connected printers by name — select yours, then match the template to the paper: thermal_58 for 58mm, raw_escpos_80 for 80mm, raw_escpos_58 for 58mm with raw control.",
+          "The bridge finds connected printers by name - select yours, then match the template to the paper: thermal_58 for 58mm, raw_escpos_80 for 80mm, raw_escpos_58 for 58mm with raw control.",
       },
       {
         title: "Print a test receipt",
@@ -104,7 +104,7 @@ const sections = [
       {
         title: "Set the drawer kick",
         detail:
-          "With the drawer wired to the printer's DK port, cash sales pop it automatically — the kick is a standard ESC/POS command sent through the same printer.",
+          "With the drawer wired to the printer's DK port, cash sales pop it automatically - the kick is a standard ESC/POS command sent through the same printer.",
       },
       {
         title: "Configure the peripherals",
@@ -118,7 +118,7 @@ const sections = [
         ["Counter receipts", "Thermal printer via QZ Tray", "Raw ESC/POS or HTML, silent (no dialog)"],
         ["Barcode labels", "Label printer", "Label designer → browser print with size settings"],
         ["A4 invoices/POs", "Office laser/inkjet", "Document templates → browser print"],
-        ["Kitchen tickets", "Screen only", "Kitchen display — no printer routing"],
+        ["Kitchen tickets", "Screen only", "Kitchen display - no printer routing"],
       ],
     },
   },
@@ -126,7 +126,7 @@ const sections = [
     id: "multiple",
     title: "Step 3 · Multiple printers on one counter",
     body: [
-      "A workstation can drive more than one device — the trick is giving each job its home:",
+      "A workstation can drive more than one device - the trick is giving each job its home:",
     ],
     items: [
       {
@@ -139,7 +139,7 @@ const sections = [
         tag: "Labels",
         title: "Barcode label printer",
         detail:
-          "A separate label printer for shelf stickers from the label designer — don't feed label rolls through the receipt printer.",
+          "A separate label printer for shelf stickers from the label designer - don't feed label rolls through the receipt printer.",
       },
       {
         tag: "Office",
@@ -161,23 +161,23 @@ const sections = [
     faqs: [
       {
         q: "Print button does nothing / 'QZ Tray not found'.",
-        a: "QZ Tray isn't running on that workstation — start it (green icon in the tray) and retry. Installing it on another machine doesn't help; it's per workstation.",
+        a: "QZ Tray isn't running on that workstation - start it (green icon in the tray) and retry. Installing it on another machine doesn't help; it's per workstation.",
       },
       {
         q: "Receipt prints in the browser dialog instead of silently.",
-        a: "The print fell back to the browser path — QZ Tray connection wasn't active. Check the connection, then reprint.",
+        a: "The print fell back to the browser path - QZ Tray connection wasn't active. Check the connection, then reprint.",
       },
       {
         q: "Cash drawer won't open.",
-        a: "Two checks: the drawer's RJ11 cable must be in the printer's DK port (not the wall/Ethernet), and the kick goes through the printer — if the printer can't print, the drawer can't kick either.",
+        a: "Two checks: the drawer's RJ11 cable must be in the printer's DK port (not the wall/Ethernet), and the kick goes through the printer - if the printer can't print, the drawer can't kick either.",
       },
       {
         q: "Scanner doesn't type into POS search.",
-        a: "Scanners act as keyboards: confirm it's in USB HID mode with an Enter/CR suffix. It should type into any text field — if it does, tap the POS search field first; if it doesn't, it's the scanner, not CoDesk.",
+        a: "Scanners act as keyboards: confirm it's in USB HID mode with an Enter/CR suffix. It should type into any text field - if it does, tap the POS search field first; if it doesn't, it's the scanner, not CoDesk.",
       },
       {
         q: "Scale shows nothing.",
-        a: "The scale is read over a serial/COM port — check the port selection and cable. Most scales answer at 9600 baud; a USB-serial adapter usually needs its driver installed first.",
+        a: "The scale is read over a serial/COM port - check the port selection and cable. Most scales answer at 9600 baud; a USB-serial adapter usually needs its driver installed first.",
       },
       {
         q: "Garbled or cut-off receipt text.",
@@ -210,7 +210,7 @@ const sections = [
       {
         tag: "Tutorial B8",
         title: "Dining, KOT & kitchen display",
-        detail: "How the kitchen actually receives tickets — on screen.",
+        detail: "How the kitchen actually receives tickets - on screen.",
         href: "/tutorials/kot-dining",
       },
       {
@@ -231,7 +231,7 @@ export default function HardwarePrintersTutorial() {
       eyebrow="Tutorials · B9 · Sales & POS"
       title="Hardware & printers setup"
       metaLabel="QZ Tray · silent ESC/POS · drawer kick · scales & displays"
-      intro="The physical counter: installing QZ Tray for silent thermal printing, selecting printers and matching templates to paper width, the cash-drawer kick through the printer's DK port, scanners, serial scales and the VFD customer display — plus the troubleshooting list for each."
+      intro="The physical counter: installing QZ Tray for silent thermal printing, selecting printers and matching templates to paper width, the cash-drawer kick through the printer's DK port, scanners, serial scales and the VFD customer display - plus the troubleshooting list for each."
       heroActions={[
         { label: "All tutorials", href: "/tutorials", primary: true },
         { label: "Next: Receipts & templates", href: "/tutorials/receipts" },
@@ -240,7 +240,7 @@ export default function HardwarePrintersTutorial() {
       contactTitle="Outfitting a new counter?"
       contactBody={
         <>
-          We configure printers, scanners and drawers during onboarding —
+          We configure printers, scanners and drawers during onboarding -
           email <a href={`mailto:${SITE.salesEmail}`}>{SITE.salesEmail}</a>.
         </>
       }

@@ -29,7 +29,7 @@ const sections = [
     id: "overview",
     title: "What apps are",
     body: [
-      "Apps are utilities and integrations that plug into a workspace — they are not the workspace itself. Shopify, WooCommerce, Daraz, WhatsApp, Text.lk, Chatwoot, web forms, live chat and the API & Webhooks layer are all apps.",
+      "Apps are utilities and integrations that plug into a workspace - they are not the workspace itself. Shopify, WooCommerce, Daraz, WhatsApp, Text.lk, Chatwoot, web forms, live chat and the API & Webhooks layer are all apps.",
       "App definitions live in code (so shipping a new app needs no migration), while your install/setup state lives per organization. Each app declares which workspaces it appears in, which other apps it depends on, whether setup is required, and whether it supports single or multiple connections (two Shopify stores, three WhatsApp numbers).",
     ],
     table: {
@@ -37,7 +37,7 @@ const sections = [
       rows: [
         [
           "workspaces",
-          "Where the app is discoverable — sales, inventory, crm, hrm, accounting",
+          "Where the app is discoverable - sales, inventory, crm, hrm, accounting",
         ],
         [
           "requiresWorkspaces",
@@ -72,7 +72,7 @@ const sections = [
       {
         title: "Install",
         detail:
-          "POST /api/v1/apps/:id/install. The app's requirements are checked first — required workspaces active, prerequisite apps installed, plan features present. Long-standing customers keep working through legacy feature flags that derive install state without a reinstall.",
+          "POST /api/v1/apps/:id/install. The app's requirements are checked first - required workspaces active, prerequisite apps installed, plan features present. Long-standing customers keep working through legacy feature flags that derive install state without a reinstall.",
       },
       {
         title: "Setup",
@@ -245,7 +245,7 @@ curl -X POST "https://pos-api-v2.inzeedo.lk/api/v1/apps/shopify/setup" \\
       {
         title: "Subscribe the webhooks",
         detail:
-          "Point orders/create, orders/paid, refunds/create and the returns/* topics at https://your-erp-domain/api/v1/webhooks/shopify — full details on the Webhooks page.",
+          "Point orders/create, orders/paid, refunds/create and the returns/* topics at https://your-erp-domain/api/v1/webhooks/shopify - full details on the Webhooks page.",
       },
       {
         title: "Run the first sync",
@@ -284,7 +284,7 @@ curl -X POST "https://pos-api-v2.inzeedo.lk/api/v1/apps/shopify/setup" \\
       {
         title: "Test with a real order",
         detail:
-          "Place a test order in the store — it should appear in the CoDesk order book within seconds, with stock decremented.",
+          "Place a test order in the store - it should appear in the CoDesk order book within seconds, with stock decremented.",
       },
     ],
   },
@@ -303,7 +303,7 @@ curl -X POST "https://pos-api-v2.inzeedo.lk/api/v1/apps/shopify/setup" \\
       {
         title: "Install Daraz in CoDesk",
         detail:
-          "Apps Marketplace → Daraz → Install. Multiple stores are supported — each connection is one Daraz seller account.",
+          "Apps Marketplace → Daraz → Install. Multiple stores are supported - each connection is one Daraz seller account.",
       },
       {
         title: "Authorise the callback",
@@ -313,7 +313,7 @@ curl -X POST "https://pos-api-v2.inzeedo.lk/api/v1/apps/shopify/setup" \\
       {
         title: "Sync products and enable order import",
         detail:
-          "Push your catalogue to Daraz and subscribe to order events — marketplace orders land in the same order book as counter sales.",
+          "Push your catalogue to Daraz and subscribe to order events - marketplace orders land in the same order book as counter sales.",
       },
     ],
   },
@@ -351,7 +351,7 @@ curl -X POST "https://pos-api-v2.inzeedo.lk/api/v1/apps/shopify/setup" \\
       },
     ],
     note:
-      "The webhook handshake is GET verification first, then signed POSTs — X-Hub-Signature-256 is verified against your app secret on every delivery.",
+      "The webhook handshake is GET verification first, then signed POSTs - X-Hub-Signature-256 is verified against your app secret on every delivery.",
   },
   {
     id: "textlk-setup",
@@ -368,7 +368,7 @@ curl -X POST "https://pos-api-v2.inzeedo.lk/api/v1/apps/shopify/setup" \\
       {
         title: "Add your API token",
         detail:
-          "Create an API token in your Text.lk account and paste it in — the connected-apps panel distinguishes 'Connected' from 'Enabled, API key missing'.",
+          "Create an API token in your Text.lk account and paste it in - the connected-apps panel distinguishes 'Connected' from 'Enabled, API key missing'.",
       },
       {
         title: "Set the sender ID and contacts",
@@ -402,7 +402,7 @@ curl -X POST "https://pos-api-v2.inzeedo.lk/api/v1/apps/shopify/setup" \\
       {
         title: "Subscribe webhook events",
         detail:
-          "In the same screen add your endpoint URL and pick events — full guide on the Webhooks page.",
+          "In the same screen add your endpoint URL and pick events - full guide on the Webhooks page.",
       },
       {
         title: "Install Custom E-commerce",
@@ -412,7 +412,7 @@ curl -X POST "https://pos-api-v2.inzeedo.lk/api/v1/apps/shopify/setup" \\
       {
         title: "Push your first order",
         detail:
-          "POST to /api/v1/webhooks/custom-ecommerce/order-created with the store token — the order, customer and ledger entries are created exactly like a POS sale.",
+          "POST to /api/v1/webhooks/custom-ecommerce/order-created with the store token - the order, customer and ledger entries are created exactly like a POS sale.",
       },
     ],
     note:
@@ -490,7 +490,7 @@ export default function AppsDocPage() {
         eyebrow="Resources · Developers · Apps"
         title="Apps Documentation"
         metaLabel="Marketplace lifecycle · Shopify · WooCommerce · Daraz · WhatsApp · Text.lk"
-        intro="How apps install, gate by plan and connect to your workspace — with step-by-step setup for every live integration in the marketplace."
+        intro="How apps install, gate by plan and connect to your workspace - with step-by-step setup for every live integration in the marketplace."
         heroActions={[
           { label: "API reference", href: "/docs", primary: true },
           { label: "Webhook guides", href: "/docs/webhooks" },
@@ -500,7 +500,7 @@ export default function AppsDocPage() {
         contactTitle="Need an app configured?"
         contactBody={
           <>
-            Our Colombo team connects stores and gateways as part of onboarding —
+            Our Colombo team connects stores and gateways as part of onboarding -
             email <a href={`mailto:${SITE.salesEmail}`}>{SITE.salesEmail}</a>{" "}
             or start with the <a href="/tutorials">tutorials</a>.
           </>

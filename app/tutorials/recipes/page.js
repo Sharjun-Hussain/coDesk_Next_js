@@ -15,13 +15,13 @@ const sections = [
     id: "concept",
     title: "What a recipe is",
     body: [
-      "A recipe (bill of materials) answers one question: to make one unit of this finished good, which raw materials, in what quantities, do I consume? It's the planning document — production orders consume against it, and its cost roll-up tells you whether the finished good is priced sanely.",
+      "A recipe (bill of materials) answers one question: to make one unit of this finished good, which raw materials, in what quantities, do I consume? It's the planning document - production orders consume against it, and its cost roll-up tells you whether the finished good is priced sanely.",
     ],
     list: [
       "One recipe links one finished product to many raw-material products.",
       "Each line carries: raw material, optional variant, quantity per unit produced, unit, and waste percentage.",
-      "Recipe cost = Σ (raw material cost price × quantity), adjusted for waste — recalculated live from current costs, not frozen.",
-      "Raw materials are ordinary products with their own stock — production deducts them FIFO from batches.",
+      "Recipe cost = Σ (raw material cost price × quantity), adjusted for waste - recalculated live from current costs, not frozen.",
+      "Raw materials are ordinary products with their own stock - production deducts them FIFO from batches.",
     ],
     note:
       "Plan before you build: production needs the raw-material modules active (raw materials / BOM features on your plan) and stock physically present. A recipe against empty shelves is just documentation.",
@@ -34,13 +34,13 @@ const sections = [
         tag: "Plan",
         title: "Production modules",
         detail:
-          "Recipe and production screens need the production/BOM features on your plan — if Production is missing from the sidebar, this is why.",
+          "Recipe and production screens need the production/BOM features on your plan - if Production is missing from the sidebar, this is why.",
       },
       {
         tag: "Permission",
         title: "production:view / create / edit",
         detail:
-          "View to browse recipes; create to add one; edit to change lines; delete to remove. Completing orders needs production:manage — the next tutorial.",
+          "View to browse recipes; create to add one; edit to change lines; delete to remove. Completing orders needs production:manage - the next tutorial.",
       },
       {
         tag: "Data",
@@ -52,7 +52,7 @@ const sections = [
         tag: "Stock",
         title: "Raw materials in a branch",
         detail:
-          "Completion deducts from real batches — receive raw materials through GRN before the first production run.",
+          "Completion deducts from real batches - receive raw materials through GRN before the first production run.",
       },
     ],
   },
@@ -74,12 +74,12 @@ const sections = [
       {
         title: "Set waste percentage",
         detail:
-          "Real production loses material — trim, spillage, offcuts. A 5% waste on a line means the plan consumes 5% more than the theoretical quantity. Set it where your process actually loses; zero where it doesn't.",
+          "Real production loses material - trim, spillage, offcuts. A 5% waste on a line means the plan consumes 5% more than the theoretical quantity. Set it where your process actually loses; zero where it doesn't.",
       },
       {
         title: "Review the cost roll-up",
         detail:
-          "The form totals line costs as you type — theoretical cost per finished unit, waste included. If it exceeds your selling price, fix the price or the recipe now, not after 200 units.",
+          "The form totals line costs as you type - theoretical cost per finished unit, waste included. If it exceeds your selling price, fix the price or the recipe now, not after 200 units.",
       },
       {
         title: "Save",
@@ -102,15 +102,15 @@ const sections = [
   {
     id: "maintain",
     title: "Step 2 · Maintain recipes",
-    body: ["Recipes are living documents — costs and suppliers change."],
+    body: ["Recipes are living documents - costs and suppliers change."],
     list: [
       "Edit lines any time (production:edit): quantities, waste, raw materials. In-flight orders keep the lines they were created with.",
-      "Recipe cost is recalculated from current raw-material cost prices on read — the roll-up always shows today's truth, not last month's.",
+      "Recipe cost is recalculated from current raw-material cost prices on read - the roll-up always shows today's truth, not last month's.",
       "Deactivating a raw material product doesn't erase history: past orders show what was actually consumed.",
-      "One finished good, one recipe — if two processes make the same item differently, model the difference as variants, not duplicate recipes.",
+      "One finished good, one recipe - if two processes make the same item differently, model the difference as variants, not duplicate recipes.",
     ],
     note:
-      "Recipe costing reads the raw material's cost price — keep those accurate (GRN updates them as goods arrive). A stale cost price makes every cost roll-up lie.",
+      "Recipe costing reads the raw material's cost price - keep those accurate (GRN updates them as goods arrive). A stale cost price makes every cost roll-up lie.",
   },
   {
     id: "modules",
@@ -126,7 +126,7 @@ const sections = [
       ],
     },
     note:
-      "The raw-material modules (inventory raw material, BOMs, recipe costing) are plan features — Production missing from the sidebar means a plan gap, not a permissions bug.",
+      "The raw-material modules (inventory raw material, BOMs, recipe costing) are plan features - Production missing from the sidebar means a plan gap, not a permissions bug.",
   },
   {
     id: "faqs",
@@ -134,19 +134,19 @@ const sections = [
     faqs: [
       {
         q: "Can one recipe produce multiple variants?",
-        a: "No — a recipe produces one finished product. For variants (500g vs 1kg), create a recipe per variant; their raw-material quantities genuinely differ.",
+        a: "No - a recipe produces one finished product. For variants (500g vs 1kg), create a recipe per variant; their raw-material quantities genuinely differ.",
       },
       {
         q: "Why is my recipe cost different from last week?",
-        a: "It reads current raw-material cost prices — a new GRN at a higher price moves the roll-up immediately. That's the point: it tells you today's margin, not a frozen one.",
+        a: "It reads current raw-material cost prices - a new GRN at a higher price moves the roll-up immediately. That's the point: it tells you today's margin, not a frozen one.",
       },
       {
         q: "Do I need the recipe before a production order?",
-        a: "Yes for planned production — the order pulls lines from the recipe. Wastage recording doesn't need one.",
+        a: "Yes for planned production - the order pulls lines from the recipe. Wastage recording doesn't need one.",
       },
       {
         q: "Which unit do I enter quantities in?",
-        a: "The unit the raw material is stocked in — completion deducts exactly that quantity from stock. Mismatched units are the classic 'why did my stock jump' bug.",
+        a: "The unit the raw material is stocked in - completion deducts exactly that quantity from stock. Mismatched units are the classic 'why did my stock jump' bug.",
       },
     ],
   },
@@ -189,7 +189,7 @@ export default function RecipesTutorial() {
         eyebrow="Tutorials · D1 · Manufacturing"
         title="Recipes (BOM) setup"
         metaLabel="Finished good → raw materials → quantities → waste → cost"
-        intro="The bill of materials behind every production run: which raw materials make one unit, in what quantities, with what waste — and how the cost roll-up tells you (before you produce) whether the finished good is priced to make money."
+        intro="The bill of materials behind every production run: which raw materials make one unit, in what quantities, with what waste - and how the cost roll-up tells you (before you produce) whether the finished good is priced to make money."
         heroActions={[
           { label: "All tutorials", href: "/tutorials", primary: true },
           { label: "Next: Production orders", href: "/tutorials/production-orders" },
@@ -199,7 +199,7 @@ export default function RecipesTutorial() {
         contactBody={
           <>
             We map recipes, raw materials and production flows during
-            onboarding — email{" "}
+            onboarding - email{" "}
             <a href={`mailto:${SITE.salesEmail}`}>{SITE.salesEmail}</a>.
           </>
         }

@@ -43,12 +43,12 @@ const TRACKS = [
   {
     code: "02",
     name: "Reseller & Implementation Partner",
-    reward: "25%–30% partner margin",
+    reward: "25%-30% partner margin",
     audience: "POS hardware dealers, IT agencies & ERP consultants",
     summary:
       "Bundle CoDesk with receipt printers, barcode scanners or setup services. You own the client relationship, training and local deployment.",
     points: [
-      "25%–30% wholesale discount on all LKR plans",
+      "25%-30% wholesale discount on all LKR plans",
       "Bundle with POS hardware & onsite training",
       "Priority partner technical escalation",
       "Multi-client partner console & billing",
@@ -83,7 +83,7 @@ export default function PartnersPage() {
           <p>
             Built for accountants, IT consultants and POS hardware
             vendors. Help SMEs replace spreadsheets and legacy tools with
-            CoDesk Cloud ERP—and build predictable monthly income.
+            CoDesk Cloud ERP - and build predictable monthly income.
           </p>
         </header>
 

@@ -18,7 +18,7 @@ const COPY = {
   demo: {
     kicker: "Live demo · 20 minutes",
     title: "See CoDesk on\nyour numbers.",
-    copy: "Tell us how your operation runs. We will tailor a walkthrough to your locations, stock and workflows — no slides.",
+    copy: "Tell us how your operation runs. We will tailor a walkthrough to your locations, stock and workflows - no slides.",
     submit: "Book my demo on WhatsApp",
     message: "Hi CoDesk, I would like to book a live demo.",
   },
@@ -277,9 +277,9 @@ export default function DemoModal() {
                   <span>Branches</span>
                   <select name="locations" defaultValue="2-5">
                     <option value="1">1 branch</option>
-                    <option value="2-5">2–5 branches</option>
-                    <option value="6-10">6–10 branches</option>
-                    <option value="11-25">11–25 branches</option>
+                    <option value="2-5">2-5 branches</option>
+                    <option value="6-10">6-10 branches</option>
+                    <option value="11-25">11-25 branches</option>
                     <option value="25+">25+ branches</option>
                   </select>
                 </label>

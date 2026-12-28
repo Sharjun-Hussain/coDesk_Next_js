@@ -19,16 +19,16 @@ const sections = [
     table: {
       head: ["Threshold", "Where it's set", "Applies to"],
       rows: [
-        ["Per-variant threshold", "On the variant itself", "That variant — override for slow or critical items"],
+        ["Per-variant threshold", "On the variant itself", "That variant - override for slow or critical items"],
         ["Global threshold", "Settings → General → Inventory", "Every variant without its own number (the fallback)"],
       ],
     },
     list: [
-      "Emails are opt-in per organization: Settings → Communication → alerts → Low stock must be enabled — no setting, no scan.",
-      "The digest lists every item under its threshold with product, variant and quantity — one email a day, not one per item.",
+      "Emails are opt-in per organization: Settings → Communication → alerts → Low stock must be enabled - no setting, no scan.",
+      "The digest lists every item under its threshold with product, variant and quantity - one email a day, not one per item.",
       "Set the global threshold first (a sane default like 5 or 10), then override only where the default is wrong.",
     ],
-    note: "An item with no variant-level threshold falls back to the global one — if everything alerts, your global number is too high; if nothing does, check the communication setting first.",
+    note: "An item with no variant-level threshold falls back to the global one - if everything alerts, your global number is too high; if nothing does, check the communication setting first.",
   },
   {
     id: "tune",
@@ -37,7 +37,7 @@ const sections = [
       {
         title: "Set the global default",
         detail:
-          "Settings → General → Inventory. Pick a number you'd actually reorder at — the threshold is a reorder trigger, not a warning light.",
+          "Settings → General → Inventory. Pick a number you'd actually reorder at - the threshold is a reorder trigger, not a warning light.",
       },
       {
         title: "Override the outliers",
@@ -52,7 +52,7 @@ const sections = [
       {
         title: "Confirm the email arrives",
         detail:
-          "Check the communication settings and your spam folder — an alert system nobody receives is worse than none, because you trust it.",
+          "Check the communication settings and your spam folder - an alert system nobody receives is worse than none, because you trust it.",
       },
     ],
   },
@@ -73,8 +73,8 @@ const sections = [
       ],
     },
     list: [
-      "The low-stock report is your purchasing shopping list — filter, export mentally, and raise purchase orders against it.",
-      "Current value ties directly to the balance sheet's inventory account — if they disagree, something bypassed the posting engine.",
+      "The low-stock report is your purchasing shopping list - filter, export mentally, and raise purchase orders against it.",
+      "Current value ties directly to the balance sheet's inventory account - if they disagree, something bypassed the posting engine.",
       "Movement matrix is the anti-theft report: unusual patterns (one branch draining, another accumulating) show up as fat cells.",
     ],
   },
@@ -84,19 +84,19 @@ const sections = [
     steps: [
       {
         title: "Monday: read the digest",
-        detail: "Turn the low-stock list into purchase orders — order against lead times, not vibes.",
+        detail: "Turn the low-stock list into purchase orders - order against lead times, not vibes.",
       },
       {
         title: "Midweek: check insights",
-        detail: "Expiring stock, stuck items, unusual movements — act while there's still week left.",
+        detail: "Expiring stock, stuck items, unusual movements - act while there's still week left.",
       },
       {
         title: "Before month-end: value and adjustments",
-        detail: "Current value for the finance pack; adjustments report reviewed — every non-sale stock change should have a reason attached.",
+        detail: "Current value for the finance pack; adjustments report reviewed - every non-sale stock change should have a reason attached.",
       },
       {
         title: "Whenever numbers feel wrong: item history",
-        detail: "One item, full timeline — every GRN, sale, transfer and adjustment in order. Answers 'where did it go' in minutes.",
+        detail: "One item, full timeline - every GRN, sale, transfer and adjustment in order. Answers 'where did it go' in minutes.",
       },
     ],
     note: "Thresholds, the digest and reports all assume branch-scoped stock is honest. If item history shows unexplained movement, fix the process (who can adjust) before trusting any report again.",
@@ -107,11 +107,11 @@ const sections = [
     faqs: [
       {
         q: "I enabled alerts but get nothing.",
-        a: "In order: communication setting has Low stock enabled → the org actually has stock below threshold → the email isn't in spam. The watcher runs daily at 08:30 — an alert enabled at 09:00 arrives tomorrow morning.",
+        a: "In order: communication setting has Low stock enabled → the org actually has stock below threshold → the email isn't in spam. The watcher runs daily at 08:30 - an alert enabled at 09:00 arrives tomorrow morning.",
       },
       {
         q: "Should the threshold be in pieces or currency?",
-        a: "Quantity — the watcher compares stock quantities against it. Currency value lives in the Current value report.",
+        a: "Quantity - the watcher compares stock quantities against it. Currency value lives in the Current value report.",
       },
       {
         q: "Can thresholds be per branch?",
@@ -119,11 +119,11 @@ const sections = [
       },
       {
         q: "Who sees these reports?",
-        a: "Report view rights plus stock view — the same people who count and reorder. Keep adjustment history visible to whoever audits stock changes.",
+        a: "Report view rights plus stock view - the same people who count and reorder. Keep adjustment history visible to whoever audits stock changes.",
       },
       {
         q: "Does the alert handle batch-tracked expiry too?",
-        a: "Expiry has its own watcher and digest — see Batch & expiry management. Low stock and expiry are separate signals, separate emails.",
+        a: "Expiry has its own watcher and digest - see Batch & expiry management. Low stock and expiry are separate signals, separate emails.",
       },
     ],
   },
@@ -140,7 +140,7 @@ const sections = [
       {
         tag: "Tutorial A6",
         title: "Batch & expiry",
-        detail: "The other daily watcher — expiring stock.",
+        detail: "The other daily watcher - expiring stock.",
         href: "/tutorials/batch-expiry",
       },
       {
@@ -176,7 +176,7 @@ export default function StockAlertsTutorial() {
       contactTitle="Stockouts costing you sales?"
       contactBody={
         <>
-          We tune thresholds and report routines during onboarding — email{" "}
+          We tune thresholds and report routines during onboarding - email{" "}
           <a href={`mailto:${SITE.salesEmail}`}>{SITE.salesEmail}</a>.
         </>
       }

@@ -15,7 +15,7 @@ const sections = [
     id: "model",
     title: "How CoDesk books entries",
     body: [
-      "CoDesk is double-entry: every movement of value becomes a journal entry whose debits equal its credits, in base currency. You don't post most of them — the system does:",
+      "CoDesk is double-entry: every movement of value becomes a journal entry whose debits equal its credits, in base currency. You don't post most of them - the system does:",
     ],
     list: [
       "GRN received → stock asset up, supplier payable up.",
@@ -25,7 +25,7 @@ const sections = [
       "Payroll run → expense lines up (export a journal from any run if your chart wants it).",
     ],
     note:
-      "The Account Center is deliberately gated on finance permissions only — your accountant doesn't need supplier or purchase rights to close the books. Any finance, account, journal, payment, bill, period, currency, tax or bank view right opens the reads.",
+      "The Account Center is deliberately gated on finance permissions only - your accountant doesn't need supplier or purchase rights to close the books. Any finance, account, journal, payment, bill, period, currency, tax or bank view right opens the reads.",
   },
   {
     id: "setup",
@@ -37,7 +37,7 @@ const sections = [
       {
         title: "Ensure the chart exists",
         detail:
-          "Use Ensure chart to create the standard asset/liability/equity/revenue/expense accounts if missing — safe to run more than once.",
+          "Use Ensure chart to create the standard asset/liability/equity/revenue/expense accounts if missing - safe to run more than once.",
       },
       {
         title: "Add what you need",
@@ -55,7 +55,7 @@ const sections = [
     id: "journal",
     title: "Step 2 · Manual journal entries",
     body: [
-      "For anything the system doesn't book itself — accruals, corrections, opening balances — use Accounting → Journal entries → New entry.",
+      "For anything the system doesn't book itself - accruals, corrections, opening balances - use Accounting → Journal entries → New entry.",
     ],
     steps: [
       {
@@ -76,7 +76,7 @@ const sections = [
       {
         title: "Mistake? Reverse, don't edit",
         detail:
-          "Posted entries are corrected with Reverse — a mirroring entry, original left intact. Only drafts can be deleted.",
+          "Posted entries are corrected with Reverse - a mirroring entry, original left intact. Only drafts can be deleted.",
       },
     ],
     note:
@@ -90,11 +90,11 @@ const sections = [
     ],
     list: [
       "New payment: pick party, amount and method; allocate against open bills/invoices so aging stays accurate.",
-      "Partial payments are first-class — allocation, not amount, drives the outstanding balance.",
+      "Partial payments are first-class - allocation, not amount, drives the outstanding balance.",
       "A mistaken payment is un-booked with Reverse, not deleted.",
       "Outstanding shows everything still owed, per party.",
       "Party statements give the full running statement for a supplier, customer or distributor.",
-      "Bills and invoices have their own screens — statuses and amounts feed aging.",
+      "Bills and invoices have their own screens - statuses and amounts feed aging.",
     ],
   },
   {
@@ -106,19 +106,19 @@ const sections = [
     table: {
       head: ["View", "Answers"],
       rows: [
-        ["AR aging", "Who owes you — customer receivables by age"],
-        ["AP aging", "Who you owe — supplier payables by age"],
+        ["AR aging", "Who owes you - customer receivables by age"],
+        ["AP aging", "Who you owe - supplier payables by age"],
         ["Distributor aging", "Distributor balances by age"],
       ],
     },
     note:
-      "Aging reads allocations, so keep payments allocated rather than lumped — an unallocated payment won't reduce the right bucket.",
+      "Aging reads allocations, so keep payments allocated rather than lumped - an unallocated payment won't reduce the right bucket.",
   },
   {
     id: "periods",
     title: "Step 5 · Close the period, close the year",
     body: [
-      "Once a month is final, lock it — locked periods reject new postings, which is what makes the reports trustworthy.",
+      "Once a month is final, lock it - locked periods reject new postings, which is what makes the reports trustworthy.",
     ],
     steps: [
       {
@@ -134,7 +134,7 @@ const sections = [
       {
         title: "Close the fiscal year",
         detail:
-          "Closing a fiscal year finalizes it; create new years from the Fiscal years screen. Closed years don't reopen casually — support does that.",
+          "Closing a fiscal year finalizes it; create new years from the Fiscal years screen. Closed years don't reopen casually - support does that.",
       },
     ],
     note:
@@ -164,8 +164,8 @@ const sections = [
     title: "Common questions",
     faqs: [
       {
-        q: "My journal won't post — 'a line has both a debit and a credit'.",
-        a: "Split it into two lines, one debit-only and one credit-only. Also remove zero lines and never use negatives — flip to the opposite side instead. Everything is validated before anything is written.",
+        q: "My journal won't post - 'a line has both a debit and a credit'.",
+        a: "Split it into two lines, one debit-only and one credit-only. Also remove zero lines and never use negatives - flip to the opposite side instead. Everything is validated before anything is written.",
       },
       {
         q: "Which permission do I need?",
@@ -173,15 +173,15 @@ const sections = [
       },
       {
         q: "Can I edit a posted journal entry?",
-        a: "No — reverse it and post a corrected entry. Drafts can be edited or deleted freely. This keeps a complete audit trail.",
+        a: "No - reverse it and post a corrected entry. Drafts can be edited or deleted freely. This keeps a complete audit trail.",
       },
       {
         q: "Do I need supplier rights to see payables?",
-        a: "No — the Account Center is intentionally independent of operational permissions. Your accountant can work purely with finance keys.",
+        a: "No - the Account Center is intentionally independent of operational permissions. Your accountant can work purely with finance keys.",
       },
       {
         q: "Why does the ledger show entries I didn't make?",
-        a: "They're automatic: GRNs, sales, returns and payments all post themselves. The source document (GRN number, sale number, payment reference) is on the entry — trace it back there.",
+        a: "They're automatic: GRNs, sales, returns and payments all post themselves. The source document (GRN number, sale number, payment reference) is on the entry - trace it back there.",
       },
     ],
   },
@@ -236,7 +236,7 @@ export default function AccountingTutorial() {
         eyebrow="Tutorials · 06 · Accounting"
         title="Journals, payments & period close"
         metaLabel="Double-entry, mostly posted for you"
-        intro="Sales, purchases and payroll book themselves — the Account Center is where you seed the chart, post what they can't, pay parties against open documents, age the balances and lock periods so the numbers stay final."
+        intro="Sales, purchases and payroll book themselves - the Account Center is where you seed the chart, post what they can't, pay parties against open documents, age the balances and lock periods so the numbers stay final."
         heroActions={[
           { label: "All tutorials", href: "/tutorials", primary: true },
           { label: "Next: CRM", href: "/tutorials/crm" },
@@ -245,7 +245,7 @@ export default function AccountingTutorial() {
         contactTitle="Migrating your books?"
         contactBody={
           <>
-            Opening balances and chart mapping are part of every onboarding —
+            Opening balances and chart mapping are part of every onboarding -
             email <a href={`mailto:${SITE.salesEmail}`}>{SITE.salesEmail}</a> or read
             the <a href="/migration">migration guide</a>.
           </>

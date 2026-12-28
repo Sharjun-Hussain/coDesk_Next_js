@@ -14,7 +14,7 @@ const sections = [
     id: "model",
     title: "What a template actually controls",
     body: [
-      "A template decides what a printed document LOOKS like — header, logo, layout, paper size. It never changes the numbers: totals, tax and payment lines come from the sale itself. Pick the wrong template and your receipt is ugly; your books are fine.",
+      "A template decides what a printed document LOOKS like - header, logo, layout, paper size. It never changes the numbers: totals, tax and payment lines come from the sale itself. Pick the wrong template and your receipt is ugly; your books are fine.",
     ],
     table: {
       head: ["Document", "Template family", "Where it's set"],
@@ -24,7 +24,7 @@ const sections = [
         ["Preview in history", "Follows the same template", "Sales history → print/preview"],
       ],
     },
-    note: "The seven templates above are plan-gated as advanced templates. If only basic ones appear, that's entitlement — not a bug.",
+    note: "The seven templates above are plan-gated as advanced templates. If only basic ones appear, that's entitlement - not a bug.",
   },
   {
     id: "choose",
@@ -34,7 +34,7 @@ const sections = [
       head: ["Template", "Paper", "Use when"],
       rows: [
         ["thermal_58", "58mm roll", "Small portable printers, narrow receipts (café/food truck)"],
-        ["raw_escpos_80", "80mm roll", "Standard counter printer — the default for most shops"],
+        ["raw_escpos_80", "80mm roll", "Standard counter printer - the default for most shops"],
         ["raw_escpos_58", "58mm roll", "58mm printer needing raw ESC/POS control (logos, cut, beeps)"],
       ],
     },
@@ -42,7 +42,7 @@ const sections = [
       {
         title: "Match the physical paper",
         detail:
-          "Template and roll width must agree. An 80mm template on 58mm paper truncates the right edge — the classic first-day printing bug.",
+          "Template and roll width must agree. An 80mm template on 58mm paper truncates the right edge - the classic first-day printing bug.",
       },
       {
         title: "Print a test sale",
@@ -52,7 +52,7 @@ const sections = [
       {
         title: "Confirm the printer path",
         detail:
-          "Same tab holds printer selection and hardware signing — if printing is silent after changing templates, check this tab first (see Help Centre for printer troubleshooting).",
+          "Same tab holds printer selection and hardware signing - if printing is silent after changing templates, check this tab first (see Help Centre for printer troubleshooting).",
       },
     ],
   },
@@ -60,23 +60,23 @@ const sections = [
     id: "a4",
     title: "Step 2 · Choose the A4 invoice template",
     body: [
-      "For documents customers file — tax invoices, statements — the A4 family. Four styles, same data:",
+      "For documents customers file - tax invoices, statements - the A4 family. Four styles, same data:",
     ],
     table: {
       head: ["Template", "Character"],
       rows: [
-        ["a4_professional", "Full letterhead treatment: logo block, addresses, tax IDs, signature area — the safe default for B2B"],
-        ["a4_basic", "Clean and minimal — essentials only, prints fast on any office printer"],
+        ["a4_professional", "Full letterhead treatment: logo block, addresses, tax IDs, signature area - the safe default for B2B"],
+        ["a4_basic", "Clean and minimal - essentials only, prints fast on any office printer"],
         ["a4_modern", "Contemporary layout with stronger visual hierarchy"],
-        ["a4_classic", "Traditional ruled-document look — familiar to older bookkeepers and banks"],
+        ["a4_classic", "Traditional ruled-document look - familiar to older bookkeepers and banks"],
       ],
     },
     list: [
-      "One template per organization at a time — consistency beats per-document variety on filed paperwork.",
-      "Whatever the style, the tax-invoice essentials (your details, customer details, line items, tax breakdown, document number) are always present — templates arrange them, never drop them.",
+      "One template per organization at a time - consistency beats per-document variety on filed paperwork.",
+      "Whatever the style, the tax-invoice essentials (your details, customer details, line items, tax breakdown, document number) are always present - templates arrange them, never drop them.",
       "Preview from sales history before committing: what you see is what prints.",
     ],
-    note: "Restaurants and delivery outlets: your counter receipt also carries the template your business type expects (restaurant receipt template) — set once, applies to every table settle.",
+    note: "Restaurants and delivery outlets: your counter receipt also carries the template your business type expects (restaurant receipt template) - set once, applies to every table settle.",
   },
   {
     id: "rollout",
@@ -90,7 +90,7 @@ const sections = [
       {
         title: "Test on every printer model you own",
         detail:
-          "Two counters, two printers, different ages? Test both — ESC/POS quirks are per-model.",
+          "Two counters, two printers, different ages? Test both - ESC/POS quirks are per-model.",
       },
       {
         title: "Keep a reference copy",
@@ -100,7 +100,7 @@ const sections = [
       {
         title: "Change templates outside peak",
         detail:
-          "Template switches are instant, but the first receipt after a change deserves an eyeball — do it before the lunch rush, not during.",
+          "Template switches are instant, but the first receipt after a change deserves an eyeball - do it before the lunch rush, not during.",
       },
     ],
   },
@@ -118,11 +118,11 @@ const sections = [
       },
       {
         q: "Do I need a template to email a receipt?",
-        a: "The same template renders digital output — the layout is shared between print and preview/email paths.",
+        a: "The same template renders digital output - the layout is shared between print and preview/email paths.",
       },
       {
         q: "Where do I change what appears (footer text, thank-you note)?",
-        a: "Receipt content settings sit with invoice/receipt configuration — the template picks the arrangement, content settings fill the text fields.",
+        a: "Receipt content settings sit with invoice/receipt configuration - the template picks the arrangement, content settings fill the text fields.",
       },
       {
         q: "Which permission?",
@@ -179,7 +179,7 @@ export default function ReceiptsTutorial() {
       contactTitle="Printing problems at a new outlet?"
       contactBody={
         <>
-          We configure printers, templates and test prints during onboarding —
+          We configure printers, templates and test prints during onboarding -
           email <a href={`mailto:${SITE.salesEmail}`}>{SITE.salesEmail}</a>.
         </>
       }

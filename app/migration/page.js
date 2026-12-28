@@ -61,13 +61,13 @@ const sections = [
     id: "templates",
     title: "Step 1 · Templates & export mapping",
     body: [
-      "Every import starts from CoDesk's own template — never from your old system's raw export. The templates exist so validation can catch problems before anything is written.",
+      "Every import starts from CoDesk's own template - never from your old system's raw export. The templates exist so validation can catch problems before anything is written.",
     ],
     steps: [
       {
         title: "Export from the old system",
         detail:
-          "Pull CSV/Excel sheets for products, customers, suppliers and stock. One sheet per master — don't merge customers and suppliers into one file.",
+          "Pull CSV/Excel sheets for products, customers, suppliers and stock. One sheet per master - don't merge customers and suppliers into one file.",
       },
       {
         title: "Download the CoDesk template",
@@ -82,7 +82,7 @@ const sections = [
       {
         title: "Resolve duplicates before uploading",
         detail:
-          "Decide in advance what happens to items that already exist — CoDesk flags duplicates rather than silently overwriting, so an ambiguous row fails validation instead of corrupting a good record.",
+          "Decide in advance what happens to items that already exist - CoDesk flags duplicates rather than silently overwriting, so an ambiguous row fails validation instead of corrupting a good record.",
       },
     ],
     note:
@@ -100,7 +100,7 @@ const sections = [
         [
           "Required fields",
           "Rows with an empty product name or missing contact",
-          "Fill the blank cell — usually a shifted column or blank line",
+          "Fill the blank cell - usually a shifted column or blank line",
         ],
         [
           "Reference integrity",
@@ -115,7 +115,7 @@ const sections = [
         [
           "Types & formats",
           "Text in price/quantity columns, bad dates",
-          "Reformat the column and re-upload — only failed rows need fixing",
+          "Reformat the column and re-upload - only failed rows need fixing",
         ],
         [
           "Branch existence",
@@ -125,16 +125,16 @@ const sections = [
       ],
     },
     list: [
-      "The import response reports succeeded and failed rows with per-row reasons — read it fully before celebrating.",
+      "The import response reports succeeded and failed rows with per-row reasons - read it fully before celebrating.",
       "Re-uploads are safe: already-imported rows are skipped, so you fix only the failures and send the file again.",
-      "Never hand-fix import failures with manual edits in between — decide the file's contents once, so you can re-run the whole import deterministically.",
+      "Never hand-fix import failures with manual edits in between - decide the file's contents once, so you can re-run the whole import deterministically.",
     ],
   },
   {
     id: "opening",
     title: "Step 3 · Opening balances (the part that must be exact)",
     body: [
-      "Masters can be fixed later; opening balances cannot — they become the history everything reconciles against. Import them last, after masters are verified.",
+      "Masters can be fixed later; opening balances cannot - they become the history everything reconciles against. Import them last, after masters are verified.",
     ],
     steps: [
       {
@@ -145,7 +145,7 @@ const sections = [
       {
         title: "Lock closing stock per branch",
         detail:
-          "Quantities are branch-specific — export them per warehouse, not as a company total. For batch-tracked items include batch numbers and expiry dates.",
+          "Quantities are branch-specific - export them per warehouse, not as a company total. For batch-tracked items include batch numbers and expiry dates.",
       },
       {
         title: "Lock party balances",
@@ -160,7 +160,7 @@ const sections = [
       {
         title: "Load opening stock as a real movement",
         detail:
-          "Opening stock posts a stock-in with your remark — it shows in the audit trail, so month-one reconciliation stays explainable.",
+          "Opening stock posts a stock-in with your remark - it shows in the audit trail, so month-one reconciliation stays explainable.",
       },
     ],
     note:
@@ -170,7 +170,7 @@ const sections = [
     id: "timeline",
     title: "4-step migration timeline",
     body: [
-      "Most SMEs with 1–5 branches complete their cutover over a single weekend without interrupting weekday counter billing.",
+      "Most SMEs with 1-5 branches complete their cutover over a single weekend without interrupting weekday counter billing.",
     ],
     items: [
       {
@@ -203,7 +203,7 @@ const sections = [
     id: "checklist",
     title: "Checklist before cutover",
     body: [
-      "Work top to bottom — each item is a real failure we've seen on a go-live weekend.",
+      "Work top to bottom - each item is a real failure we've seen on a go-live weekend.",
     ],
     steps: [
       {
@@ -214,12 +214,12 @@ const sections = [
       {
         title: "Close the legacy books",
         detail:
-          "Finish or cancel draft invoices and unposted supplier bills in the old tool — decide each one rather than importing ambiguity.",
+          "Finish or cancel draft invoices and unposted supplier bills in the old tool - decide each one rather than importing ambiguity.",
       },
       {
         title: "Verify hardware at every counter",
         detail:
-          "Thermal printer paper sizes, label printers and barcode scanners tested per branch — with a printed test receipt from the actual CoDesk tab.",
+          "Thermal printer paper sizes, label printers and barcode scanners tested per branch - with a printed test receipt from the actual CoDesk tab.",
       },
       {
         title: "Create branches, roles and users first",
@@ -229,7 +229,7 @@ const sections = [
       {
         title: "Dry-run the imports in the sandbox",
         detail:
-          "Everything through validation, with row counts checked against your source files — a successful import of 418 of 421 rows means three rows still need a decision.",
+          "Everything through validation, with row counts checked against your source files - a successful import of 418 of 421 rows means three rows still need a decision.",
       },
       {
         title: "Train on the migrated data, not sample data",
@@ -246,11 +246,11 @@ const sections = [
     faqs: [
       {
         q: "Stock doesn't match what we counted.",
-        a: "Compare against your source export first — if the import matched, the difference is in movements since cutover (a GRN or adjustment you forgot). Correct with a documented stock adjustment, never by re-running the opening import.",
+        a: "Compare against your source export first - if the import matched, the difference is in movements since cutover (a GRN or adjustment you forgot). Correct with a documented stock adjustment, never by re-running the opening import.",
       },
       {
         q: "A customer's balance looks wrong.",
-        a: "Check whether their opening balance imported against the right party — near-duplicate customer names are the usual cause. Merge duplicates (which keeps history) and adjust the balance with a journal entry, not an edit.",
+        a: "Check whether their opening balance imported against the right party - near-duplicate customer names are the usual cause. Merge duplicates (which keeps history) and adjust the balance with a journal entry, not an edit.",
       },
       {
         q: "Do we keep the old system?",
@@ -258,7 +258,7 @@ const sections = [
       },
       {
         q: "What if we spot an error after go-live?",
-        a: "Masters can be corrected in place; history is corrected with documents (returns, adjustments, journal reversals). Raise a ticket with the row and the expected value — import-time errors found in week one are fixable in bulk.",
+        a: "Masters can be corrected in place; history is corrected with documents (returns, adjustments, journal reversals). Raise a ticket with the row and the expected value - import-time errors found in week one are fixable in bulk.",
       },
     ],
   },
@@ -275,7 +275,7 @@ export default function MigrationPage() {
         eyebrow="Resources · Onboarding"
         title="Migration Guide"
         metaLabel="Zero-downtime cutover · Assisted CSV & legacy imports"
-        intro="Switch from Excel, Tally, QuickBooks or legacy desktop POS to CoDesk without losing your product catalog, stock batches or opening balances — templates, validation, opening balances and the cutover checklist in the order that actually works."
+        intro="Switch from Excel, Tally, QuickBooks or legacy desktop POS to CoDesk without losing your product catalog, stock batches or opening balances - templates, validation, opening balances and the cutover checklist in the order that actually works."
         heroActions={[
           {
             label: "Book assisted migration",

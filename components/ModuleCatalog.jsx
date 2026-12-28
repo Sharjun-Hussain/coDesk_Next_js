@@ -80,7 +80,7 @@ const ERP_SUITES = [
   },
   {
     id: "hrm",
-    color: "#7a4a00",
+    color: "#0a62c4",
     label: "HRM & Payroll",
     tagline: "Attendance, shifts, EPF/ETF & staff assets",
     items: [

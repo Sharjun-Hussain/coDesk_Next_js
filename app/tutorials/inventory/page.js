@@ -18,12 +18,12 @@ const sections = [
       "CoDesk keeps three layers of stock truth, and every inventory operation moves them together in one transaction:",
     ],
     list: [
-      "The aggregate — one total per branch + product (+ variant) holding the sellable quantity.",
-      "Batches — per-receipt lots with batch number, expiry, cost and selling prices. FIFO consumption reads these.",
-      "Serial/IMEI units — individual tracked devices with a status (available, sold, disposed) when a product has serial tracking on.",
+      "The aggregate - one total per branch + product (+ variant) holding the sellable quantity.",
+      "Batches - per-receipt lots with batch number, expiry, cost and selling prices. FIFO consumption reads these.",
+      "Serial/IMEI units - individual tracked devices with a status (available, sold, disposed) when a product has serial tracking on.",
     ],
     note:
-      "If the aggregate and the batches ever disagree, sales break in confusing ways. That's why adjustments, transfers and returns all update both layers together — never edit one by hand.",
+      "If the aggregate and the batches ever disagree, sales break in confusing ways. That's why adjustments, transfers and returns all update both layers together - never edit one by hand.",
   },
   {
     id: "permissions",
@@ -34,20 +34,20 @@ const sections = [
     table: {
       head: ["Action", "Right needed", "Plan gate"],
       rows: [
-        ["View stock list", "View stock", "—"],
-        ["Stock adjustment", "Adjust stock (or general stock edit)", "—"],
+        ["View stock list", "View stock", "-"],
+        ["Stock adjustment", "Adjust stock (or general stock edit)", "-"],
         ["List / create transfer", "View stock to read; transfer right (or stock edit) to create", "Transfers module"],
-        ["Edit batch metadata", "Adjust stock (or general stock edit)", "—"],
+        ["Edit batch metadata", "Adjust stock (or general stock edit)", "-"],
       ],
     },
     note:
-      "Transfers are gated by the transfers module on your plan — if the screen says the module is unavailable, transfers aren't enabled on your subscription. Adjustments don't need it. Branch access runs first: you can only touch stock at branches you're assigned to.",
+      "Transfers are gated by the transfers module on your plan - if the screen says the module is unavailable, transfers aren't enabled on your subscription. Adjustments don't need it. Branch access runs first: you can only touch stock at branches you're assigned to.",
   },
   {
     id: "adjust",
     title: "Step 1 · Stock adjustments (the cycle count)",
     body: [
-      "Sidebar → Inventory → Adjustments → New adjustment. An adjustment is the only sanctioned way to make a quantity differ from what documents say — shrinkage, damage, a physical count, a received-but-unrecorded item.",
+      "Sidebar → Inventory → Adjustments → New adjustment. An adjustment is the only sanctioned way to make a quantity differ from what documents say - shrinkage, damage, a physical count, a received-but-unrecorded item.",
     ],
     steps: [
       {
@@ -63,12 +63,12 @@ const sections = [
       {
         title: "Enter quantity and reason",
         detail:
-          "The reason is stored on the adjustment record and shows up in audit history — 'Cycle count variance, shelf B' beats a naked number three months later.",
+          "The reason is stored on the adjustment record and shows up in audit history - 'Cycle count variance, shelf B' beats a naked number three months later.",
       },
       {
         title: "Serial-tracked products: list the identifiers",
         detail:
-          "For IMEI/serial products you must list exactly the quantity you're adjusting. Set-to is rejected for these products — you can only add or remove named units.",
+          "For IMEI/serial products you must list exactly the quantity you're adjusting. Set-to is rejected for these products - you can only add or remove named units.",
       },
     ],
     note:
@@ -78,13 +78,13 @@ const sections = [
     id: "transfer",
     title: "Step 2 · Transfer stock between branches",
     body: [
-      "Sidebar → Inventory → Transfers → New transfer (requires the transfers module). A transfer deducts at the source, adds at the destination, and mirrors batches across branches — all in one go.",
+      "Sidebar → Inventory → Transfers → New transfer (requires the transfers module). A transfer deducts at the source, adds at the destination, and mirrors batches across branches - all in one go.",
     ],
     steps: [
       {
         title: "Choose from and to branches",
         detail:
-          "Both are required. The transfer completes immediately — there's no pending/receive hop, so make sure the destination branch is correct.",
+          "Both are required. The transfer completes immediately - there's no pending/receive hop, so make sure the destination branch is correct.",
       },
       {
         title: "Add lines",
@@ -109,16 +109,16 @@ const sections = [
     id: "batches",
     title: "Step 3 · Fix batch metadata",
     body: [
-      "Batch number typed wrong at GRN? Expiry extended by the supplier? The batch edit screen corrects metadata — batch number, expiry, prices, active flag — without touching quantity. Quantity only changes through documents.",
+      "Batch number typed wrong at GRN? Expiry extended by the supplier? The batch edit screen corrects metadata - batch number, expiry, prices, active flag - without touching quantity. Quantity only changes through documents.",
     ],
     note:
-      "The batch must belong to your organization, branch and product — foreign batches return 'not found' rather than silently editing someone else's data. Edit rights: adjust stock or stock edit.",
+      "The batch must belong to your organization, branch and product - foreign batches return 'not found' rather than silently editing someone else's data. Edit rights: adjust stock or stock edit.",
   },
   {
     id: "serials",
     title: "Serial & IMEI products",
     body: [
-      "Products with serial tracking behave differently everywhere — the rules are consistent so you can predict them:",
+      "Products with serial tracking behave differently everywhere - the rules are consistent so you can predict them:",
     ],
     table: {
       head: ["Operation", "Rule"],
@@ -150,26 +150,26 @@ const sections = [
       {
         tag: "Accounting",
         title: "Inventory valuation",
-        detail: "Batch costs roll into stock asset value and COGS — see the accounting tutorial.",
+        detail: "Batch costs roll into stock asset value and COGS - see the accounting tutorial.",
         href: "/tutorials/accounting",
       },
     ],
     faqs: [
       {
         q: "The transfers screen says the module isn't available.",
-        a: "Transfers are gated by the transfers module on your plan. Adjustments, batch edits and the stock list still work without it — contact support if you believe your plan should include transfers.",
+        a: "Transfers are gated by the transfers module on your plan. Adjustments, batch edits and the stock list still work without it - contact support if you believe your plan should include transfers.",
       },
       {
         q: "Can I adjust stock for a branch I don't have access to?",
-        a: "No — branch access runs before permissions on every inventory screen. Switch to the branch (or get access granted) first; you'll otherwise get a branch-access denial rather than a permission error.",
+        a: "No - branch access runs before permissions on every inventory screen. Switch to the branch (or get access granted) first; you'll otherwise get a branch-access denial rather than a permission error.",
       },
       {
         q: "Why does my total disagree with the sum of batches?",
-        a: "It shouldn't after any CoDesk operation — transfers, returns, GRNs and adjustments all move both layers together. If you see a mismatch, raise a support ticket with the product and branch; do not hand-edit.",
+        a: "It shouldn't after any CoDesk operation - transfers, returns, GRNs and adjustments all move both layers together. If you see a mismatch, raise a support ticket with the product and branch; do not hand-edit.",
       },
       {
         q: "Do I need transfer rights or is general stock edit enough?",
-        a: "Either works — routes accept the dedicated transfer right and the general stock-edit right as alternatives. Dedicated keys let you give transfer rights without full stock editing.",
+        a: "Either works - routes accept the dedicated transfer right and the general stock-edit right as alternatives. Dedicated keys let you give transfer rights without full stock editing.",
       },
     ],
   },
@@ -222,7 +222,7 @@ export default function InventoryTutorial() {
         contactBody={
           <>
             Our onboarding team reconciles aggregate, batch and serial layers
-            during setup — email <a href={`mailto:${SITE.salesEmail}`}>{SITE.salesEmail}</a>{" "}
+            during setup - email <a href={`mailto:${SITE.salesEmail}`}>{SITE.salesEmail}</a>{" "}
             or work through the <a href="/tutorials">tutorials</a> in order.
           </>
         }

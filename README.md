@@ -1,4 +1,4 @@
-# CoDesk — Marketing Site
+# CoDesk - Marketing Site
 
 Animated, SEO-friendly marketing site for **CoDesk**, the business operating system by Inzeedo. The site presents the real product:
 
@@ -19,10 +19,10 @@ Built with Next.js App Router, React, GSAP and Lenis. Styling is a hand-written 
 | UI | React 19.2.4 |
 | Animation | GSAP 3.15 + `@gsap/react`, Lenis smooth scroll |
 | Styling | Custom CSS in `styles/`, imported from `app/globals.css` |
-| Fonts | `@fontsource-variable` — Space Grotesk, Manrope, JetBrains Mono |
+| Fonts | `@fontsource-variable` - Space Grotesk, Manrope, JetBrains Mono |
 | QA | `playwright-core` driving installed Chrome |
 
-> This Next.js version has breaking changes. Read the bundled docs in `node_modules/next/dist/docs/` before changing framework-level code. Do **not** reintroduce `next/font/google` — it fails under Turbopack in this setup.
+> This Next.js version has breaking changes. Read the bundled docs in `node_modules/next/dist/docs/` before changing framework-level code. Do **not** reintroduce `next/font/google` - it fails under Turbopack in this setup.
 
 ---
 
@@ -101,12 +101,12 @@ public/              Logo symbol
 
 Almost everything lives in **`data/site.js`**:
 
-- `SITE` — domain, contact details, Play Store links, social links
-- `NAV` — primary navigation
-- `PAINS`, `SCENES`, `STEPS` — page content
-- `INTEGRATIONS` — marketplace/integration grid
-- `MOBILE_APPS` — CoDesk Sales and CoDesk DMS cards
-- `INDUSTRIES` — pharmacy, manufacturing, distribution, retail, e-commerce and wholesale panels
+- `SITE` - domain, contact details, Play Store links, social links
+- `NAV` - primary navigation
+- `PAINS`, `SCENES`, `STEPS` - page content
+- `INTEGRATIONS` - marketplace/integration grid
+- `MOBILE_APPS` - CoDesk Sales and CoDesk DMS cards
+- `INDUSTRIES` - pharmacy, manufacturing, distribution, retail, e-commerce and wholesale panels
 - `TESTIMONIALS`, `PLANS`, `FAQS`, `SAVINGS_DEFAULTS`
 
 Section copy that is tightly coupled to layout (headings, bento card visuals) lives in the relevant component.
@@ -136,7 +136,7 @@ playStore: {
 }
 ```
 
-If the listing IDs change, update them in `data/site.js` — the mobile section, JSON-LD and links follow automatically.
+If the listing IDs change, update them in `data/site.js` - the mobile section, JSON-LD and links follow automatically.
 
 ---
 
@@ -148,7 +148,7 @@ If the listing IDs change, update them in `data/site.js` — the mobile section,
 - A server route in `app/api/` that forwards to email/CRM
 - A form provider (HubSpot, Formspree, Resend, etc.)
 
-The demo form includes a honeypot field (`name="website"`) — keep server-side spam checks in place. Add rate limiting and a privacy-safe retention policy on the receiving end.
+The demo form includes a honeypot field (`name="website"`) - keep server-side spam checks in place. Add rate limiting and a privacy-safe retention policy on the receiving end.
 
 ---
 

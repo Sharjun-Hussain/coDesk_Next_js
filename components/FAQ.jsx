@@ -24,7 +24,7 @@ export default function FAQ() {
 
           <p className="section-copy" data-reveal>
             Still unsure? Talk to a real operator on our team. No script, no
-            pressure — just a straight answer about whether CoDesk fits.
+            pressure - just a straight answer about whether CoDesk fits.
           </p>
 
           <a

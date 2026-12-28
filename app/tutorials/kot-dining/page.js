@@ -22,7 +22,7 @@ const sections = [
         tag: "Business type",
         title: "Restaurant",
         detail:
-          "Settings → Business → Commercial Environment. Changing it to Restaurant takes effect immediately — no rebuild, no support ticket. An Organization Admin does this; cashier and floor accounts can't change it.",
+          "Settings → Business → Commercial Environment. Changing it to Restaurant takes effect immediately - no rebuild, no support ticket. An Organization Admin does this; cashier and floor accounts can't change it.",
       },
       {
         tag: "Screens",
@@ -46,12 +46,12 @@ const sections = [
       {
         title: "Create dining areas",
         detail:
-          "Indoor, Outdoor, Takeaway counter, Bar — areas group tables the way your floor actually works and how reports slice sales.",
+          "Indoor, Outdoor, Takeaway counter, Bar - areas group tables the way your floor actually works and how reports slice sales.",
       },
       {
         title: "Add tables to areas",
         detail:
-          "Table name/number and capacity per table. Table names appear on the POS table picker, KOTs and receipts — use what the staff says out loud ('Table 7', 'T7').",
+          "Table name/number and capacity per table. Table names appear on the POS table picker, KOTs and receipts - use what the staff says out loud ('Table 7', 'T7').",
       },
       {
         title: "Test the flow end to end",
@@ -60,7 +60,7 @@ const sections = [
       },
     ],
     note:
-      "Tables are referenced by every KOT and table sale — renaming later means old tickets show old names. Get the numbering scheme right at setup.",
+      "Tables are referenced by every KOT and table sale - renaming later means old tickets show old names. Get the numbering scheme right at setup.",
   },
   {
     id: "order",
@@ -72,12 +72,12 @@ const sections = [
       {
         title: "Select the table",
         detail:
-          "The table selection dialog shows areas and occupancy. Picking the table attaches the sale to it — everything ordered lands on that table's ticket.",
+          "The table selection dialog shows areas and occupancy. Picking the table attaches the sale to it - everything ordered lands on that table's ticket.",
       },
       {
         title: "Add dishes and modifiers",
         detail:
-          "Modifier groups attach to dishes: 'no onion', 'extra spicy', 'well done'. Modifiers ride on the KOT line so the kitchen sees them — this is why they're not just cart text.",
+          "Modifier groups attach to dishes: 'no onion', 'extra spicy', 'well done'. Modifiers ride on the KOT line so the kitchen sees them - this is why they're not just cart text.",
       },
       {
         title: "Send to kitchen",
@@ -87,34 +87,34 @@ const sections = [
       {
         title: "Add items to an open table",
         detail:
-          "Return to the same table any time — append more dishes and re-send. The ticket grows; the kitchen sees the delta.",
+          "Return to the same table any time - append more dishes and re-send. The ticket grows; the kitchen sees the delta.",
       },
     ],
     note:
-      "Sending a KOT does not take payment. The table sale stays open (paid on settle) — revenue posts when you settle, not when the kitchen starts cooking.",
+      "Sending a KOT does not take payment. The table sale stays open (paid on settle) - revenue posts when you settle, not when the kitchen starts cooking.",
   },
   {
     id: "kitchen",
     title: "Step 3 · The kitchen display (KDS)",
     body: [
-      "Sidebar → Kitchen. This is the board the kitchen works from — tickets in, statuses out. Two status tracks run in parallel:",
+      "Sidebar → Kitchen. This is the board the kitchen works from - tickets in, statuses out. Two status tracks run in parallel:",
     ],
     table: {
       head: ["Level", "Statuses", "Advanced by"],
       rows: [
         ["Whole ticket (KOT)", "sent_to_kitchen → preparing → ready → served", "Kitchen staff tapping the ticket (or auto when items promote)"],
-        ["Individual dish (item)", "pending → preparing → ready → served", "Per-item taps — the grill can be ready while the fryer still works"],
+        ["Individual dish (item)", "pending → preparing → ready → served", "Per-item taps - the grill can be ready while the fryer still works"],
       ],
     },
     list: [
       "Moving a ticket to 'preparing' promotes all its pending items to preparing in one tap.",
       "Marking the last pending item 'ready' automatically promotes the whole ticket to ready.",
-      "Status transitions are enforced in order — you can't jump pending → served; the board rejects it with the exact allowed move.",
+      "Status transitions are enforced in order - you can't jump pending → served; the board rejects it with the exact allowed move.",
       "Legacy retail sales without KOTs never appear on this board.",
       "Kitchen sound toggle: audible alert when new tickets land (volume adjustable on the screen).",
     ],
     note:
-      "The kitchen display is a screen, not a printer — physical KOT printing isn't part of this flow. If your kitchen works on paper, run a screen at the pass or ask support about printer options for your setup.",
+      "The kitchen display is a screen, not a printer - physical KOT printing isn't part of this flow. If your kitchen works on paper, run a screen at the pass or ask support about printer options for your setup.",
   },
   {
     id: "waiter",
@@ -123,7 +123,7 @@ const sections = [
       "The waiter screen (mobile-friendly) lets floor staff take orders at the table without hogging the main POS: pick table → add dishes with modifiers → send. The ticket lands on the kitchen display exactly as it would from the counter.",
     ],
     list: [
-      "Waiter orders and counter orders share the same tables, tickets and settlement — no reconciliation between two systems.",
+      "Waiter orders and counter orders share the same tables, tickets and settlement - no reconciliation between two systems.",
       "Bill splitting across the table's orders happens at settle time.",
       "The customer display screen shows the running order to the table if enabled in POS settings.",
     ],
@@ -141,16 +141,16 @@ const sections = [
       {
         title: "Settle the table",
         detail:
-          "From the dining view or the table's sale: take payment (cash/card/split — the usual tender methods), print the restaurant receipt. The sale leaves 'open table' state.",
+          "From the dining view or the table's sale: take payment (cash/card/split - the usual tender methods), print the restaurant receipt. The sale leaves 'open table' state.",
       },
       {
         title: "After settlement",
         detail:
-          "Stock deducted, revenue and COGS posted to accounting, the shift totals update — exactly like a counter sale. Table becomes free for the next guests.",
+          "Stock deducted, revenue and COGS posted to accounting, the shift totals update - exactly like a counter sale. Table becomes free for the next guests.",
       },
     ],
     note:
-      "Never delete an open table sale to 'free the table' — settle it (even zero-value with a remark if it's a no-charge order). Deleting breaks the kitchen ticket history and the stock movements already made.",
+      "Never delete an open table sale to 'free the table' - settle it (even zero-value with a remark if it's a no-charge order). Deleting breaks the kitchen ticket history and the stock movements already made.",
   },
   {
     id: "faqs",
@@ -158,23 +158,23 @@ const sections = [
     faqs: [
       {
         q: "I don't see Dining or Kitchen in my sidebar.",
-        a: "Your organization's business type isn't restaurant. An Organization Admin sets it under Settings → Business → Commercial Environment, and it takes effect immediately: the restaurant POS page, dining and kitchen screens appear. If that select is missing or disabled for you, you don't have the settings:business:update right — ask an administrator.",
+        a: "Your organization's business type isn't restaurant. An Organization Admin sets it under Settings → Business → Commercial Environment, and it takes effect immediately: the restaurant POS page, dining and kitchen screens appear. If that select is missing or disabled for you, you don't have the settings:business:update right - ask an administrator.",
       },
       {
         q: "Can a ticket go backwards (ready → preparing)?",
-        a: "No — statuses only move forward through the defined transitions. If a dish is actually remade, that's a new item on the ticket, not a status rollback.",
+        a: "No - statuses only move forward through the defined transitions. If a dish is actually remade, that's a new item on the ticket, not a status rollback.",
       },
       {
         q: "Two tables, one ticket?",
-        a: "Not supported — one table sale per table. Split groups into separate table selections; settle each.",
+        a: "Not supported - one table sale per table. Split groups into separate table selections; settle each.",
       },
       {
         q: "Where do modifiers come from?",
-        a: "Modifier groups are configured in the modifiers screen and attached to dishes. They print on the KOT line and the receipt — see the sales & POS settings tutorial.",
+        a: "Modifier groups are configured in the modifiers screen and attached to dishes. They print on the KOT line and the receipt - see the sales & POS settings tutorial.",
       },
       {
         q: "Do KOT statuses affect stock?",
-        a: "Only when items are actually deducted — sending to kitchen records intent; stock and accounting finalize at settlement. Check the sale's status if numbers look early.",
+        a: "Only when items are actually deducted - sending to kitchen records intent; stock and accounting finalize at settlement. Check the sale's status if numbers look early.",
       },
     ],
   },
@@ -191,7 +191,7 @@ const sections = [
       {
         tag: "Tutorial 03",
         title: "Sell at the POS",
-        detail: "Shifts, payments and returns — shared with the counter.",
+        detail: "Shifts, payments and returns - shared with the counter.",
         href: "/tutorials/sales-pos",
       },
       {
@@ -227,7 +227,7 @@ export default function KotDiningTutorial() {
         contactBody={
           <>
             We set up dining areas, KOT flow and restaurant receipts during
-            onboarding — email{" "}
+            onboarding - email{" "}
             <a href={`mailto:${SITE.salesEmail}`}>{SITE.salesEmail}</a>.
           </>
         }

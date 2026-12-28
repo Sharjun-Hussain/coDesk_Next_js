@@ -14,7 +14,7 @@ const sections = [
     id: "reports",
     title: "The five reports",
     body: [
-      "Accounting → Reports. All five read from the same double-entry journal, filtered by date range — so if they disagree with each other, something is genuinely wrong and the parity check (below) finds it.",
+      "Accounting → Reports. All five read from the same double-entry journal, filtered by date range - so if they disagree with each other, something is genuinely wrong and the parity check (below) finds it.",
     ],
     table: {
       head: ["Report", "Answers", "Use it for"],
@@ -27,8 +27,8 @@ const sections = [
       ],
     },
     list: [
-      "Date presets follow your fiscal calendar — current quarter, previous quarter, year-to-date, previous year all derive from the fiscal year end you set (31 Mar default).",
-      "The dashboard's summary (cash position, AR/AP totals) uses the same data — it's the reports at a glance.",
+      "Date presets follow your fiscal calendar - current quarter, previous quarter, year-to-date, previous year all derive from the fiscal year end you set (31 Mar default).",
+      "The dashboard's summary (cash position, AR/AP totals) uses the same data - it's the reports at a glance.",
       "Reports are read-only by design: fix numbers with journals and reversals, never by editing a report.",
     ],
   },
@@ -36,7 +36,7 @@ const sections = [
     id: "map",
     title: "The auto-posting map",
     body: [
-      "You rarely post by hand — the system does it when business events happen. This is the map: which event books which lines.",
+      "You rarely post by hand - the system does it when business events happen. This is the map: which event books which lines.",
     ],
     table: {
       head: ["Business event", "Debit", "Credit"],
@@ -54,21 +54,21 @@ const sections = [
         ["Manual journal (accruals, corrections)", "Whatever you wrote", "Whatever you wrote (must balance)"],
       ],
     },
-    note: "Account roles (AR, AP, cash, bank, VAT, inventory, retained earnings) come from your finance settings — if a line lands in the wrong account, fix the role mapping in Chart of accounts & settings, not the individual entry.",
+    note: "Account roles (AR, AP, cash, bank, VAT, inventory, retained earnings) come from your finance settings - if a line lands in the wrong account, fix the role mapping in Chart of accounts & settings, not the individual entry.",
   },
   {
     id: "idempotency",
     title: "Why the same event never posts twice",
     body: [
-      "Every automatic posting carries its source — the exact document that caused it. Before writing, the ledger checks whether that source has already posted:",
+      "Every automatic posting carries its source - the exact document that caused it. Before writing, the ledger checks whether that source has already posted:",
     ],
     list: [
       "One source document → one journal entry. A retried GRN, a double-tapped settlement or a sync replay can't duplicate the entry.",
-      "Reversals are written as their own records (marked as reversals of the original) — never by editing or deleting the first entry.",
-      "Manual journals you write yourself are the exception: they're their own source, so entering the same correction twice is on you — give corrections distinctive descriptions.",
+      "Reversals are written as their own records (marked as reversals of the original) - never by editing or deleting the first entry.",
+      "Manual journals you write yourself are the exception: they're their own source, so entering the same correction twice is on you - give corrections distinctive descriptions.",
       "This is also why offline POS sync is safe: a sale that posts during offline mode posts exactly once when it syncs.",
     ],
-    note: "If you ever suspect a duplicate, run the parity check before hand-editing anything — it will show you the account and the difference.",
+    note: "If you ever suspect a duplicate, run the parity check before hand-editing anything - it will show you the account and the difference.",
   },
   {
     id: "parity",
@@ -79,7 +79,7 @@ const sections = [
     steps: [
       {
         title: "Run it after any bulk import",
-        detail: "Migration days, mass corrections, restoring a backup — parity is the fastest proof that both histories still agree.",
+        detail: "Migration days, mass corrections, restoring a backup - parity is the fastest proof that both histories still agree.",
       },
       {
         title: "Read the mismatch list",
@@ -101,7 +101,7 @@ const sections = [
       },
       {
         title: "Check AR/AP aging",
-        detail: "Payments, bills & aging — anything in Over 90 gets chased this week, not next.",
+        detail: "Payments, bills & aging - anything in Over 90 gets chased this week, not next.",
       },
       {
         title: "Run trial balance and P&L",
@@ -116,7 +116,7 @@ const sections = [
         detail: "Accounting → Settings → lock. Late entries are now rejected instead of silently changing closed numbers.",
       },
     ],
-    note: "Close the fiscal year only after every period in it is locked and the year's reports are signed off — profit then rolls to retained earnings and the year is read-only.",
+    note: "Close the fiscal year only after every period in it is locked and the year's reports are signed off - profit then rolls to retained earnings and the year is read-only.",
   },
   {
     id: "faqs",
@@ -124,15 +124,15 @@ const sections = [
     faqs: [
       {
         q: "Trial balance balances but P&L looks wrong.",
-        a: "Trial balance only proves debits = credits, not that things are in the right accounts. Open the account ledgers for the suspicious lines — the auto-posting map above tells you where each event should have landed.",
+        a: "Trial balance only proves debits = credits, not that things are in the right accounts. Open the account ledgers for the suspicious lines - the auto-posting map above tells you where each event should have landed.",
       },
       {
         q: "A report shows a number I can't explain.",
-        a: "Drill into the account ledger for the line — every figure lists its source documents underneath. The explanation is always one click away.",
+        a: "Drill into the account ledger for the line - every figure lists its source documents underneath. The explanation is always one click away.",
       },
       {
         q: "Can two people post the same event?",
-        a: "Not through the system's automatic postings — the source guard blocks it. Manual journals are the open door; use distinctive descriptions and require remarks (a finance setting) to keep them auditable.",
+        a: "Not through the system's automatic postings - the source guard blocks it. Manual journals are the open door; use distinctive descriptions and require remarks (a finance setting) to keep them auditable.",
       },
       {
         q: "Which permissions?",
@@ -140,7 +140,7 @@ const sections = [
       },
       {
         q: "Where do payroll costs show up?",
-        a: "Expense lines land in the P&L when you export a journal from a payroll run — see the HRM & payroll tutorial for the export step.",
+        a: "Expense lines land in the P&L when you export a journal from a payroll run - see the HRM & payroll tutorial for the export step.",
       },
     ],
   },
@@ -169,7 +169,7 @@ const sections = [
       {
         tag: "Onboarding",
         title: "Migration guide",
-        detail: "Opening balances — the other reason to run parity.",
+        detail: "Opening balances - the other reason to run parity.",
         href: "/migration",
       },
     ],
@@ -193,7 +193,7 @@ export default function FinancialReportsTutorial() {
       contactTitle="Want a month-end close run with you?"
       contactBody={
         <>
-          Our onboarding team walks through a first close live — email{" "}
+          Our onboarding team walks through a first close live - email{" "}
           <a href={`mailto:${SITE.salesEmail}`}>{SITE.salesEmail}</a>.
         </>
       }

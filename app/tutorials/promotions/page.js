@@ -14,26 +14,26 @@ const sections = [
     id: "model",
     title: "Three separate levers",
     body: [
-      "CoDesk keeps three things apart on purpose — mixing them up is the classic promo misconfiguration:",
+      "CoDesk keeps three things apart on purpose - mixing them up is the classic promo misconfiguration:",
     ],
     table: {
       head: ["Lever", "Trigger", "Who controls it"],
       rows: [
         ["Promotion", "Applies automatically when its conditions match a cart", "Marketing, once per campaign"],
-        ["Coupon", "A code the customer (or cashier) types — gates a promotion", "Marketing, per campaign"],
-        ["Loyalty points", "Earns on sales, spends as value — a program, not a campaign", "Always on (once enabled), no campaign"],
+        ["Coupon", "A code the customer (or cashier) types - gates a promotion", "Marketing, per campaign"],
+        ["Loyalty points", "Earns on sales, spends as value - a program, not a campaign", "Always on (once enabled), no campaign"],
       ],
     },
     list: [
       "Promotions live at Sidebar → Promotions.",
-      "Loyalty is an organization switch — enable it once and every customer starts earning.",
+      "Loyalty is an organization switch - enable it once and every customer starts earning.",
       "Both respect permissions: promotion:view/create/edit/delete; loyalty roles appear only when the program is enabled.",
     ],
   },
   {
     id: "types",
     title: "The seven promotion types",
-    body: ["Every promotion is one of seven types — pick by what the offer actually is:"],
+    body: ["Every promotion is one of seven types - pick by what the offer actually is:"],
     table: {
       head: ["Type", "The offer", "Example"],
       rows: [
@@ -46,7 +46,7 @@ const sections = [
         ["tiered", "Discount that grows with the cart", "5% over 10k, 10% over 25k"],
       ],
     },
-    note: "Every type validates its own parameters at save — an invalid buy_x_get_y (missing quantities) is rejected with the exact rule named, not silently ignored at the till.",
+    note: "Every type validates its own parameters at save - an invalid buy_x_get_y (missing quantities) is rejected with the exact rule named, not silently ignored at the till.",
   },
   {
     id: "targeting",
@@ -61,9 +61,9 @@ const sections = [
       ],
     },
     list: [
-      "Channels matter: a promo for the online store shouldn't bleed into counter sales — set the channel.",
+      "Channels matter: a promo for the online store shouldn't bleed into counter sales - set the channel.",
       "Customer scope limits to a segment (members, wholesalers) instead of everyone.",
-      "Overlapping promotions resolve by the engine's matching order — keep live campaigns non-overlapping unless you've checked the report after go-live.",
+      "Overlapping promotions resolve by the engine's matching order - keep live campaigns non-overlapping unless you've checked the report after go-live.",
     ],
   },
   {
@@ -76,7 +76,7 @@ const sections = [
       {
         title: "Create the code",
         detail:
-          "Codes are stored uppercase and matched exactly — what you type is what customers must type (minus case). Avoid look-alike characters in shared codes.",
+          "Codes are stored uppercase and matched exactly - what you type is what customers must type (minus case). Avoid look-alike characters in shared codes.",
       },
       {
         title: "Set the guards",
@@ -86,10 +86,10 @@ const sections = [
       {
         title: "Watch the count",
         detail:
-          "Every redemption bumps used_count and writes an audit record — the promotion's report shows redemptions, discount given and where it applied.",
+          "Every redemption bumps used_count and writes an audit record - the promotion's report shows redemptions, discount given and where it applied.",
       },
     ],
-    note: "An exhausted or expired coupon fails cleanly at checkout — the cart simply loses that discount. Cashiers should never force a number around it.",
+    note: "An exhausted or expired coupon fails cleanly at checkout - the cart simply loses that discount. Cashiers should never force a number around it.",
   },
   {
     id: "loyalty",
@@ -101,14 +101,14 @@ const sections = [
       head: ["Concept", "How it works"],
       rows: [
         ["Earning", "Points accrue per qualifying sale onto the customer's balance"],
-        ["VIP threshold", "1,000+ points marks a VIP customer — visible in customer lists and reports"],
+        ["VIP threshold", "1,000+ points marks a VIP customer - visible in customer lists and reports"],
         ["Spending", "Points redeemed against a sale reduce what the customer pays"],
-        ["Returns", "A return restores the points that sale earned — the program stays honest"],
+        ["Returns", "A return restores the points that sale earned - the program stays honest"],
         ["Reporting", "Reports → Customer → Loyalty: balances ranked, active members, totals"],
       ],
     },
     list: [
-      "Attach a customer at the till — anonymous sales can't earn points.",
+      "Attach a customer at the till - anonymous sales can't earn points.",
       "Loyalty roles and features stay hidden while the program is off, so nothing confuses staff before you launch.",
       "Returns deduct and restore automatically; you never hand-adjust balances.",
     ],
@@ -118,7 +118,7 @@ const sections = [
     title: "Common questions",
     faqs: [
       {
-        q: "Two promotions matched — which applied?",
+        q: "Two promotions matched - which applied?",
         a: "Keep live promotions from overlapping targets or periods. After launching a new one, run the promotion's report on a test cart to confirm what actually applied before the crowd arrives.",
       },
       {
@@ -127,11 +127,11 @@ const sections = [
       },
       {
         q: "Can a promotion apply to only one line of the cart?",
-        a: "Yes — scope it to specific products/variants/categories; only matching lines discount.",
+        a: "Yes - scope it to specific products/variants/categories; only matching lines discount.",
       },
       {
         q: "Should I enable loyalty for a low-margin shop?",
-        a: "Loyalty is value you give back on future sales — model the earn rate against your margins first. It's a program you commit to, not a switch you flip casually.",
+        a: "Loyalty is value you give back on future sales - model the earn rate against your margins first. It's a program you commit to, not a switch you flip casually.",
       },
       {
         q: "Who can create promotions?",
@@ -179,7 +179,7 @@ export default function PromotionsTutorial() {
       eyebrow="Tutorials · B5 · Sales & POS"
       title="Promotions, coupons & loyalty"
       metaLabel="Seven promo types · Coupons with guards · Points that return honestly"
-      intro="Discount with intent: the seven promotion types (percent, amount, fixed pack, buy-X-get-Y, bundle, price override, tiered), targeting by scope/schedule/channel, coupons with usage and per-customer limits, and the loyalty program — earn, VIP at 1,000 points, redeem, and automatic restoration on returns."
+      intro="Discount with intent: the seven promotion types (percent, amount, fixed pack, buy-X-get-Y, bundle, price override, tiered), targeting by scope/schedule/channel, coupons with usage and per-customer limits, and the loyalty program - earn, VIP at 1,000 points, redeem, and automatic restoration on returns."
       heroActions={[
         { label: "All tutorials", href: "/tutorials", primary: true },
         { label: "Next: B2B sales lineage", href: "/tutorials/b2b-sales" },
@@ -188,7 +188,7 @@ export default function PromotionsTutorial() {
       contactTitle="Planning a launch campaign?"
       contactBody={
         <>
-          We configure promotions, coupons and loyalty during onboarding —
+          We configure promotions, coupons and loyalty during onboarding -
           email <a href={`mailto:${SITE.salesEmail}`}>{SITE.salesEmail}</a>.
         </>
       }

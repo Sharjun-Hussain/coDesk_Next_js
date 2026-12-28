@@ -1,9 +1,9 @@
 /**
- * CoDesk marketing site — single source of content.
+ * CoDesk marketing site - single source of content.
  *
  * Product truth: CoDesk has four core modules (Sales, CRM, HRM, Accounting),
  * an Apps Marketplace (Shopify, WooCommerce, Daraz, custom e-commerce and
- * more), and two mobile apps — CoDesk Sales and CoDesk DMS.
+ * more), and two mobile apps - CoDesk Sales and CoDesk DMS.
  *
  * Only add metrics and testimonials here that are real and approved by the
  * customer. The testimonials section stays hidden while the list is empty.
@@ -35,7 +35,7 @@ export const SITE = {
 };
 
 /**
- * Core module pages — shown in the header "Core" dropdown, the footer
+ * Core module pages - shown in the header "Core" dropdown, the footer
  * Product column and linked from the product pages themselves.
  */
 export const CORE_MENU = [
@@ -64,7 +64,7 @@ export const CORE_MENU = [
     id: "hrm",
     label: "HRM",
     href: "/core/hrm",
-    color: "#7a4a00",
+    color: "#0a62c4",
     blurb: "Attendance, shifts & EPF/ETF payroll",
   },
 ];
@@ -142,7 +142,7 @@ export const STEPS = [
   {
     number: "02",
     title: "Configure your operation",
-    body: "Set locations, taxes, roles, receipts and sales channels — Shopify, WooCommerce, Daraz or your own storefront. A specialist tailors the workspace to how you actually work.",
+    body: "Set locations, taxes, roles, receipts and sales channels - Shopify, WooCommerce, Daraz or your own storefront. A specialist tailors the workspace to how you actually work.",
     meta: "20 minutes",
   },
   {
@@ -265,7 +265,7 @@ export const INDUSTRIES = [
     tag: "Offline POS, stock & margin",
     icon: "retail",
     number: "04",
-    headline: "Sell at counter speed — even when the internet drops.",
+    headline: "Sell at counter speed - even when the internet drops.",
     body: "Offline-first POS, barcode billing, multi-branch stock and daily margin reports keep queues moving and shelves replenished across every outlet.",
     points: [
       "Offline-first POS & barcode billing",
@@ -394,12 +394,12 @@ export const PLANS = [
 export const PLAN_ADDONS = [
   {
     name: "Additional branch",
-    price: "Rs 2,000 – 2,500 / mo",
+    price: "Rs 2,000 - 2,500 / mo",
     detail: "Separate POS counter, warehouse stock & branch P&L",
   },
   {
     name: "Additional team member",
-    price: "Rs 650 – 800 / mo",
+    price: "Rs 650 - 800 / mo",
     detail: "Full role-based access with unlimited transactions",
   },
   {
@@ -425,7 +425,7 @@ export const FAQS = [
   },
   {
     q: "Does the POS work when the internet goes down?",
-    a: "Yes. The CoDesk POS is offline-first. Sales, receipts and stock movements keep working locally, then sync automatically the moment the connection returns — with conflict handling so nothing is double-counted.",
+    a: "Yes. The CoDesk POS is offline-first. Sales, receipts and stock movements keep working locally, then sync automatically the moment the connection returns - with conflict handling so nothing is double-counted.",
   },
   {
     q: "Is my data secure and backed up?",
@@ -441,15 +441,15 @@ export const FAQS = [
   },
   {
     q: "Do you support distribution and manufacturing?",
-    a: "Yes. CoDesk DMS is built for distributors and manufacturing businesses — route sales, shop orders, credit ledgers, invoices and deliveries. It connects to the same sales, CRM and accounting data in CoDesk, so the office and the field see the same numbers.",
+    a: "Yes. CoDesk DMS is built for distributors and manufacturing businesses - route sales, shop orders, credit ledgers, invoices and deliveries. It connects to the same sales, CRM and accounting data in CoDesk, so the office and the field see the same numbers.",
   },
   {
     q: "Does CoDesk support Sri Lankan VAT, EPF/ETF payroll and local compliance?",
-    a: "Yes. CoDesk is built in Colombo for Sri Lankan SMEs and regional businesses—supporting LKR and multi-currency billing, tax-ready VAT invoicing and accounting reports, plus HRM payroll inputs ready for EPF, ETF and APIT workflows alongside multi-branch POS and inventory.",
+    a: "Yes. CoDesk is built in Colombo for Sri Lankan SMEs and regional businesses - supporting LKR and multi-currency billing, tax-ready VAT invoicing and accounting reports, plus HRM payroll inputs ready for EPF, ETF and APIT workflows alongside multi-branch POS and inventory.",
   },
   {
     q: "What happens after the 14-day trial?",
-    a: "You choose a plan or walk away — no card is required to start and there is no automatic charge. If you need more time, talk to our Colombo support team and we will extend your trial while you evaluate CoDesk.",
+    a: "You choose a plan or walk away - no card is required to start and there is no automatic charge. If you need more time, talk to our Colombo support team and we will extend your trial while you evaluate CoDesk.",
   },
 ];
 
@@ -517,7 +517,7 @@ export const FULL_FAQS = [
   {
     category: "CRM, SMS & E-Commerce",
     q: "Which e-commerce stores and marketplaces can I sync with CoDesk?",
-    a: "CoDesk Apps Marketplace connects Shopify, WooCommerce, Daraz and custom storefronts with 2-way sync—so products, prices, branch stock and online orders land in the same order book.",
+    a: "CoDesk Apps Marketplace connects Shopify, WooCommerce, Daraz and custom storefronts with 2-way sync - so products, prices, branch stock and online orders land in the same order book.",
   },
   {
     category: "CRM, SMS & E-Commerce",
@@ -537,7 +537,7 @@ export const FULL_FAQS = [
   {
     category: "Mobile Apps & DMS",
     q: "What is the difference between CoDesk Sales and CoDesk DMS?",
-    a: "CoDesk Sales is built for retail and field reps to ring up counter or mobile orders and check branch stock. CoDesk DMS is built for distributors and van sales—covering pre-loaded routes, shop orders, credit limits and proof of delivery.",
+    a: "CoDesk Sales is built for retail and field reps to ring up counter or mobile orders and check branch stock. CoDesk DMS is built for distributors and van sales - covering pre-loaded routes, shop orders, credit limits and proof of delivery.",
   },
   {
     category: "Mobile Apps & DMS",
@@ -572,7 +572,7 @@ export const FULL_FAQS = [
   {
     category: "Pricing & Onboarding",
     q: "How can accountants, POS dealers or IT agencies join the Partner Program?",
-    a: "Visit our Partner Program page (/partners) to apply as a Referral Partner (20% recurring commission) or Reseller & Implementation Partner (25%–30% wholesale margin).",
+    a: "Visit our Partner Program page (/partners) to apply as a Referral Partner (20% recurring commission) or Reseller & Implementation Partner (25%-30% wholesale margin).",
   },
 ];
 

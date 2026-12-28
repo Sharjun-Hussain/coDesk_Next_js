@@ -15,15 +15,15 @@ const sections = [
     id: "concept",
     title: "What the chart is for",
     body: [
-      "The chart of accounts is the skeleton every automatic posting hangs on. When a POS sale books revenue, a GRN books stock and payable, or a payment clears a bill, CoDesk picks the accounts from this chart. If the chart is missing accounts, entries fail or land in the wrong place — so this is the first thing to get right, before your first live transaction.",
+      "The chart of accounts is the skeleton every automatic posting hangs on. When a POS sale books revenue, a GRN books stock and payable, or a payment clears a bill, CoDesk picks the accounts from this chart. If the chart is missing accounts, entries fail or land in the wrong place - so this is the first thing to get right, before your first live transaction.",
     ],
     list: [
       "Accounts are per-organization: each org seeds and manages its own chart.",
       "Only active accounts appear on journal lines.",
-      "You don't post most entries yourself — the system does, using the roles below.",
+      "You don't post most entries yourself - the system does, using the roles below.",
       "Manual journals (accruals, corrections, opening balances) are the exception.",
     ],
-    note: "Permission: reading the chart needs any finance/account view right; changing it needs account:manage or finance:manage. Your accountant can hold these without getting sales or purchase rights — that's deliberate.",
+    note: "Permission: reading the chart needs any finance/account view right; changing it needs account:manage or finance:manage. Your accountant can hold these without getting sales or purchase rights - that's deliberate.",
   },
   {
     id: "enable",
@@ -47,7 +47,7 @@ const sections = [
       ],
     },
     list: [
-      "The toggle is a master switch — flip it on before doing anything else in this tutorial.",
+      "The toggle is a master switch - flip it on before doing anything else in this tutorial.",
       "If Accounting is missing from your sidebar: check entitlement first, toggle second, permissions third.",
       "Turning it off later hides the screens; it does not delete posted history.",
     ],
@@ -56,29 +56,29 @@ const sections = [
     id: "ensure",
     title: "Step 1 · Seed the standard chart",
     body: [
-      "Accounting → Chart of accounts → Ensure chart. This creates the standard asset, liability, equity, revenue and expense accounts if they don't exist yet. It's safe to run more than once — already-created accounts are skipped, never duplicated.",
+      "Accounting → Chart of accounts → Ensure chart. This creates the standard asset, liability, equity, revenue and expense accounts if they don't exist yet. It's safe to run more than once - already-created accounts are skipped, never duplicated.",
     ],
     steps: [
       {
         title: "Run Ensure chart on a fresh org",
-        detail: "One click. If your organization has never posted, do this first — every other step depends on the accounts existing.",
+        detail: "One click. If your organization has never posted, do this first - every other step depends on the accounts existing.",
       },
       {
         title: "Review what was created",
-        detail: "Browse the list: asset, liability, equity, revenue and expense classes, each with its normal-balance side. Deactivate anything your business genuinely doesn't use — don't delete.",
+        detail: "Browse the list: asset, liability, equity, revenue and expense classes, each with its normal-balance side. Deactivate anything your business genuinely doesn't use - don't delete.",
       },
       {
         title: "Add org-specific accounts",
         detail: "New account for anything extra: a specific bank account, a prepaid expense, a grant income account. Each carries a code, name, type and active flag.",
       },
     ],
-    note: "Run Ensure chart before importing opening balances — an opening journal against a chart that doesn't exist yet is the classic first-day failure.",
+    note: "Run Ensure chart before importing opening balances - an opening journal against a chart that doesn't exist yet is the classic first-day failure.",
   },
   {
     id: "roles",
     title: "Step 2 · Account roles (the seven that matter)",
     body: [
-      "Under Accounting → Settings you map seven roles. These are the accounts automatic postings reach for — leave one blank and the corresponding event can't book:",
+      "Under Accounting → Settings you map seven roles. These are the accounts automatic postings reach for - leave one blank and the corresponding event can't book:",
     ],
     table: {
       head: ["Role", "Used when…", "Typical account"],
@@ -93,7 +93,7 @@ const sections = [
       ],
     },
     list: [
-      "Pick these once, early — they're stored as finance settings for the organization.",
+      "Pick these once, early - they're stored as finance settings for the organization.",
       "A sale paid by card uses the Cash/Bank role; a sale on account uses AR until a payment allocates against it.",
       "If a report looks wrong (e.g. VAT not showing), check the role mapping before suspecting the transaction.",
     ],
@@ -102,7 +102,7 @@ const sections = [
     id: "fiscal",
     title: "Step 3 · Fiscal year end & quarters",
     body: [
-      "Accounting → Settings → Fiscal. Pick your year end from the four presets — this drives every period, quarter and report date in the system:",
+      "Accounting → Settings → Fiscal. Pick your year end from the four presets - this drives every period, quarter and report date in the system:",
     ],
     table: {
       head: ["Preset", "Fiscal year runs", "Common for"],
@@ -114,12 +114,12 @@ const sections = [
       ],
     },
     list: [
-      "Changing the preset regenerates the quarter schedule automatically — Q1..Q4 boundaries follow your year end, not the calendar.",
+      "Changing the preset regenerates the quarter schedule automatically - Q1..Q4 boundaries follow your year end, not the calendar.",
       "Report date presets (current quarter, previous quarter, year-to-date, previous year) all derive from this setting.",
       "The dashboard's default date range uses the same fiscal calendar (e.g. 31 Mar year end → dashboard ends 31 March).",
       "Set the active fiscal year label (e.g. 'FY 2026 - 2027') so reports and documents name the right period.",
     ],
-    note: "Set the year end BEFORE posting anything. Changing it after entries exist re-cuts period boundaries around live data — fixable, but messy and easy to misread.",
+    note: "Set the year end BEFORE posting anything. Changing it after entries exist re-cuts period boundaries around live data - fixable, but messy and easy to misread.",
   },
   {
     id: "periods",
@@ -142,14 +142,14 @@ const sections = [
       },
       {
         title: "Use strict lock when you need a hard cut",
-        detail: "The strict-lock setting in finance settings makes the lock absolute — no backdoor postings into closed periods. Recommended on for anyone reporting externally.",
+        detail: "The strict-lock setting in finance settings makes the lock absolute - no backdoor postings into closed periods. Recommended on for anyone reporting externally.",
       },
       {
         title: "Close the fiscal year last",
         detail: "Once every period in the year is locked and reports are signed off, close the fiscal year. Profit moves to retained earnings and the year becomes read-only.",
       },
     ],
-    note: "Unlock is always available for genuine corrections — the lock exists to make you do it deliberately, not to make it impossible. Journal reversal (not deletion) is the correct way to fix a posted entry.",
+    note: "Unlock is always available for genuine corrections - the lock exists to make you do it deliberately, not to make it impossible. Journal reversal (not deletion) is the correct way to fix a posted entry.",
   },
   {
     id: "vouchers",
@@ -158,9 +158,9 @@ const sections = [
       "Also under Settings → finance: the journal voucher prefix (default JV-), auto-numbering, the double-entry enforcement toggle and the optional 'remarks required' rule.",
     ],
     list: [
-      "Auto-numbering on: journals get sequential, gap-free numbers — turn off only if an external system dictates your numbering.",
+      "Auto-numbering on: journals get sequential, gap-free numbers - turn off only if an external system dictates your numbering.",
       "Enforce double-entry on: entries that don't balance are rejected at save. Keep this on; there is almost no legitimate reason off.",
-      "Require remarks: makes a description mandatory on every journal — good discipline for teams where several people post.",
+      "Require remarks: makes a description mandatory on every journal - good discipline for teams where several people post.",
     ],
   },
   {
@@ -169,11 +169,11 @@ const sections = [
     faqs: [
       {
         q: "Ensure chart said nothing changed.",
-        a: "That means the standard accounts already exist — it's idempotent by design. Nothing was duplicated; check the list for what's already there.",
+        a: "That means the standard accounts already exist - it's idempotent by design. Nothing was duplicated; check the list for what's already there.",
       },
       {
         q: "Which accounts should I map to Cash vs Bank?",
-        a: "Cash for physical till money and cash tenders; Bank for card settlements, transfers and bank-originated payments. If you only ever settle to one account, mapping both there is acceptable — split them once you reconcile separately.",
+        a: "Cash for physical till money and cash tenders; Bank for card settlements, transfers and bank-originated payments. If you only ever settle to one account, mapping both there is acceptable - split them once you reconcile separately.",
       },
       {
         q: "Can I change the fiscal year end later?",
@@ -238,7 +238,7 @@ export default function ChartOfAccountsTutorial() {
         contactBody={
           <>
             We map legacy account codes onto the CoDesk chart during
-            onboarding — email <a href={`mailto:${SITE.salesEmail}`}>{SITE.salesEmail}</a>{" "}
+            onboarding - email <a href={`mailto:${SITE.salesEmail}`}>{SITE.salesEmail}</a>{" "}
             or see the <a href="/migration">migration guide</a>.
           </>
         }

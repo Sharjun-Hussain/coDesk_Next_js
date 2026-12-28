@@ -19,15 +19,15 @@ const sections = [
     table: {
       head: ["Place", "Uses the barcode for"],
       rows: [
-        ["Label printing", "The sticker you put on the shelf/pack — printed from the label designer"],
+        ["Label printing", "The sticker you put on the shelf/pack - printed from the label designer"],
         ["POS lookup", "Scan → instant product line, no search box, no typing"],
         ["Stock & receiving", "Matching deliveries and counts to the right variant"],
       ],
     },
     list: [
-      "Barcodes live on the variant, not the product — a 3-pack and a single pack scan separately.",
+      "Barcodes live on the variant, not the product - a 3-pack and a single pack scan separately.",
       "Uniqueness matters within your organization: two variants with the same barcode scan as whichever the POS finds first.",
-      "No barcode yet? The label designer can generate one as part of printing — but decide your scheme first (EAN-13 supplier codes vs your own SKU-style codes).",
+      "No barcode yet? The label designer can generate one as part of printing - but decide your scheme first (EAN-13 supplier codes vs your own SKU-style codes).",
     ],
     note: "Decide the scheme before printing 5,000 labels. Re-printing labels is cheap; fixing a duplicated barcode across a shelf is not.",
   },
@@ -39,28 +39,28 @@ const sections = [
       {
         title: "Set the label size",
         detail:
-          "Width and height in millimetres (50×30 is a common default) plus labels per row — matched to the label sheet or roll in your printer.",
+          "Width and height in millimetres (50×30 is a common default) plus labels per row - matched to the label sheet or roll in your printer.",
       },
       {
         title: "Pick the fields",
         detail:
-          "Sri Lanka-standard label fields are on by default: name, price, barcode, variant info. Toggle what your shelf actually needs — a grocery label and an electronics label aren't the same.",
+          "Sri Lanka-standard label fields are on by default: name, price, barcode, variant info. Toggle what your shelf actually needs - a grocery label and an electronics label aren't the same.",
       },
       {
         title: "Select products and variants",
         detail:
-          "Pick across products (selections from other screens carry over — select on the product list, print here). Every variant prints its own barcode.",
+          "Pick across products (selections from other screens carry over - select on the product list, print here). Every variant prints its own barcode.",
       },
       {
         title: "Print, and watch the printed history",
         detail:
-          "Printed labels are marked (stored in your browser) with a count — 'already printed' badges stop double-printing and let you spot what's still missing.",
+          "Printed labels are marked (stored in your browser) with a count - 'already printed' badges stop double-printing and let you spot what's still missing.",
       },
     ],
     list: [
       "Print one sheet first, scan every label on it, and only then run the full batch.",
       "Clear the printed marks when starting a fresh run (new shelf, new rollout).",
-      "The printed history is per browser — a colleague's browser starts fresh. Coordinate who prints what.",
+      "The printed history is per browser - a colleague's browser starts fresh. Coordinate who prints what.",
     ],
   },
   {
@@ -73,7 +73,7 @@ const sections = [
       {
         title: "Check the scanner is listening",
         detail:
-          "Settings → POS → Hardware control shows scanner status ('Standard HID Scanner — listening'). If it says otherwise, fix the connection there first.",
+          "Settings → POS → Hardware control shows scanner status ('Standard HID Scanner - listening'). If it says otherwise, fix the connection there first.",
       },
       {
         title: "Test the resolve",
@@ -83,7 +83,7 @@ const sections = [
       {
         title: "Train the beep",
         detail:
-          "Cashiers should scan, glance, next item. If they're scanning twice, either the beep is off or the barcode is duplicated — both are fixable today.",
+          "Cashiers should scan, glance, next item. If they're scanning twice, either the beep is off or the barcode is duplicated - both are fixable today.",
       },
     ],
     note: "A scanner is a keyboard: it types the digits and presses Enter. If nothing happens in the POS but it types into Notepad, the problem is the POS field focus, not the scanner.",
@@ -92,13 +92,13 @@ const sections = [
     id: "lookup",
     title: "Step 3 · Barcode lookup while billing",
     body: [
-      "At the POS, a scan resolves straight to the exact variant — quantity one, correct price, correct batch rules. What that depends on:",
+      "At the POS, a scan resolves straight to the exact variant - quantity one, correct price, correct batch rules. What that depends on:",
     ],
     list: [
       "Barcode present on the scanned variant (see the model section).",
       "Product active and in the branch's catalogue.",
-      "Price and variant correct — the scan pulls them, it never guesses.",
-      "Scanning the same product twice adds a second line (or increments quantity) — standard behaviour, not a duplicate.",
+      "Price and variant correct - the scan pulls them, it never guesses.",
+      "Scanning the same product twice adds a second line (or increments quantity) - standard behaviour, not a duplicate.",
     ],
     table: {
       head: ["Symptom", "Likely cause", "Fix"],
@@ -116,11 +116,11 @@ const sections = [
     faqs: [
       {
         q: "Should I use supplier EAN barcodes or my own?",
-        a: "If suppliers' barcodes are on the pack and unique, use them — the item arrives labeled. For own-brand, unbranded or repacked goods, generate your own and label at receipt.",
+        a: "If suppliers' barcodes are on the pack and unique, use them - the item arrives labeled. For own-brand, unbranded or repacked goods, generate your own and label at receipt.",
       },
       {
         q: "Can a product have one barcode for all variants?",
-        a: "Technically yes, practically no — scanning resolves to one variant. Give each variant its own barcode; that's what they're for.",
+        a: "Technically yes, practically no - scanning resolves to one variant. Give each variant its own barcode; that's what they're for.",
       },
       {
         q: "Labels print but won't scan.",
@@ -132,7 +132,7 @@ const sections = [
       },
       {
         q: "Do labels print for batch-tracked items too?",
-        a: "Yes — the label identifies the variant; batch and expiry are captured at receiving, not on the shelf sticker.",
+        a: "Yes - the label identifies the variant; batch and expiry are captured at receiving, not on the shelf sticker.",
       },
     ],
   },
@@ -149,7 +149,7 @@ const sections = [
       {
         tag: "Tutorial A2",
         title: "Product masters",
-        detail: "Attributes — what distinguishes the variants you're labeling.",
+        detail: "Attributes - what distinguishes the variants you're labeling.",
         href: "/tutorials/masters",
       },
       {
@@ -186,7 +186,7 @@ export default function BarcodesTutorial() {
       contactBody={
         <>
           We set up barcode schemes, label sizes and scanner configs during
-          onboarding — email <a href={`mailto:${SITE.salesEmail}`}>{SITE.salesEmail}</a>.
+          onboarding - email <a href={`mailto:${SITE.salesEmail}`}>{SITE.salesEmail}</a>.
         </>
       }
     />

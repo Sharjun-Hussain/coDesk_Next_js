@@ -70,7 +70,7 @@ function CellValue({ value }) {
   if (value === false) {
     return (
       <span className="cmp-dash" aria-label="Not included">
-        —
+        -
       </span>
     );
   }
@@ -92,7 +92,7 @@ export default function PricingComparison() {
           <div className="section-head-side">
             <p>
               See every real module included across Launch, Scale and
-              Enterprise—from offline POS, KOT and barcode inventory to
+              Enterprise - from offline POS, KOT and barcode inventory to
               manufacturing, CRM, HRM payroll and accounting.
             </p>
           </div>

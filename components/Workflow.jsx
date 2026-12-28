@@ -147,7 +147,7 @@ export default function Workflow() {
           <footer className="integration-foot">
             <p>
               <strong>Orders, stock &amp; customer chats</strong> flow straight
-              into one sales command center — zero overselling.
+              into one sales command center - zero overselling.
             </p>
             <button type="button" className="link-arrow" data-demo="demo">
               Connect channels
