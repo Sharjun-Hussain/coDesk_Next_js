@@ -1,80 +1,118 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
 import gsap from "gsap";
 import Logo from "./Logo";
+import { ShopArt } from "./ShopArt";
 import { ArrowRight, ArrowUpRight, Chart, ChevronDown, IdCard, Receipt, Users } from "./Icons";
-import { NAV, SITE } from "@/data/site";
+import { CORE_MENU, INDUSTRIES, NAV, SITE } from "@/data/site";
 
-const MENU_ICONS = {
-  sales: Receipt,
-  accounting: Chart,
-  crm: Users,
-  hrm: IdCard,
-};
+const MenuScene = dynamic(() => import("./MenuScene"), { ssr: false });
+
+const ICONS = { sales: Receipt, accounting: Chart, crm: Users, hrm: IdCard };
 
 export default function Header() {
   const pathname = usePathname();
   const isHome = pathname === "/";
-  const resolveHref = (href) =>
-    href.startsWith("#") && !isHome ? `/${href}` : href;
+  const resolveHref = (href) => (href.startsWith("#") && !isHome ? `/${href}` : href);
   const [scrolled, setScrolled] = useState(false);
-  const [open, setOpen] = useState(false);
-  const [openMenu, setOpenMenu] = useState("");
+  const [open, setOpen] = useState(false); // the phone menu
+  const [menu, setMenu] = useState(""); // the open picture menu
+  const [suite, setSuite] = useState(CORE_MENU[0]);
   const [activeHref, setActiveHref] = useState("");
   const [hoveredHref, setHoveredHref] = useState("");
   const navRef = useRef(null);
   const gliderRef = useRef(null);
-  const linkRefs = useRef({});
+  const megaRef = useRef(null);
+  const closing = useRef(0);
+  const pointer = useRef("mouse");
 
-  const targetHref = hoveredHref || activeHref;
+  const openItem = NAV.find((item) => item.menu && item.menu === menu);
+  const targetHref = hoveredHref || openItem?.href || activeHref;
+
+  const showMenu = (id) => {
+    clearTimeout(closing.current);
+    setMenu(id);
+  };
+  // A short wait, so the pointer can cross the gap to the panel.
+  const hideMenuSoon = () => {
+    clearTimeout(closing.current);
+    closing.current = setTimeout(() => setMenu(""), 160);
+  };
+  const closeAll = () => {
+    clearTimeout(closing.current);
+    setMenu("");
+    setHoveredHref("");
+    setOpen(false);
+  };
+  const pickIndustry = (id) => {
+    sessionStorage.setItem("industry", id);
+    window.dispatchEvent(new Event("pick-industry"));
+    closeAll();
+  };
 
   useEffect(() => {
-    setHoveredHref("");
-    setOpenMenu("");
-    setOpen(false);
+    closeAll();
+    return () => clearTimeout(closing.current);
   }, [pathname]);
 
+  // The soft pill that follows the pointer from link to link.
   useEffect(() => {
-    const syncGlider = () => {
-      const nav = navRef.current;
+    const sync = () => {
       const glider = gliderRef.current;
-      if (!nav || !glider) return;
-
-      gsap.killTweensOf(glider);
-
-      const targetEl = targetHref ? linkRefs.current[targetHref] : null;
-      if (!targetEl) {
-        gsap.to(glider, {
-          autoAlpha: 0,
-          duration: 0.22,
-          ease: "power2.out",
-          overwrite: true,
-        });
+      const link = navRef.current?.querySelector(`[data-nav="${targetHref}"]`);
+      if (!glider) return;
+      if (!link) {
+        gsap.to(glider, { autoAlpha: 0, duration: 0.2, overwrite: true });
         return;
       }
-
-      const navRect = nav.getBoundingClientRect();
-      const linkRect = targetEl.getBoundingClientRect();
-      gsap.to(glider, {
-        x: linkRect.left - navRect.left,
-        width: linkRect.width,
-        autoAlpha: 1,
-        duration: 0.36,
-        ease: "power3.out",
-        overwrite: true,
-      });
+      const box = { x: link.offsetLeft, width: link.offsetWidth };
+      if (Number(gsap.getProperty(glider, "opacity")) < 0.05) gsap.set(glider, box);
+      gsap.to(glider, { ...box, autoAlpha: 1, duration: 0.4, ease: "power3.out", overwrite: true });
     };
-
-    syncGlider();
-    window.addEventListener("resize", syncGlider);
-    return () => window.removeEventListener("resize", syncGlider);
+    sync();
+    window.addEventListener("resize", sync);
+    return () => window.removeEventListener("resize", sync);
   }, [targetHref, pathname]);
+
+  // The panel grows or shrinks to the menu inside it.
+  useEffect(() => {
+    if (!menu) return undefined;
+    const mega = megaRef.current;
+    const fit = () => {
+      mega.style.height = `${mega.querySelector(".mega-panel.is-open").offsetHeight}px`;
+    };
+    fit();
+    const onKey = (event) => {
+      if (event.key !== "Escape") return;
+      const inside = mega.contains(document.activeElement);
+      closeAll();
+      if (inside) navRef.current.querySelector(`[aria-controls="mega-${menu}"]`)?.focus();
+    };
+    const onDown = (event) => {
+      if (!event.target.closest(".header-inner")) closeAll();
+    };
+    window.addEventListener("resize", fit);
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("pointerdown", onDown);
+    return () => {
+      window.removeEventListener("resize", fit);
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("pointerdown", onDown);
+    };
+  }, [menu]);
 
   useEffect(() => {
     const routeDefaultHref =
-      pathname === "/pricing" ? "#pricing" : pathname === "/faq" ? "#faq" : "";
+      pathname === "/pricing"
+        ? "#pricing"
+        : pathname === "/faq"
+          ? "#faq"
+          : pathname.startsWith("/core/")
+            ? "#modules"
+            : "";
 
     const onScroll = () => {
       setScrolled(window.scrollY > 24);
@@ -87,12 +125,9 @@ export default function Header() {
       const probeY = window.innerHeight * 0.32;
       let current = routeDefaultHref;
       for (const item of NAV) {
-        const id = item.href.replace(/^#/, "");
-        const el = document.getElementById(id);
-        if (!el) continue;
-        const rect = el.getBoundingClientRect();
-        if (rect.top <= probeY && rect.bottom > 80) {
-          current = item.href;
+        for (const id of [item.href.slice(1), ...(item.also ?? [])]) {
+          const rect = document.getElementById(id)?.getBoundingClientRect();
+          if (rect && rect.top <= probeY && rect.bottom > 80) current = item.href;
         }
       }
       setActiveHref(current);
@@ -119,17 +154,12 @@ export default function Header() {
     if (!open) return undefined;
 
     document.documentElement.classList.add("menu-open");
-
     const onKey = (event) => {
-      if (event.key === "Escape") {
-        setOpen(false);
-        setOpenMenu("");
-      }
+      if (event.key === "Escape") setOpen(false);
     };
     const onResize = () => {
       if (window.innerWidth > 900) setOpen(false);
     };
-
     window.addEventListener("keydown", onKey);
     window.addEventListener("resize", onResize);
 
@@ -143,154 +173,100 @@ export default function Header() {
   return (
     <>
       <header
-        className={`site-header${scrolled ? " is-scrolled" : ""}${open ? " is-menu-open" : ""}`}
-        onMouseLeave={() => {
-          setHoveredHref("");
-          setOpenMenu("");
-        }}
-        onPointerLeave={() => {
-          setHoveredHref("");
-          setOpenMenu("");
-        }}
+        className={`site-header${scrolled ? " is-scrolled" : ""}${open ? " is-menu-open" : ""}${menu ? " has-mega" : ""}`}
       >
-        <div className="container header-inner">
-          <div className="header-brand">
-            <a
-              href={isHome ? "#top" : "/"}
-              className="brand-link"
-              aria-label="CoDesk — back to top"
-              onClick={() => setOpen(false)}
-            >
-              <Logo />
-            </a>
-          </div>
+        <div className="mega-dim" aria-hidden="true" />
+        <div
+          className="container header-inner"
+          onPointerLeave={(event) => {
+            setHoveredHref("");
+            if (event.pointerType === "mouse") hideMenuSoon();
+          }}
+          onBlur={(event) => {
+            // Tabbing out of the header closes the panel.
+            const next = event.relatedTarget;
+            if (menu && next && !event.currentTarget.contains(next)) closeAll();
+          }}
+        >
+          <a
+            href={isHome ? "#top" : "/"}
+            className="brand-link"
+            aria-label={isHome ? "CoDesk, back to top" : "CoDesk home"}
+            onClick={closeAll}
+          >
+            <Logo />
+          </a>
 
           <nav
             className="desktop-nav"
             aria-label="Primary navigation"
             ref={navRef}
-            onMouseLeave={() => setHoveredHref("")}
             onPointerLeave={() => setHoveredHref("")}
-            onBlur={(e) => {
-              if (!e.currentTarget.contains(e.relatedTarget)) {
-                setHoveredHref("");
-              }
-            }}
           >
             <span className="nav-glider" ref={gliderRef} aria-hidden="true" />
             {NAV.map((item) => {
               const isActive = activeHref === item.href;
-              const hasMenu = Boolean(item.children);
-              const isMenuOpen = hasMenu && openMenu === item.label;
-              const MenuIcon = hasMenu ? MENU_ICONS[item.children[0]?.id] : null;
-
+              const shared = {
+                "data-nav": item.href,
+                className: `nav-link${isActive ? " is-active" : ""}`,
+              };
+              if (!item.menu) {
+                return (
+                  <a
+                    key={item.href}
+                    {...shared}
+                    href={resolveHref(item.href)}
+                    aria-current={isActive ? "location" : undefined}
+                    onPointerEnter={() => {
+                      setHoveredHref(item.href);
+                      hideMenuSoon();
+                    }}
+                    onClick={closeAll}
+                  >
+                    {item.label}
+                  </a>
+                );
+              }
+              const isOpen = menu === item.menu;
               return (
-                <div
+                <button
                   key={item.href}
-                  className={`nav-slot${hasMenu ? " has-menu" : ""}${isMenuOpen ? " is-open" : ""}`}
-                  onMouseEnter={() => {
-                    setHoveredHref(item.href);
-                    if (hasMenu) setOpenMenu(item.label);
+                  {...shared}
+                  type="button"
+                  aria-expanded={isOpen}
+                  aria-controls={`mega-${item.menu}`}
+                  onPointerDown={(event) => {
+                    pointer.current = event.pointerType;
                   }}
-                  onMouseLeave={() => {
-                    if (hasMenu) setOpenMenu("");
+                  onPointerEnter={(event) => {
+                    if (event.pointerType !== "mouse") return;
+                    setHoveredHref(item.href);
+                    showMenu(item.menu);
+                  }}
+                  onClick={(event) => {
+                    // Hover has already opened it for a mouse; others toggle.
+                    const byMouse = event.detail > 0 && pointer.current === "mouse";
+                    if (isOpen && !byMouse) setMenu("");
+                    else showMenu(item.menu);
                   }}
                 >
-                  <a
-                    ref={(el) => {
-                      if (el) linkRefs.current[item.href] = el;
-                    }}
-                    href={resolveHref(item.href)}
-                    className={`nav-link${isActive ? " is-active" : ""}`}
-                    aria-current={isActive ? "location" : undefined}
-                    aria-expanded={hasMenu ? isMenuOpen : undefined}
-                    aria-haspopup={hasMenu ? "menu" : undefined}
-                    onMouseEnter={() => setHoveredHref(item.href)}
-                    onPointerEnter={() => setHoveredHref(item.href)}
-                    onFocus={() => setHoveredHref(item.href)}
-                    onClick={() => setHoveredHref("")}
-                  >
-                    <span className="nav-link-flip">
-                      <span className="nav-link-track">
-                        <span>{item.label}</span>
-                        <span aria-hidden="true">{item.label}</span>
-                      </span>
-                    </span>
-                    {hasMenu && (
-                      <ChevronDown size={13} className="nav-caret" />
-                    )}
-                  </a>
-
-                  {hasMenu && (
-                    <div className="nav-menu" role="menu">
-                      {item.children.map((child) => {
-                        const ChildIcon = MENU_ICONS[child.id] ?? MenuIcon;
-                        return (
-                          <a
-                            key={child.href}
-                            role="menuitem"
-                            href={resolveHref(child.href)}
-                            className="nav-menu-link"
-                            onClick={() => {
-                              setOpenMenu("");
-                              setHoveredHref("");
-                            }}
-                          >
-                            <span className="nav-menu-icon" aria-hidden="true">
-                              {ChildIcon ? <ChildIcon size={17} /> : null}
-                            </span>
-                            <span className="nav-menu-text">
-                              <span className="nav-menu-label">
-                                {child.label}
-                              </span>
-                              <span className="nav-menu-blurb">
-                                {child.blurb}
-                              </span>
-                            </span>
-                            <ArrowUpRight
-                              size={14}
-                              className="nav-menu-arrow"
-                              aria-hidden="true"
-                            />
-                          </a>
-                        );
-                      })}
-                      <a
-                        role="menuitem"
-                        href={resolveHref("#modules")}
-                        className="nav-menu-foot"
-                        onClick={() => {
-                          setOpenMenu("");
-                          setHoveredHref("");
-                        }}
-                      >
-                        See the full module catalog
-                        <ArrowRight size={14} aria-hidden="true" />
-                      </a>
-                    </div>
-                  )}
-                </div>
+                  {item.label}
+                  <ChevronDown size={14} />
+                </button>
               );
             })}
           </nav>
 
           <div className="header-actions">
-            <a
-              className="header-signin"
-              href={SITE.appUrl}
-              rel="noopener noreferrer"
-            >
+            <a className="header-signin" href={SITE.appUrl} rel="noopener noreferrer">
               Sign in
             </a>
-            <button
-              type="button"
-              className="btn btn-sm header-cta"
-              data-demo="demo"
-              onClick={() => setOpen(false)}
-            >
+            <button type="button" className="header-cta" data-demo="demo" onClick={closeAll}>
               <span className="header-cta-full">Book a demo</span>
               <span className="header-cta-short">Demo</span>
-              <ArrowUpRight size={15} />
+              <i aria-hidden="true">
+                <ArrowUpRight size={15} />
+              </i>
             </button>
             <button
               type="button"
@@ -306,6 +282,73 @@ export default function Header() {
               </span>
             </button>
           </div>
+
+          <div
+            className={`mega${menu ? " is-open" : ""}`}
+            ref={megaRef}
+            onPointerEnter={() => clearTimeout(closing.current)}
+          >
+            <div className="mega-clip">
+              <div
+                className={`mega-panel mega-product${menu === "product" ? " is-open" : ""}`}
+                id="mega-product"
+              >
+                <div className="mega-list">
+                  {CORE_MENU.map((item) => {
+                    const Icon = ICONS[item.id];
+                    return (
+                      <a
+                        key={item.id}
+                        href={item.href}
+                        className={suite.id === item.id ? "is-on" : ""}
+                        style={{ "--c": item.color }}
+                        onPointerEnter={() => setSuite(item)}
+                        onFocus={() => setSuite(item)}
+                        onClick={closeAll}
+                      >
+                        <i aria-hidden="true">
+                          <Icon size={22} />
+                        </i>
+                        <span>
+                          <strong>{item.label}</strong>
+                          {item.blurb}
+                        </span>
+                        <ArrowRight size={18} />
+                      </a>
+                    );
+                  })}
+                </div>
+                <div className="mega-stage" style={{ "--c": suite.color }} aria-hidden="true">
+                  {menu === "product" && <MenuScene id={suite.id} />}
+                </div>
+                <div className="mega-foot">
+                  <a href={resolveHref("#platform")} onClick={closeAll}>
+                    See the whole platform <ArrowRight size={16} />
+                  </a>
+                  <a href={resolveHref("#modules")} onClick={closeAll}>
+                    All 8 suites <ArrowRight size={16} />
+                  </a>
+                </div>
+              </div>
+
+              <div
+                className={`mega-panel mega-industries${menu === "industries" ? " is-open" : ""}`}
+                id="mega-industries"
+              >
+                {INDUSTRIES.map((item) => (
+                  <a
+                    key={item.id}
+                    className="mega-shop"
+                    href={resolveHref("#industries")}
+                    onClick={() => pickIndustry(item.id)}
+                  >
+                    <ShopArt id={item.id} />
+                    <span>{item.short}</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
         </div>
       </header>
 
@@ -315,77 +358,63 @@ export default function Header() {
         aria-hidden={!open}
         inert={!open}
       >
-        <div className="nav-drawer-bg" aria-hidden="true" />
-        <div className="nav-drawer-inner container">
-          <div className="nav-drawer-body">
-            <div className="nav-drawer-top">
-              <span className="nav-drawer-label">Navigation</span>
-            </div>
+        <nav className="nav-drawer-inner container" aria-label="Mobile navigation">
+          <div className="nav-drawer-tiles">
+            {CORE_MENU.map((item) => {
+              const Icon = ICONS[item.id];
+              return (
+                <a key={item.id} href={item.href} style={{ "--c": item.color }} onClick={closeAll}>
+                  <Icon size={26} />
+                  {item.label}
+                </a>
+              );
+            })}
+          </div>
 
-            <nav className="nav-drawer-links" aria-label="Mobile navigation">
-              {NAV.map((item, index) => {
-                const isActive = activeHref === item.href;
-                return (
-                  <div key={item.href} className="nav-drawer-group">
-                    <a
-                      href={resolveHref(item.href)}
-                      className={`nav-drawer-link${isActive ? " is-active" : ""}`}
-                      aria-current={isActive ? "location" : undefined}
-                      style={{ transitionDelay: open ? `${0.14 + index * 0.05}s` : "0s" }}
-                      onClick={() => setOpen(false)}
-                    >
-                      <span className="nav-drawer-index">0{index + 1}</span>
-                      <span className="nav-drawer-text">{item.label}</span>
-                      <ArrowUpRight size={20} />
-                    </a>
-                    {item.children && (
-                      <span className="nav-drawer-sub">
-                        {item.children.map((child) => (
-                          <a
-                            key={child.href}
-                            href={resolveHref(child.href)}
-                            className="nav-drawer-sublink"
-                            onClick={() => setOpen(false)}
-                          >
-                            <span>{child.label}</span>
-                            <ArrowUpRight size={14} />
-                          </a>
-                        ))}
-                      </span>
-                    )}
-                  </div>
-                );
-              })}
-            </nav>
+          <div className="nav-drawer-shops">
+            {INDUSTRIES.map((item) => (
+              <a
+                key={item.id}
+                className="mega-shop"
+                href={resolveHref("#industries")}
+                onClick={() => pickIndustry(item.id)}
+              >
+                <ShopArt id={item.id} />
+                <span>{item.short}</span>
+              </a>
+            ))}
+          </div>
+
+          <div className="nav-drawer-links">
+            <a href={resolveHref("#platform")} onClick={closeAll}>
+              Platform
+              <ArrowRight size={18} />
+            </a>
+            {NAV.filter((item) => !item.menu).map((item) => (
+              <a
+                key={item.href}
+                href={resolveHref(item.href)}
+                aria-current={activeHref === item.href ? "location" : undefined}
+                onClick={closeAll}
+              >
+                {item.label}
+                <ArrowRight size={18} />
+              </a>
+            ))}
+            <a href={SITE.appUrl} rel="noopener noreferrer" onClick={closeAll}>
+              Sign in
+              <ArrowUpRight size={18} />
+            </a>
           </div>
 
           <div className="nav-drawer-foot">
-            <div className="nav-drawer-actions">
-              <button
-                type="button"
-                className="btn btn-acid btn-lg btn-block"
-                data-demo="demo"
-                onClick={() => setOpen(false)}
-              >
-                Book a 20-minute demo
-                <ArrowUpRight size={18} />
-              </button>
-              <a
-                className="btn btn-ghost btn-lg btn-block"
-                href={SITE.appUrl}
-                rel="noopener noreferrer"
-                onClick={() => setOpen(false)}
-              >
-                Sign in to CoDesk
-                <ArrowUpRight size={18} />
-              </a>
-            </div>
-            <div className="nav-drawer-contact">
-              <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
-              <a href={`tel:${SITE.phone.replace(/\s/g, "")}`}>{SITE.phone}</a>
-            </div>
+            <button type="button" className="btn btn-acid btn-lg btn-block" data-demo="demo" onClick={closeAll}>
+              Book a 20-minute demo
+              <ArrowUpRight size={18} />
+            </button>
+            <a href={`tel:${SITE.phone}`}>Call {SITE.phoneDisplay}</a>
           </div>
-        </div>
+        </nav>
       </div>
     </>
   );

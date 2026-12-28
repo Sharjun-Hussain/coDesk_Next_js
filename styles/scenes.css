@@ -1432,6 +1432,16 @@
 
 .industries {
   background: var(--paper);
+  color: var(--ink);
+}
+
+.industries .eyebrow {
+  color: #443e61;
+}
+
+.industries .eyebrow-mark,
+.industries .eyebrow-mark::after {
+  background: #5b21b6;
 }
 
 .street {

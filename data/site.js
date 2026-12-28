@@ -43,32 +43,36 @@ export const CORE_MENU = [
     id: "sales",
     label: "Sales",
     href: "/core/sales",
+    color: "#6a2ff0",
     blurb: "POS, orders, inventory & receipts",
   },
   {
     id: "accounting",
     label: "Accounting",
     href: "/core/accounting",
+    color: "#04724f",
     blurb: "Auto-posting books, VAT & reports",
   },
   {
     id: "crm",
     label: "CRM",
     href: "/core/crm",
+    color: "#b8106f",
     blurb: "Leads, pipelines & quotations",
   },
   {
     id: "hrm",
     label: "HRM",
     href: "/core/hrm",
+    color: "#7a4a00",
     blurb: "Attendance, shifts & EPF/ETF payroll",
   },
 ];
 
+/** `menu` opens a picture menu; `also` lists more sections it stands for. */
 export const NAV = [
-  { label: "Platform", href: "#platform" },
-  { label: "Core", href: "#modules", children: CORE_MENU },
-  { label: "Industries", href: "#industries" },
+  { label: "Product", href: "#modules", menu: "product", also: ["platform"] },
+  { label: "Industries", href: "#industries", menu: "industries" },
   { label: "Marketplace", href: "#marketplace" },
   { label: "Why CoDesk", href: "#why" },
   { label: "Pricing", href: "#pricing" },
