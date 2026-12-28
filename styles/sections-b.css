@@ -95,14 +95,16 @@
   color: #150e33;
 }
 
-/* Four shops, one order book. Drawn on 30 x 26 em (see .ms in product.css). */
+/* Four shops, one order book. Drawn on 30 x 28 em (see .ms in product.css). */
 .ms.sync {
-  aspect-ratio: 30 / 26;
+  aspect-ratio: 30 / 28;
+  max-width: 640px;
+  margin-inline: auto;
 }
 
 /* The lines are drawn on 30 x 22. */
 .sync .ms-lines {
-  height: calc(100% * 22 / 26);
+  height: calc(100% * 22 / 28);
 }
 
 .sync img {
@@ -116,6 +118,17 @@
   height: 1.5em;
   border-radius: 0.4em;
   object-fit: cover;
+}
+
+.sync-store {
+  width: 2.7em;
+  height: 2.7em;
+  color: #6a2ff0;
+}
+
+.sync-order .sync-store {
+  width: 1.3em;
+  height: 1.3em;
 }
 
 .sync-shop > b {
@@ -140,7 +153,7 @@
 
 .sync-roll {
   display: block;
-  transform: translateY(-75%);
+  transform: translateY(-66.67%);
 }
 
 .sync-roll i {
@@ -202,44 +215,130 @@
   border-radius: 9em;
 }
 
-.sync-chip {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.35em;
+/* The customer's message and the delivery */
+.sync-card {
+  padding: 0.9em 1em;
   border-radius: 1.2em;
   background: #3b2b7c;
   color: #fff;
-  line-height: 1.2;
-  white-space: nowrap;
 }
 
-.sync .sync-chip img {
-  width: 1.9em;
-  height: 1.9em;
+.sync-inbox {
+  height: 5em;
+  margin-top: 0.6em;
+  border-radius: 1em 1em 1em 0.2em;
+  background: rgba(255, 255, 255, 0.12);
 }
 
-.sync-chip b {
-  font-size: 0.88em;
+.sync-sms {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  height: 100%;
+  padding: 0 0.8em;
+  border-radius: inherit;
+  background: #fff;
+  color: #150e33;
+  transform-origin: 0 100%;
 }
 
-.sync-tick {
-  position: absolute;
-  top: 0.4em;
-  right: 0.4em;
-  display: grid;
-  place-items: center;
-  width: 1.5em;
-  height: 1.5em;
+.sync-sms svg {
+  flex: none;
+  width: 2.3em;
+  height: 2.3em;
+  padding: 0.5em;
   border-radius: 50%;
   background: #04805a;
   color: #fff;
 }
 
-.sync-tick svg {
-  width: 0.9em;
-  height: 0.9em;
+.sync-sms > span {
+  font-size: 0.92em;
+}
+
+.sync-truck {
+  position: absolute;
+  top: 2.4em;
+  left: 1.6em;
+  width: 2.4em;
+  height: 2.4em;
+  color: #ffd640;
+  transform: translateX(9em);
+}
+
+.sync-steps {
+  position: absolute;
+  inset: 4.8em 0.6em auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.sync-steps::before {
+  content: "";
+  position: absolute;
+  top: 0.65em;
+  left: 16.6%;
+  right: 16.6%;
+  height: 0.2em;
+  background: #7a68c4;
+}
+
+.sync-steps span {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 0.25em;
+  font-size: 0.92em;
+}
+
+.sync-steps i {
+  display: grid;
+  place-items: center;
+  width: 1.6em;
+  height: 1.6em;
+  border-radius: 50%;
+  background: #7a68c4;
+}
+
+.sync-steps i i {
+  background: #04805a;
+}
+
+.sync-steps svg {
+  width: 1em;
+  height: 1em;
+}
+
+.sync-also {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin-top: 24px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.sync-also ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+}
+
+.sync-also > span {
+  color: #cfc6ee;
+}
+
+.sync-also li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.sync-also img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -248,11 +347,15 @@
   }
 
   .is-live .sync-roll {
-    animation: sync-roll 9s cubic-bezier(0.3, 1.3, 0.5, 1) both;
+    animation: sync-roll 12s cubic-bezier(0.3, 1.3, 0.5, 1) both;
   }
 
   .is-live .sync-stock {
-    animation: sync-stock 9s both;
+    animation: sync-stock 12s both;
+  }
+
+  .is-live .sync-truck {
+    animation: sync-truck 2.6s 7.4s cubic-bezier(0.45, 0, 0.3, 1) both;
   }
 }
 
@@ -279,38 +382,37 @@
 
 @keyframes sync-roll {
   0%,
-  24% {
+  15% {
     transform: none;
   }
-  28%,
-  46% {
-    transform: translateY(-25%);
+  18%,
+  43% {
+    transform: translateY(-33.33%);
   }
-  50%,
-  68% {
-    transform: translateY(-50%);
-  }
-  72%,
+  46%,
   100% {
-    transform: translateY(-75%);
+    transform: translateY(-66.67%);
   }
 }
 
 @keyframes sync-stock {
   0%,
-  24%,
-  29%,
-  46%,
-  51%,
-  68%,
-  73%,
+  15%,
+  19%,
+  43%,
+  47%,
   100% {
     transform: none;
   }
-  26%,
-  48%,
-  70% {
+  17%,
+  45% {
     transform: scale(1.18);
+  }
+}
+
+@keyframes sync-truck {
+  from {
+    transform: none;
   }
 }
 

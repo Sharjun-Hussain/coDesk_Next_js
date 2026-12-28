@@ -1,0 +1,197 @@
+/* =========================================================
+   Our partners: "CoDesk +" on /partners
+   ========================================================= */
+
+.partners {
+  background: #fff;
+  text-align: center;
+  overflow: clip;
+}
+
+.partners + .apply {
+  margin-top: 0;
+}
+
+.plus {
+  --tile: clamp(210px, 19vw, 290px);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(22px, 3.2vw, 52px);
+  margin-top: 56px;
+}
+
+.plus .logo {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 1.2vw, 18px);
+}
+
+.plus .logo-mark,
+.plus .logo-mark-img {
+  width: clamp(72px, 8.4vw, 124px);
+  height: auto;
+}
+
+.plus .logo-word,
+.plus .logo-word span {
+  color: #150e33;
+}
+
+.plus .logo-word {
+  font-size: clamp(38px, 5vw, 74px);
+  line-height: 1;
+}
+
+.plus-sign {
+  position: relative;
+  flex: none;
+  width: clamp(28px, 3.2vw, 46px);
+  aspect-ratio: 1;
+}
+
+.plus-sign::before,
+.plus-sign::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 100%;
+  height: clamp(6px, 0.6vw, 9px);
+  border-radius: 9px;
+  background: #6a2ff0;
+}
+
+.plus-sign::after {
+  transform: rotate(90deg);
+}
+
+.plus-tile {
+  position: relative;
+  flex: none;
+  width: min(100%, var(--tile) * 1.8);
+  height: var(--tile);
+  perspective: 1300px;
+}
+
+.plus-side {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 24px;
+  border-radius: 40px;
+  background: #ffd640;
+  color: #150e33;
+  opacity: 0;
+  transform-origin: 50% 50% calc(var(--tile) / -2);
+  backface-visibility: hidden;
+}
+
+.plus-side.is-on {
+  opacity: 1;
+}
+
+.plus-side img {
+  width: clamp(200px, 20vw, 300px);
+  height: auto;
+}
+
+.plus-side b {
+  font-size: clamp(56px, 6.4vw, 96px);
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+.plus-side span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.plus-side svg {
+  transition: transform 0.3s;
+}
+
+.plus-side:hover svg {
+  transform: translateX(4px);
+}
+
+/* The tile turns like a box: one side leaves over the top, the next comes up */
+@media (prefers-reduced-motion: no-preference) {
+  .plus-side.is-on:not(.is-first) {
+    animation: plus-in 0.95s cubic-bezier(0.35, 1.25, 0.5, 1) both;
+  }
+
+  .plus-side.is-off {
+    animation: plus-out 0.95s cubic-bezier(0.35, 1.25, 0.5, 1) both;
+  }
+}
+
+@keyframes plus-in {
+  from {
+    transform: rotateX(-90deg);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes plus-out {
+  from {
+    transform: none;
+    opacity: 1;
+  }
+  99% {
+    opacity: 1;
+  }
+  to {
+    transform: rotateX(90deg);
+    opacity: 0;
+  }
+}
+
+.plus-dots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 36px;
+}
+
+.plus-dots button {
+  display: grid;
+  place-items: center;
+  min-width: 28px;
+  height: 32px;
+  padding: 0 6px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.plus-dots i {
+  width: 12px;
+  height: 12px;
+  border-radius: 12px;
+  background: #8d86a8;
+}
+
+.plus-dots [aria-current="true"] i {
+  width: 38px;
+  background: #6a2ff0;
+}
+
+@media (max-width: 860px) {
+  .plus {
+    flex-direction: column;
+    margin-top: 40px;
+  }
+
+  .plus-side {
+    border-radius: 32px;
+  }
+}

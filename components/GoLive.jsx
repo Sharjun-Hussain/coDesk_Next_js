@@ -161,6 +161,7 @@ export default function GoLive() {
             <div className="gl-box">
               <Logo markOnly />
             </div>
+            <p className="gl-help">Our team imports it with you</p>
           </div>
           <div className="gl-act gl-config">
             {SWITCHES.map((name) => (
@@ -179,7 +180,7 @@ export default function GoLive() {
             <div className="gl-live">
               <Check size={34} />
               <strong>You are live</strong>
-              First bill: Rs 4,490
+              First sale: Rs 680
             </div>
           </div>
         </div>

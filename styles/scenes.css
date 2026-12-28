@@ -1373,6 +1373,13 @@
   height: auto;
 }
 
+.gl-help {
+  position: absolute;
+  inset: auto 0 22px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
 .gl-config {
   display: grid;
   align-content: center;
@@ -1456,6 +1463,89 @@
 
 .gl-bit:nth-child(3n + 1) {
   background: #7df5c8;
+}
+
+/* Beside the shop card: always as tall as it */
+@media (min-width: 1081px) {
+  .launch-grid {
+    align-items: stretch;
+  }
+
+  .launch-copy,
+  .gl {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .launch-copy > .btn {
+    align-self: flex-start;
+  }
+
+  .gl,
+  .gl-stage {
+    flex: 1;
+  }
+
+  .gl-stage {
+    height: auto;
+    min-height: 400px;
+  }
+
+  .gl-clock {
+    top: calc(50% - 82px);
+  }
+
+  .gl-sheet {
+    top: calc(50% - 126px);
+  }
+
+  .gl-box {
+    top: calc(50% - 88px);
+  }
+
+  .gl-help {
+    inset: calc(50% + 100px) 0 auto;
+  }
+}
+
+/* Room for bigger pieces */
+@media (min-width: 1280px) {
+  .gl-import {
+    --gap: 14px;
+  }
+
+  .gl-row {
+    width: 146px;
+    padding-block: 15px;
+  }
+
+  .gl-sheet {
+    top: calc(50% - 150px);
+  }
+
+  .gl-help {
+    top: calc(50% + 126px);
+  }
+
+  .gl-config {
+    gap: 14px;
+  }
+
+  .gl-switch {
+    padding-block: 17px;
+  }
+}
+
+/* Small laptops: the step names take two lines */
+@media (min-width: 1081px) and (max-width: 1279px) {
+  .gl-steps li {
+    flex: 1;
+    display: grid;
+    place-items: center;
+    border-radius: 16px;
+    line-height: 1.25;
+    white-space: normal;
+  }
 }
 
 /* The industry street ---------------------------------------------- */
@@ -2416,8 +2506,13 @@
     padding: 7px 13px;
   }
 
+  .gl-help {
+    bottom: 4px;
+    text-align: center;
+  }
+
   .gl-stage {
-    height: 430px;
+    height: 460px;
     border-radius: 26px;
   }
 

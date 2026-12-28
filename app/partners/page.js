@@ -1,4 +1,5 @@
 import PageHero from "@/components/PageHero";
+import Partners from "@/components/Partners";
 import PartnerForm from "@/components/PartnerForm";
 import { Check, Store, Users } from "@/components/Icons";
 import { pageMeta } from "@/data/seo";
@@ -87,6 +88,8 @@ export default function PartnersPage() {
           </div>
         ))}
       </section>
+
+      <Partners />
 
       <section className="container apply" id="apply">
         <div>

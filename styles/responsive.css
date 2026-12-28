@@ -118,12 +118,6 @@
     height: 22px;
   }
 
-  .proof-head {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 6px;
-  }
-
   .testi-quote {
     font-size: var(--fs-sm);
   }
@@ -167,10 +161,6 @@
 
   
 
-  .proof-meta {
-    display: none;
-  }
-
   
 
   .demo-modal {
@@ -190,7 +180,8 @@
     scroll-behavior: auto !important;
   }
 
-  .marquee-track,
+  .signs-track,
+  .sign,
 .live-dot::after,
 .savings-live i {
     animation: none !important;

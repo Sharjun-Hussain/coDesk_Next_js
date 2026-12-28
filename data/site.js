@@ -153,6 +153,19 @@ export const STEPS = [
   },
 ];
 
+/* Companies we work with. Add one here and the tile turns to it too.
+   `color` is the tile, `ink` the small text on it. */
+export const PARTNERS = [
+  {
+    name: "Ikizen",
+    url: "https://www.ikizen.io/",
+    logo: "https://www.ikizen.io/ikizen-logo.webp",
+    body: "Websites and automation",
+    color: "#06080b",
+    ink: "#fff",
+  },
+];
+
 export const INTEGRATIONS = [
   { name: "Shopify", category: "Commerce" },
   { name: "WooCommerce", category: "Commerce" },

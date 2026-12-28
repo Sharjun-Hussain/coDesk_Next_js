@@ -1,17 +1,19 @@
 import LiveStage from "./LiveStage";
 import Logo from "./Logo";
-import { Check } from "./Icons";
+import { Check, Mail, Store, Truck } from "./Icons";
 import { Box, Lines } from "./ModuleScenes";
 import { Photo } from "./samples";
 
 const SHOPS = [
+  ["Your counter"],
   ["Shopify", "https://cdn.simpleicons.org/shopify/95BF47"],
   ["WooCommerce", "https://cdn.simpleicons.org/wordpress/3858E9"],
-  ["Daraz", "https://www.google.com/s2/favicons?domain=daraz.lk&sz=128"],
-  ["Custom Store", "https://cdn.simpleicons.org/lightning/8f5bff"],
+  ["Your website", "https://cdn.simpleicons.org/lightning/8f5bff"],
 ];
 
-const MESSAGES = [
+/* Shops and apps that connect but are not part of the picture. */
+const ALSO = [
+  ["Daraz", "https://www.google.com/s2/favicons?domain=daraz.lk&sz=128"],
   ["WhatsApp", "https://cdn.simpleicons.org/whatsapp/25D366"],
   ["Text.lk", "https://www.google.com/s2/favicons?domain=text.lk&sz=128"],
   ["Chatwoot", "https://cdn.simpleicons.org/chatwoot/1F93FF"],
@@ -20,25 +22,32 @@ const MESSAGES = [
 
 /* [shop that sells one, when]. The stock rolls down 1.2s after each. */
 const ORDERS = [
-  [0, 1],
-  [2, 3],
-  [1, 5],
+  [0, 0.6],
+  [1, 4],
+];
+
+/* [step, when it is done] */
+const DELIVERY = [
+  ["Packed", 7.4],
+  ["Sent", 8.6],
+  ["Delivered", 9.9],
 ];
 
 const left = (i) => i * 7.67;
-const Mark = ({ src }) => <img src={src} alt="" width={64} height={64} loading="lazy" />;
+const Mark = ({ src }) =>
+  src ? <img src={src} alt="" width={64} height={64} loading="lazy" /> : <Store className="sync-store" />;
 
-/** One product, sold in four shops: every order lands in one book, and the
-    stock goes down in all of them together. */
+/** One sale at the counter, one online. Stock drops in every shop, the
+    customer gets a message, and the order goes out. */
 export default function ChannelSync() {
   return (
     <>
       <p className="sr-only">
-        CoDesk connects to {SHOPS.map(([name]) => name).join(", ")}, WhatsApp, Text.lk, Chatwoot, and
-        your own apps through an API and webhooks. Every order lands in one order book, and the stock
-        changes in every shop together.
+        Sell at your counter, on Shopify, on WooCommerce or on your own website. Every sale lands in
+        one order book and the stock drops in every shop. The customer gets an SMS, and you follow
+        the order until it is delivered.
       </p>
-      <LiveStage seconds={9} className="sync">
+      <LiveStage seconds={12.5} className="sync">
         <Lines
           color="rgba(255,255,255,.28)"
           paths={SHOPS.map((_, i) => [`M${left(i) + 3.5} 7.6C${left(i) + 3.5} 9.4 15 8.6 15 11`, 0])}
@@ -54,7 +63,6 @@ export default function ChannelSync() {
                   <i>12</i>
                   <i>11</i>
                   <i>10</i>
-                  <i>9</i>
                 </span>
               </span>
               left
@@ -62,7 +70,7 @@ export default function ChannelSync() {
           </Box>
         ))}
 
-        <Box x={1.6} y={10.4} w={26.8} h={9.7} className="mc is-yellow sync-book">
+        <Box x={1.6} y={10.4} w={26.8} h={7.6} className="mc is-yellow sync-book">
           <div className="sync-title">
             <Logo markOnly />
             <b>One order book</b>
@@ -95,18 +103,47 @@ export default function ChannelSync() {
           </Box>
         ))}
 
-        {MESSAGES.map(([name, src], i) => (
-          <Box key={name} x={left(i)} y={21.4} w={7} h={4.6} className="sync-chip">
-            <Mark src={src} />
-            <b>{name}</b>
-            {ORDERS[i] && (
-              <i className="sync-tick" data-m="pop" style={{ "--t": `${ORDERS[i][1] + 1.5}s` }}>
-                <Check size={12} />
-              </i>
-            )}
-          </Box>
-        ))}
+        <Box x={0} y={19.6} w={14.6} h={8.4} className="sync-card">
+          <b>Your customer</b>
+          <div className="sync-inbox">
+            <div className="sync-sms" data-m="pop" style={{ "--t": "6s" }}>
+              <Mail />
+              <span>
+                Order INV-1042 is successful. Total: <b>Rs 680</b>
+              </span>
+            </div>
+          </div>
+        </Box>
+
+        <Box x={15.4} y={19.6} w={14.6} h={8.4} className="sync-card">
+          <b>Their order</b>
+          <Truck className="sync-truck" />
+          <div className="sync-steps">
+            {DELIVERY.map(([step, t]) => (
+              <span key={step}>
+                <i>
+                  <i data-m="pop" style={{ "--t": `${t}s` }}>
+                    <Check size={12} />
+                  </i>
+                </i>
+                {step}
+              </span>
+            ))}
+          </div>
+        </Box>
       </LiveStage>
+
+      <div className="sync-also">
+        <span>Also connects</span>
+        <ul>
+          {ALSO.map(([name, src]) => (
+            <li key={name}>
+              <Mark src={src} />
+              {name}
+            </li>
+          ))}
+        </ul>
+      </div>
     </>
   );
 }

@@ -5,80 +5,109 @@
 /* Proof ------------------------------------------------------------ */
 
 .proof {
-  position: relative;
-  padding-top: 26px;
+  padding: 56px 0 64px;
   background: var(--ink);
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
   overflow: hidden;
 }
 
-.proof-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  padding-bottom: 18px;
+.proof h2 {
+  padding: 0 20px;
+  font-size: var(--h2-panel);
+  text-align: center;
 }
 
-.proof-label,
-.proof-meta {
-  font-family: var(--font-body);
-  font-size: var(--fs-xs);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-.proof-meta {
-  color: var(--muted);
-}
-
-.marquee {
+/* Shop signs on a rail */
+.signs {
   position: relative;
-  overflow: hidden;
-  padding: 16px 0 22px;
-  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  margin-top: 34px;
 }
 
-.marquee-track {
+.signs::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 8px;
+  background: #150e33;
+}
+
+.signs-track {
   display: flex;
   width: max-content;
-  animation: marquee 34s linear infinite;
+  padding: 4px 0 14px;
+  animation: signs 48s linear infinite;
 }
 
-.marquee:hover .marquee-track {
+.signs:hover .signs-track {
   animation-play-state: paused;
 }
 
-.marquee-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 22px;
-  padding-right: 42px;
-  font-family: var(--font-display);
-  font-size: var(--fs-xl);
-  font-weight: 500;
-  letter-spacing: -0.02em;
+.sign {
+  position: relative;
+  margin-right: 34px;
+  padding-top: 44px;
   white-space: nowrap;
-  color: rgba(var(--paper-rgb), 0.76);
-  transition: color 0.3s var(--ease);
+  transform-origin: 50% 0;
+  animation: sign-sway 4.2s var(--sway) ease-in-out infinite alternate;
 }
 
-.marquee-item:hover {
-  color: var(--paper);
+/* One hook on the rail, so the sign stays attached as it sways */
+.sign svg {
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  width: 120px;
+  height: 48px;
+  margin-left: -60px;
+  overflow: visible;
 }
 
-.marquee-star {
-  font-size: var(--fs-xs);
-  color: var(--accent);
-  opacity: 0.7;
+.sign b {
+  position: relative;
+  display: block;
+  padding: 24px 34px 26px;
+  border-radius: 22px;
+  background: var(--sign);
+  font-size: 27px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
 }
 
-@keyframes marquee {
+@keyframes signs {
   to {
     transform: translateX(-50%);
+  }
+}
+
+@keyframes sign-sway {
+  from {
+    transform: rotate(-2.6deg);
+  }
+  to {
+    transform: rotate(2.6deg);
+  }
+}
+
+@media (max-width: 640px) {
+  .proof {
+    padding: 44px 0 48px;
+  }
+
+  .sign {
+    margin-right: 20px;
+    padding-top: 34px;
+  }
+
+  .sign svg {
+    width: 95px;
+    height: 38px;
+    margin-left: -47.5px;
+  }
+
+  .sign b {
+    padding: 18px 24px 20px;
+    border-radius: 18px;
+    font-size: 21px;
   }
 }
 

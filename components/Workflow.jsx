@@ -30,9 +30,9 @@ export default function Workflow() {
 
         <aside className="integration-panel" id="marketplace" data-reveal>
           <h3>
-            Sell everywhere.
+            One sale.
             <br />
-            Sync in real time.
+            Every shop updates.
           </h3>
           <ChannelSync />
           <button type="button" className="mod-btn" data-demo="demo">
