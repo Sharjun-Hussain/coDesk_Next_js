@@ -229,6 +229,17 @@
   white-space: pre-line;
 }
 
+.plans-compare {
+  display: flex;
+  justify-content: center;
+  margin: 32px 0;
+}
+
+.plans-compare .mod-btn {
+  background: #150e33;
+  color: #fff;
+}
+
 .plans-included {
   display: grid;
   grid-template-columns: auto 1fr;

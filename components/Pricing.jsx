@@ -1,9 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { PLAN_ADDONS, PLANS } from "@/data/site";
 import CountTo from "./CountTo";
-import { Check, Store, Users } from "./Icons";
+import { ArrowRight, Check, Store, Users } from "./Icons";
 import SplitText from "./SplitText";
 
 const INCLUDED = [
@@ -92,6 +93,15 @@ export default function Pricing({ page = false }) {
             );
           })}
         </div>
+
+        {!page && (
+          <div className="plans-compare">
+            <Link className="mod-btn" href="/pricing#compare">
+              See full comparison
+              <ArrowRight size={18} />
+            </Link>
+          </div>
+        )}
 
         <div className="plans-included">
           <h3>In every plan</h3>
