@@ -376,16 +376,6 @@ section[id],
   border-color: rgba(var(--paper-rgb), 0.34);
 }
 
-.btn-outline-dark {
-  border-color: rgba(var(--ink-rgb), 0.28);
-  color: var(--ink);
-}
-
-.btn-outline-dark:hover {
-  background: rgba(var(--ink-rgb), 0.07);
-  border-color: rgba(var(--ink-rgb), 0.5);
-}
-
 .btn-play {
   width: 27px;
   height: 27px;

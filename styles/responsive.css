@@ -291,24 +291,6 @@
     font-size: var(--fs-sm);
   }
 
-  .final-title {
-    font-size: var(--fs-3xl);
-  }
-
-  .final-copy {
-    font-size: var(--fs-sm);
-  }
-
-  .final-actions {
-    flex-direction: column;
-    width: 100%;
-    max-width: 340px;
-  }
-
-  .final-actions .btn {
-    width: 100%;
-  }
-
   .demo-fields {
     grid-template-columns: 1fr;
   }
@@ -469,9 +451,7 @@
   }
 
   .marquee-track,
-.final-ticker-track,
 .live-dot::after,
-.pulse-dot::after,
 .savings-live i,
 .mk-track {
     animation: none !important;

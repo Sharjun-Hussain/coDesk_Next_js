@@ -1,0 +1,287 @@
+/* =========================================================
+   The last call: opening time at your shop
+   ========================================================= */
+
+.final-cta {
+  background: #ffd640;
+  color: #150e33;
+  overflow: hidden;
+}
+
+.final-cta-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  align-items: end;
+  gap: 48px;
+  padding-top: 90px;
+}
+
+.final-cta-text {
+  align-self: center;
+  padding-bottom: 90px;
+}
+
+.final-cta h2 {
+  font-size: clamp(44px, 5.6vw, 84px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+}
+
+.final-cta p {
+  max-width: 440px;
+  margin: 22px 0 30px;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.final-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.final-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 62px;
+  padding: 0 28px;
+  border: 0;
+  border-radius: 99px;
+  background: #150e33;
+  color: #fff;
+  font: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 0.35s cubic-bezier(0.34, 1.6, 0.5, 1);
+}
+
+.final-btn:hover {
+  transform: translateY(-3px) scale(1.03);
+}
+
+.final-btn.is-quiet {
+  background: #fff;
+  color: #150e33;
+}
+
+.final-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  max-width: 460px;
+  margin-top: 28px;
+  font-weight: 700;
+}
+
+.final-meta li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* The shop is one drawing, 660 x 484. Lengths below are in its units. */
+
+.fc-shop {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.fc-shop text {
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.fc-shop text[font-size="38"] {
+  font-size: 38px;
+}
+
+.fc-shop text[font-size="25"] {
+  font-size: 25px;
+}
+
+.fc-shop text[font-size="17"] {
+  font-size: 17px;
+}
+
+.fc-shop :is(.fc-pop, .fc-flag, .fc-open, .fc-closed, .fc-awning, .fc-leg) {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+
+.fc-shop :is(.fc-awning, .fc-flag, .fc-leg) {
+  transform-origin: 50% 0;
+}
+
+.fc-shutter {
+  transform: translateY(-268px);
+}
+
+.fc-closed {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .is-live :is(.fc-sun, .fc-shutter, .fc-light, .fc-pop, .fc-open, .fc-closed, .fc-awning, .fc-walk, .fc-flag) {
+    animation: 0.6s cubic-bezier(0.3, 1.4, 0.5, 1) var(--t, 0s) both;
+  }
+
+  .is-live .fc-sun {
+    animation-name: fc-sun;
+    animation-duration: 1.8s;
+    animation-timing-function: var(--ease);
+  }
+
+  .is-live .fc-shutter {
+    animation-name: fc-shutter;
+    animation-duration: 1.5s;
+    animation-timing-function: cubic-bezier(0.6, 0, 0.2, 1);
+  }
+
+  .is-live .fc-light {
+    animation-name: fc-light;
+    animation-timing-function: steps(3);
+    animation-duration: 0.4s;
+  }
+
+  .is-live .fc-pop {
+    animation-name: fc-pop;
+  }
+
+  .is-live .fc-awning,
+  .is-live .fc-flag {
+    animation-name: fc-unroll;
+  }
+
+  .is-live .fc-closed {
+    animation: fc-turn-away 0.3s ease-in var(--t) both;
+  }
+
+  .is-live .fc-open {
+    animation-name: fc-turn-in;
+  }
+
+  .is-live .fc-walk {
+    animation-name: fc-walk;
+    animation-duration: 1.6s;
+    animation-timing-function: linear;
+  }
+
+  .is-live .fc-leg {
+    animation: fc-step 0.4s ease-in-out var(--t) 4;
+  }
+
+  .is-live .fc-leg.is-back {
+    animation-direction: reverse;
+  }
+
+  .ms.is-paused .ms-canvas *,
+  .ms.is-paused .ms-canvas {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes fc-sun {
+  from {
+    transform: translateY(330px);
+  }
+}
+
+@keyframes fc-shutter {
+  from {
+    transform: none;
+  }
+}
+
+@keyframes fc-light {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes fc-pop {
+  from {
+    transform: scale(0);
+  }
+}
+
+@keyframes fc-unroll {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes fc-turn-away {
+  from {
+    transform: none;
+    opacity: 1;
+  }
+  99% {
+    opacity: 1;
+  }
+  to {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+}
+
+@keyframes fc-turn-in {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes fc-walk {
+  from {
+    transform: translateX(var(--from));
+  }
+}
+
+@keyframes fc-step {
+  25% {
+    transform: rotate(20deg);
+  }
+  75% {
+    transform: rotate(-20deg);
+  }
+}
+
+@media (max-width: 1000px) {
+  .final-cta-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+    padding-top: 72px;
+  }
+
+  .final-cta-text {
+    padding-bottom: 0;
+  }
+
+  .final-cta .ms {
+    width: min(100%, 660px);
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .final-btn {
+    width: 100%;
+  }
+
+  .final-meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    font-size: 15px;
+  }
+}
