@@ -98,11 +98,9 @@ export default function PartnerForm() {
             value={partnerType}
             onChange={(e) => setPartnerType(e.target.value)}
           >
-            <option value="Referral Partner">
-              Referral Partner (20% recurring)
-            </option>
+            <option value="Referral Partner">Referral Partner</option>
             <option value="Reseller & Implementation Partner">
-              Reseller &amp; Implementation (25%-30% margin)
+              Reseller &amp; Implementation
             </option>
           </select>
         </label>

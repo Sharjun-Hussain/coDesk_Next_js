@@ -1092,15 +1092,6 @@
   color: var(--muted-2);
 }
 
-.partner-track-reward {
-  font-family: var(--font-body);
-  font-size: var(--fs-xs);
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--accent);
-}
-
 .partner-track h2 {
   font-family: var(--font-display);
   font-size: var(--fs-2xl);

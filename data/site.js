@@ -572,7 +572,7 @@ export const FULL_FAQS = [
   {
     category: "Pricing & Onboarding",
     q: "How can accountants, POS dealers or IT agencies join the Partner Program?",
-    a: "Visit our Partner Program page (/partners) to apply as a Referral Partner (20% recurring commission) or Reseller & Implementation Partner (25%-30% wholesale margin).",
+    a: "Visit our Partner Program page (/partners) to apply as a Referral Partner or Reseller & Implementation Partner.",
   },
 ];
 

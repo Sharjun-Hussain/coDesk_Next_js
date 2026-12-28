@@ -197,7 +197,7 @@ const siteNavJsonLd = {
       "@type": "SiteNavigationElement",
       position: 5,
       name: "Partner Program",
-      description: "Earn recurring commissions as a CoDesk referral or reseller partner in Sri Lanka.",
+      description: "Join CoDesk as a referral or reseller partner in Sri Lanka.",
       url: `${SITE.url}/partners`,
     },
     {

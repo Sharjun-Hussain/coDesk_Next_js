@@ -7,7 +7,7 @@ import { SITE } from "@/data/site";
 export const metadata = pageMeta({
   title: "ERP Partner & Reseller Program Sri Lanka",
   description:
-    "Join the CoDesk Partner Program. Accountants, IT consultants and POS hardware dealers earn recurring commissions or reseller margins.",
+    "Join the CoDesk Partner Program for accountants, IT consultants and POS hardware dealers helping SMEs move to CoDesk Cloud ERP.",
   path: "/partners",
 });
 
@@ -29,12 +29,10 @@ const TRACKS = [
   {
     code: "01",
     name: "Referral Partner",
-    reward: "20% recurring commission",
     audience: "Accountants, audit firms & business advisors",
     summary:
       "Introduce SME clients who need POS, inventory, HRM or VAT-ready accounting. Our Colombo team handles the demo, migration and ongoing support.",
     points: [
-      "20% monthly recurring payout per active client",
       "Zero technical support or setup burden",
       "Dedicated partner manager in Colombo",
       "CoDesk partner badge & client sandbox access",
@@ -43,12 +41,10 @@ const TRACKS = [
   {
     code: "02",
     name: "Reseller & Implementation Partner",
-    reward: "25%-30% partner margin",
     audience: "POS hardware dealers, IT agencies & ERP consultants",
     summary:
       "Bundle CoDesk with receipt printers, barcode scanners or setup services. You own the client relationship, training and local deployment.",
     points: [
-      "25%-30% wholesale discount on all LKR plans",
       "Bundle with POS hardware & onsite training",
       "Priority partner technical escalation",
       "Multi-client partner console & billing",
@@ -78,12 +74,12 @@ export default function PartnersPage() {
           <h1>
             Grow with CoDesk.
             <br />
-            Earn recurring revenue.
+            Partner with us.
           </h1>
           <p>
             Built for accountants, IT consultants and POS hardware
             vendors. Help SMEs replace spreadsheets and legacy tools with
-            CoDesk Cloud ERP - and build predictable monthly income.
+            CoDesk Cloud ERP.
           </p>
         </header>
 
@@ -92,7 +88,6 @@ export default function PartnersPage() {
             <div className="partner-track" key={track.code}>
               <div className="partner-track-top">
                 <span className="partner-track-code">{track.code}</span>
-                <span className="partner-track-reward">{track.reward}</span>
               </div>
               <h2>{track.name}</h2>
               <span className="partner-track-audience">{track.audience}</span>
