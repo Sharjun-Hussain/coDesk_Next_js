@@ -1,6 +1,87 @@
+import { memo } from "react";
+
 /* Each shop is drawn on a 160 x 150 plot. `.w` is a window that lights up,
    `.stock` the boxes that ShopStory carries away. */
 const SHOPS = {
+  restaurant: (
+    <>
+      <path fill="#8d2a14" d="M118 4h16v36h-16z" />
+      <g className="smoke" fill="#f3e6df">
+        <circle cx="126" cy="-3" r="7" />
+        <circle cx="126" cy="-3" r="7" />
+        <circle cx="126" cy="-3" r="7" />
+      </g>
+      <path className="wall" fill="#e8502a" d="M12 44h136v106H12z" />
+      <path fill="#8d2a14" d="M4 46l16-24h120l16 24z" />
+      <circle cx="80" cy="32" r="19" fill="#fff" />
+      <path stroke="#e8502a" strokeWidth="3" d="M66 20v8q0 5 5 5t5-5v-8M71 20v25M90 45V20q-6 4-6 14h6" fill="none" />
+      <path className="w" d="M24 62h66v50H24z" />
+      <path fill="#6b1d0c" d="M102 82h34v68h-34z" />
+    </>
+  ),
+  hardware: (
+    <>
+      <path className="wall" fill="#f2b705" d="M12 40h136v110H12z" />
+      <path fill="#150e33" d="M6 24h148v24H6z" />
+      <path fill="#ffd640" d="M58 33h34v7H58zM88 28h14v17H88z" />
+      <path className="w" d="M22 60h56v44H22z" />
+      <path fill="#7a5a00" d="M92 72h44v78H92z" />
+      <path fill="#9c7400" d="M92 82h44v4H92zM92 96h44v4H92z" />
+    </>
+  ),
+  clothing: (
+    <>
+      <path className="wall" fill="#8a45ff" d="M14 26h132v124H14z" />
+      <path fill="#fff" d="M8 40h144l-7 18H15z" />
+      <path fill="#c9a6ff" d="M36 40h22l-2 18H34zM80 40h22l2 18H80zM124 40h28l-7 18h-17z" />
+      <path stroke="#ff9bd2" strokeWidth="5" fill="none" d="M74 0c0-9 13-8 12 0 0 4-6 4-6 9L54 23h52L80 9" />
+      <path className="w" d="M24 70h72v56H24z" />
+      <path fill="#3d1391" d="M106 78h30v72h-30z" />
+    </>
+  ),
+  bakery: (
+    <>
+      <path className="wall" fill="#f5c48a" d="M12 44h136v106H12z" />
+      <path fill="#a85413" d="M4 48C10 16 150 16 156 48z" />
+      <path fill="#ffe3bd" d="M52 40c0-20 56-20 56 0z" />
+      <path stroke="#a85413" strokeWidth="4" d="M68 29l4 8M80 26v10M92 29l-4 8" />
+      <path className="w" d="M22 66h70v44H22z" />
+      <path fill="#8a4310" d="M22 110h70v8H22zM104 80h32v70h-32z" />
+    </>
+  ),
+  electronics: (
+    <>
+      <path className="wall" fill="#1f7ae0" d="M16 22h128v128H16z" />
+      <path fill="#0b3a75" d="M10 14h140v26H10z" />
+      <path fill="#7df5c8" d="M84 16l-14 13h9l-4 9 15-13h-9z" />
+      <path className="w" d="M26 52h70v58H26z" />
+      <path fill="#0b3a75" d="M106 70h28v80h-28z" />
+    </>
+  ),
+  parts: (
+    <>
+      <path className="wall" fill="#6b7694" d="M8 40h144v110H8z" />
+      <path fill="#e0245e" d="M8 30h144v18H8z" />
+      <circle cx="80" cy="34" r="22" fill="#150e33" />
+      <circle cx="80" cy="34" r="10" fill="#dfe4f3" />
+      <path className="w" d="M18 66h54v40H18z" />
+      <path fill="#343c52" d="M84 74h58v76H84z" />
+      <path fill="#4a546f" d="M84 84h58v4H84zM84 98h58v4H84z" />
+    </>
+  ),
+  furniture: (
+    <>
+      <path className="wall" fill="#a8683d" d="M10 52h140v98H10z" />
+      <path fill="#5c3319" d="M2 54L80 14l78 40z" />
+      <path fill="#ffd640" d="M66 32h28v6H66zM68 38h4v10h-4zM88 38h4v10h-4z" />
+      <path className="w" d="M20 66h80v62H20z" />
+      <path fill="#4a2712" d="M110 80h30v70h-30z" />
+      <g className="stock">
+        <path fill="#17a2b8" d="M34 100h52v14H34z" />
+        <path fill="#0e7383" d="M28 106h10v20H28zM82 106h10v20H82zM38 114h44v10H38z" />
+      </g>
+    </>
+  ),
   pharmacy: (
     <>
       <path className="wall" fill="#1fa37b" d="M20 40h120v110H20z" />
@@ -33,7 +114,7 @@ const SHOPS = {
       <path className="stock" fill="#ffd9a8" d="M96 128h16v22H96zM114 134h16v16h-16z" />
     </>
   ),
-  retail: (
+  grocery: (
     <>
       <path className="wall" fill="#d92b6a" d="M12 34h136v116H12z" />
       <path fill="#ffd640" d="M34 12h92v24H34z" />
@@ -42,18 +123,6 @@ const SHOPS = {
       <path fill="#ff7aa8" d="M23 52h19l-4 24H20zM61 52h19v24H61zM99 52h19l2 24h-19zM137 52h19l-8 24h-9z" />
       <path className="w" d="M22 88h62v40H22z" />
       <path fill="#7d0f38" d="M98 88h38v62H98z" />
-    </>
-  ),
-  ecommerce: (
-    <>
-      <path className="wall" fill="#8a45ff" d="M26 24h108v126H26z" />
-      <path className="w" d="M38 38h84v52H38z" />
-      <path fill="#fff" d="M62 52h36l-5 20H67z" />
-      <circle cx="71" cy="79" r="4" fill="#fff" />
-      <circle cx="90" cy="79" r="4" fill="#fff" />
-      <path fill="#4a16a8" d="M38 100h40v50H38z" />
-      <path className="stock" fill="#e2b071" d="M88 122h30v28H88z" />
-      <path className="stock" fill="#b98243" d="M100 122h6v28h-6z" />
     </>
   ),
   wholesale: (
@@ -66,11 +135,12 @@ const SHOPS = {
   ),
 };
 
-export function ShopArt({ id, children }) {
+/* Remembered, so only the shops that change are drawn again. */
+export const ShopArt = memo(function ShopArt({ id, children }) {
   return (
     <svg viewBox="0 -14 160 164" aria-hidden="true">
       {SHOPS[id]}
       {children}
     </svg>
   );
-}
+});

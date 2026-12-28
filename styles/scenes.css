@@ -467,7 +467,9 @@
 }
 
 .is-paused,
-.is-paused * {
+.is-paused *,
+.is-paused *::before,
+.is-paused *::after {
   animation-play-state: paused !important;
 }
 
@@ -1467,9 +1469,48 @@
   --night: #1b1145;
 }
 
+.street-tabs {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.street-tabs .suites-tab {
+  text-align: center;
+}
+
+.street-tabs .suites-tab:not(.is-active) {
+  background: #fff;
+  color: #150e33;
+}
+
+.street-tabs .suites-tab:not(.is-active):hover {
+  background: #e9e3fb;
+}
+
+.street-tabs .suites-liquid {
+  animation-duration: 8.8s;
+}
+
+/* The street is longer than the picture. --cam is how many shops it has moved
+   along, so the open one stays near the middle. */
+.street-scene {
+  --show: 6;
+  --pad: 26px;
+  --one: calc((100cqw - 2 * var(--pad)) / var(--show));
+  --cam: clamp(0, var(--at) - (var(--show) - 1) / 2, var(--n) - var(--show));
+  --drive: 1.2s cubic-bezier(0.45, 0, 0.2, 1);
+}
+
+.street {
+  container-type: inline-size;
+}
+
 .street-scene {
   position: relative;
-  padding: 70px 26px 0;
+  padding: 70px var(--pad) 0;
   border-radius: 36px 36px 0 0;
   background: linear-gradient(#130c2e, #4a2a9c 78%, #8a4fd0);
   overflow: hidden;
@@ -1516,6 +1557,9 @@
   z-index: 1;
   display: grid;
   grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  width: calc(var(--one) * var(--n));
+  transform: translateX(calc(var(--one) * var(--cam) * -1));
+  transition: transform var(--drive);
 }
 
 .street-shop {
@@ -1523,8 +1567,6 @@
   flex-direction: column-reverse;
   gap: 12px;
   padding: 0 7px;
-  border: 0;
-  background: none;
   color: #ddd2ff;
   font-size: 16px;
   font-weight: 700;
@@ -1624,23 +1666,29 @@
 .street-road {
   position: relative;
   height: 74px;
-  margin: 0 -26px;
-  background: linear-gradient(90deg, #ffd640 50%, transparent 50%) 0 44px / 64px 5px repeat-x, #150e33;
+  margin: 0 calc(var(--pad) * -1);
+  background: #150e33;
+}
+
+.street-dashes {
+  position: absolute;
+  top: 44px;
+  left: 0;
+  width: calc(var(--one) * var(--n) + var(--pad) * 2);
+  height: 5px;
+  background: linear-gradient(90deg, #ffd640 50%, transparent 50%) 0 0 / 64px 5px repeat-x;
+  transform: translateX(calc(var(--one) * var(--cam) * -1));
+  transition: transform var(--drive);
 }
 
 /* The truck drives to the open shop. */
-.street-road {
-  container-type: inline-size;
-}
-
 .street-van {
-  --stop: calc(26px + (100cqw - 52px) / var(--n) * (var(--at) + 0.5) - 48px);
   position: absolute;
   bottom: 20px;
   left: 0;
   width: 96px;
-  transform: translateX(var(--stop));
-  transition: transform 1.2s cubic-bezier(0.45, 0, 0.2, 1);
+  transform: translateX(calc(var(--pad) + var(--one) * (var(--at) - var(--cam) + 0.5) - 50%));
+  transition: transform var(--drive);
 }
 
 .street-van svg {
@@ -1763,6 +1811,12 @@
   animation-duration: 2.8s;
 }
 
+.so-hot {
+  opacity: 0;
+  transform-origin: 50% 100%;
+  animation: st-hot 1.8s var(--t) both;
+}
+
 .so-expire {
   animation-name: st-expire;
   animation-duration: 3.4s;
@@ -1874,6 +1928,26 @@
   100% {
     opacity: 0;
     transform: translateY(-14px) scale(0.6);
+  }
+}
+
+@keyframes st-hot {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  15%,
+  45%,
+  75% {
+    opacity: 1;
+    transform: scale(1, 1.1);
+  }
+  30%,
+  60%,
+  88% {
+    opacity: 1;
+    transform: scale(1, 0.8);
   }
 }
 
@@ -2164,6 +2238,14 @@
     right: 0;
   }
 
+  .street-tabs {
+    display: flex;
+    margin-inline: calc((100vw - var(--container)) / -2);
+    padding-inline: calc((100vw - var(--container)) / 2);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
   .street-panel {
     grid-template-columns: minmax(0, 1fr);
     gap: 28px;
@@ -2401,14 +2483,10 @@
 
   /* Three shops at a time; the row slides to the open one. */
   .street-scene {
-    padding: 54px 0 0;
+    --show: 3;
+    --pad: 0px;
+    padding-top: 54px;
     border-radius: 26px 26px 0 0;
-  }
-
-  .street-shops {
-    width: 200%;
-    translate: calc(-50% * clamp(0, (var(--at) - 1) / 3, 1)) 0;
-    transition: translate 0.8s cubic-bezier(0.5, 0, 0.2, 1);
   }
 
   .street-shop {
@@ -2422,12 +2500,13 @@
 
   .street-road {
     height: 62px;
-    margin: 0;
-    background-position: 0 38px;
+  }
+
+  .street-dashes {
+    top: 38px;
   }
 
   .street-van {
-    --stop: calc(100cqw / 6 * (1 + 2 * (var(--at) - 3 * clamp(0, (var(--at) - 1) / 3, 1))) - 36px);
     width: 72px;
   }
 

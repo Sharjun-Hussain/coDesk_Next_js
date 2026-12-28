@@ -10,6 +10,7 @@ import { useAutoTabs } from "./useAutoTabs";
 
 /* One shop: the truck arrives, then its four steps. */
 const STORY_MS = 8800;
+const ROUTES = ["distribution", "furniture"]; // the truck goes out and comes back
 
 export default function Industries() {
   const { ref, active, pick, onKeyDown, auto, visible } = useAutoTabs(INDUSTRIES.length, STORY_MS);
@@ -42,6 +43,16 @@ export default function Industries() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // On phones the names are one long row: keep the open one in view.
+  useEffect(() => {
+    const row = ref.current.querySelector('[role="tablist"]');
+    const tab = row.children[active];
+    row.scrollTo({
+      left: tab.offsetLeft - (row.clientWidth - tab.offsetWidth) / 2,
+      behavior: "smooth",
+    });
+  }, [active, ref]);
+
   return (
     <section
       className="industries section"
@@ -64,26 +75,38 @@ export default function Industries() {
         </div>
 
         <div className={`street${visible ? "" : " is-paused"}`} ref={ref}>
+          <div className="street-tabs" role="tablist" aria-label="Industries" onKeyDown={onKeyDown}>
+            {INDUSTRIES.map((industry, index) => (
+              <button
+                key={industry.id}
+                type="button"
+                role="tab"
+                id={`street-tab-${industry.id}`}
+                aria-selected={index === active}
+                aria-controls={`street-panel-${industry.id}`}
+                tabIndex={index === active ? 0 : -1}
+                className={`suites-tab${index === active ? " is-active" : ""}${
+                  index === active && auto ? " is-filling" : ""
+                }`}
+                style={{ "--c": industry.color }}
+                onClick={() => pick(index)}
+              >
+                {index === active && auto && <i className="suites-liquid" aria-hidden="true" />}
+                {industry.short}
+              </button>
+            ))}
+          </div>
+
           <div
             className="street-scene"
             style={{ "--at": active, "--n": INDUSTRIES.length }}
           >
             <div className="street-stars" aria-hidden="true" />
-            <div
-              className="street-shops"
-              role="tablist"
-              aria-label="Industries"
-              onKeyDown={onKeyDown}
-            >
+            {/* The names above do the same for the keyboard and screen readers. */}
+            <div className="street-shops" aria-hidden="true">
               {INDUSTRIES.map((industry, index) => (
-                <button
+                <div
                   key={industry.id}
-                  type="button"
-                  role="tab"
-                  id={`street-tab-${industry.id}`}
-                  aria-selected={index === active}
-                  aria-controls={`street-panel-${industry.id}`}
-                  tabIndex={index === active ? 0 : -1}
                   className={`street-shop${index === active ? " is-active" : ""}`}
                   onClick={() => pick(index)}
                 >
@@ -91,17 +114,18 @@ export default function Industries() {
                     {index === active && <ShopStory id={industry.id} key={trip.run} />}
                   </ShopArt>
                   <span>{industry.short}</span>
-                </button>
+                </div>
               ))}
             </div>
             <div className="street-road" aria-hidden="true">
+              <i className="street-dashes" />
               <div className={`street-van${trip.back ? " is-back" : ""}`}>
                 <div
                   className={[
                     "street-drive",
                     trip.first && "is-first",
                     trip.run === 0 && "is-driving",
-                    INDUSTRIES[active].id === "distribution" && "is-route",
+                    ROUTES.includes(INDUSTRIES[active].id) && "is-route",
                   ]
                     .filter(Boolean)
                     .join(" ")}
@@ -150,7 +174,7 @@ export default function Industries() {
               </div>
               <ol className="street-flow" key={index === active ? trip.run : 0}>
                 {industry.flow.map((step, i) => (
-                  <li className="street-step" key={step.label} style={{ "--t": `${2.45 + i * 1.7}s` }}>
+                  <li className="street-step" key={step.label} style={{ "--t": `${2.7 + i * 1.7}s` }}>
                     <i aria-hidden="true">
                       <Check size={20} />
                     </i>

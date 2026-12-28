@@ -47,7 +47,7 @@ function Tick({ t, x, y }) {
 }
 
 /* Someone walks to the door, goes in, and comes out with a bag. */
-function Customer({ t, door, shirt = "#ffd640" }) {
+function Customer({ t, out = t + 0.7, door, shirt = "#ffd640", bag: carries = true }) {
   const person = (bag) => (
     <g className="so-steps">
       <path fill="#150e33" d={`M${door - 6} 130h5v20h-5zM${door + 1} 130h5v20h-5z`} />
@@ -62,8 +62,8 @@ function Customer({ t, door, shirt = "#ffd640" }) {
       <Move k="enter" t={t - 1}>
         {person(false)}
       </Move>
-      <Move k="leave" t={t + 0.7}>
-        {person(true)}
+      <Move k="leave" t={out}>
+        {person(carries)}
       </Move>
     </>
   );
@@ -91,9 +91,153 @@ const Goods = ({ t, x, y, fill, k = "pop" }) => (
   </Move>
 );
 
+const Shirt = ({ t, x, y, fill, k = "pop" }) => (
+  <Move k={k} t={t}>
+    <path
+      fill={fill}
+      d={`M${x - 6} ${y - 14}l-7 5 4 7 3-2v18h12V${y - 4}l3 2 4-7-7-5q-6 5-12 0z`}
+    />
+  </Move>
+);
+
+const Bun = ({ t, x, y, k = "pop" }) => (
+  <Move k={k} t={t}>
+    <path fill="#c46a1c" d={`M${x - 10} ${y}c-2-18 22-18 20 0z`} />
+    <path stroke="#ffe3bd" strokeWidth="2" d={`M${x - 4} ${y - 10}l2 5M${x + 3} ${y - 10}l2 5`} />
+  </Move>
+);
+
+const Phone = ({ t, x, y, k = "pop" }) => (
+  <Move k={k} t={t}>
+    <rect x={x - 8} y={y - 30} width="16" height="30" rx="3" fill="#150e33" />
+    <rect x={x - 6} y={y - 27} width="12" height="22" fill="#7df5c8" />
+  </Move>
+);
+
+const Tyre = ({ t, x, y, k = "pop" }) => (
+  <Move k={k} t={t}>
+    <circle cx={x} cy={y - 11} r="11" fill="#150e33" />
+    <circle cx={x} cy={y - 11} r="5" fill="#cfd6ea" />
+  </Move>
+);
+
 const [ONE, TWO, THREE, FOUR] = STEPS;
 
 const STORIES = {
+  /* A guest sits down, the kitchen cooks, the plate arrives, the bill. */
+  restaurant: (
+    <>
+      <Customer t={ONE} out={FOUR + 0.4} door={119} bag={false} />
+      <Pill t={ONE + 0.3} x={57} y={76} w={62} fill="#150e33" color="#fff">
+        Table 4
+      </Pill>
+      <Move k="hot" t={TWO}>
+        <path fill="#ffb020" d="M40 110c-10-12 4-16 2-24 10 6 14 16 6 24z" />
+        <path fill="#e8502a" d="M58 110c-10-12 4-16 2-24 10 6 14 16 6 24z" />
+      </Move>
+      <Move k="pop" t={THREE}>
+        <ellipse cx="57" cy="106" rx="27" ry="6" fill="#fff" stroke="#cfc6e8" />
+        <path fill="#04805a" d="M38 104c4-12 14-12 18-2z" />
+        <path fill="#c46a1c" d="M50 104c2-18 24-18 26 0z" />
+      </Move>
+      <Pill t={FOUR} x={125} y={62} w={72}>
+        Rs 3,850
+      </Pill>
+    </>
+  ),
+  /* Bulk stock in, cut to length, the bill, long pipes on the truck. */
+  hardware: (
+    <>
+      <Parcel k="store" t={ONE} x={114} y={136} />
+      <Parcel k="store" t={ONE + 0.35} x={114} y={136} />
+      <Move k="pop" t={TWO}>
+        <path fill="#8b93a8" d="M26 72h48v7H26z" />
+        <path fill="#c46a1c" d="M26 84h36v6H26z" />
+      </Move>
+      <Move k="pop" t={TWO + 0.4}>
+        <path fill="#fff" d="M26 94h48v9H26z" />
+        <path stroke="#e0245e" strokeWidth="2" d="M32 94v5M40 94v7M48 94v5M56 94v7M64 94v5" />
+      </Move>
+      <Customer t={THREE} door={114} shirt="#ff7a1a" bag={false} />
+      <Pill t={THREE + 0.3} x={110} y={60} w={76}>
+        Rs 8,600
+      </Pill>
+      <Parcel k="load" t={FOUR} x={114} y={138} size={24} />
+      <Tick t={FOUR + 0.7} x={30} y={64} />
+    </>
+  ),
+  /* New styles, shirts in the window, a sale, one swapped for another. */
+  clothing: (
+    <>
+      <Parcel k="store" t={ONE} x={121} y={136} />
+      <Parcel k="store" t={ONE + 0.35} x={121} y={136} />
+      <Shirt t={TWO} x={40} y={98} fill="#e0245e" />
+      <Shirt t={TWO + 0.2} x={62} y={98} fill="#04805a" k="expire" />
+      <Shirt t={TWO + 0.4} x={83} y={98} fill="#1772d8" />
+      <Customer t={THREE} door={121} shirt="#7df5c8" />
+      <Pill t={THREE + 0.3} x={112} y={66} w={76}>
+        Rs 2,950
+      </Pill>
+      <Shirt t={FOUR + 0.6} x={62} y={98} fill="#ff7a1a" />
+    </>
+  ),
+  /* The recipe, warm buns, a sale, the last one counted out. */
+  bakery: (
+    <>
+      <Paper t={ONE} x={42} y={92} />
+      <Bun t={TWO} x={50} y={110} />
+      <Bun t={TWO + 0.2} x={66} y={110} k="expire" />
+      <Bun t={TWO + 0.4} x={81} y={110} />
+      <Customer t={THREE} door={120} shirt="#e0245e" />
+      <Pill t={THREE + 0.3} x={112} y={66} w={62}>
+        Rs 480
+      </Pill>
+      <Tick t={FOUR + 0.5} x={72} y={82} />
+    </>
+  ),
+  /* Phones in, each with its number, a sale, the warranty. */
+  electronics: (
+    <>
+      <Parcel k="store" t={ONE} x={120} y={136} />
+      <Parcel k="store" t={ONE + 0.35} x={120} y={136} />
+      <Phone t={TWO} x={39} y={106} />
+      <Phone t={TWO + 0.2} x={60} y={106} />
+      <Phone t={TWO + 0.4} x={81} y={106} />
+      <Customer t={THREE} door={120} />
+      <Pill t={THREE + 0.3} x={104} y={58} w={84}>
+        Rs 84,900
+      </Pill>
+      <Tick t={FOUR} x={60} y={91} />
+    </>
+  ),
+  /* Parts in, tyres on the rack, a sale, the gap filled again. */
+  parts: (
+    <>
+      <Parcel k="store" t={ONE} x={113} y={136} />
+      <Parcel k="store" t={ONE + 0.35} x={113} y={136} />
+      <Tyre t={TWO} x={31} y={104} />
+      <Tyre t={TWO + 0.2} x={58} y={104} k="expire" />
+      <Customer t={THREE} door={113} shirt="#1fa37b" />
+      <Pill t={THREE + 0.3} x={110} y={62} w={76}>
+        Rs 6,200
+      </Pill>
+      <Tyre t={FOUR + 0.6} x={58} y={104} />
+    </>
+  ),
+  /* The quote, the order, the sofa drives off, the money. */
+  furniture: (
+    <>
+      <Paper t={ONE} x={42} y={86} />
+      <Tick t={TWO - 0.4} x={58} y={104} />
+      <Move k="load" t={TWO} style={{ "--x": "18px", "--y": "50px" }}>
+        <path fill="#17a2b8" d="M34 100h52v14H34z" />
+        <path fill="#0e7383" d="M28 106h10v20H28zM82 106h10v20H82zM38 114h44v10H38z" />
+      </Move>
+      <Pill t={FOUR} x={110} y={74} w={88} fill="#ffd640">
+        Rs 68,000
+      </Pill>
+    </>
+  ),
   /* Delivery, medicine on the shelf, a customer, the old one taken off. */
   pharmacy: (
     <>
@@ -144,7 +288,7 @@ const STORIES = {
     </>
   ),
   /* Delivery, shelf filled, a sale empties one place, it is filled again. */
-  retail: (
+  grocery: (
     <>
       <Parcel k="store" t={ONE} x={117} y={136} />
       <Parcel k="store" t={ONE + 0.35} x={117} y={136} />
@@ -157,21 +301,6 @@ const STORIES = {
         Rs 1,240
       </Pill>
       <Goods t={FOUR + 0.5} x={61} y={126} fill="#e0245e" />
-    </>
-  ),
-  /* Channels join in, an order, the parcel goes out, one comes back. */
-  ecommerce: (
-    <>
-      {["#5fbf3f", "#ff7a1a", "#1772d8"].map((fill, i) => (
-        <Move k="pop" t={ONE + i * 0.25} key={fill}>
-          <circle cx={50 + i * 30} cy="24" r="11" fill={fill} stroke="#fff" strokeWidth="3" />
-        </Move>
-      ))}
-      <Pill t={TWO} y={104} w={86} fill="#ffd640">
-        New order
-      </Pill>
-      <Parcel k="load" t={THREE} x={103} y={136} size={28} />
-      <Parcel k="store" t={FOUR} x={58} y={136} />
     </>
   ),
   /* The quote, the credit check, the goods, the money. */
