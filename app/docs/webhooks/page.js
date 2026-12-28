@@ -1,12 +1,13 @@
 import ResourcePage from "@/components/ResourcePage";
+import { pageMeta } from "@/data/seo";
 import { SITE } from "@/data/site";
 
-export const metadata = {
+export const metadata = pageMeta({
   title: "Webhook Documentation",
   description:
-    "Set up CoDesk webhooks end to end: outbound CRM event subscriptions with HMAC signatures, plus inbound Shopify, WooCommerce, WhatsApp, lead-capture and custom storefront webhooks.",
-  alternates: { canonical: "/docs/webhooks" },
-};
+    "Set up CoDesk webhooks: signed outbound CRM events, plus inbound Shopify, WooCommerce, WhatsApp, lead-capture and custom storefront webhooks.",
+  path: "/docs/webhooks",
+});
 
 const breadcrumbJsonLd = {
   "@context": "https://schema.org",
@@ -477,7 +478,7 @@ def hook():
       {
         tag: "Status",
         title: "System status",
-        detail: "Live uptime for the API and webhook delivery.",
+        detail: "How to report an issue, plus offline mode and maintenance windows.",
         href: "/status",
       },
     ],

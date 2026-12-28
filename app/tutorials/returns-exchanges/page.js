@@ -1,12 +1,13 @@
 import TutorialPage from "@/components/TutorialPage";
+import { pageMeta } from "@/data/seo";
 import { SITE } from "@/data/site";
 
-export const metadata = {
-  title: "Tutorial · Returns, exchanges & exchange slips",
+export const metadata = pageMeta({
+  title: "Sales Returns, Exchanges & Slips",
   description:
-    "Handle goods coming back in CoDesk: sales returns that restore stock and reverse revenue, the exchange slip workflow with its policy window, what the exchange counter enforces, and how loyalty points and promotions unwind on a return.",
-  alternates: { canonical: "/tutorials/returns-exchanges" },
-};
+    "Handle returned goods in CoDesk: restore stock, reverse revenue, issue exchange slips within your policy period and adjust loyalty points.",
+  path: "/tutorials/returns-exchanges",
+});
 
 const sections = [
   {

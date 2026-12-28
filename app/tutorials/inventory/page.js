@@ -1,12 +1,13 @@
 import TutorialPage from "@/components/TutorialPage";
+import { pageMeta } from "@/data/seo";
 import { SITE } from "@/data/site";
 
-export const metadata = {
-  title: "Tutorial · Inventory — transfers, adjustments & batch metadata",
+export const metadata = pageMeta({
+  title: "Stock Transfers & Adjustments",
   description:
-    "Move stock between branches, correct quantities after a count, edit batch numbers and expiry dates, and keep serial/IMEI products honest — the full inventory workflow in CoDesk.",
-  alternates: { canonical: "/tutorials/inventory" },
-};
+    "Move stock between branches, correct quantities after a count, edit batch numbers and expiry dates, and keep serial and IMEI products accurate.",
+  path: "/tutorials/inventory",
+});
 
 
 const sections = [

@@ -5,25 +5,22 @@ import gsap from "gsap";
 import { ArrowUpRight, Check, Close } from "./Icons";
 import Logo from "./Logo";
 import { SITE } from "@/data/site";
+import { whatsappLink } from "@/data/whatsapp";
 
 const COPY = {
   trial: {
     kicker: "14-day free trial",
     title: "Start running\neverything.",
-    copy: "Create your workspace, import your data and put your first sale through today. No credit card required.",
-    submit: "Create my workspace",
-    successTitle: "You're in.",
-    successCopy:
-      "Check your inbox for your workspace link and onboarding checklist. A specialist will reach out within one business day.",
+    copy: "Send us your details on WhatsApp and we will set up your workspace with you. No credit card required.",
+    submit: "Request my trial on WhatsApp",
+    message: "Hi CoDesk, I would like to start a 14-day free trial.",
   },
   demo: {
     kicker: "Live demo · 20 minutes",
     title: "See CoDesk on\nyour numbers.",
     copy: "Tell us how your operation runs. We will tailor a walkthrough to your locations, stock and workflows — no slides.",
-    submit: "Book my walkthrough",
-    successTitle: "Request received.",
-    successCopy:
-      "Our team will email you within one business day with a few times. Bring your hardest operational question.",
+    submit: "Book my demo on WhatsApp",
+    message: "Hi CoDesk, I would like to book a live demo.",
   },
 };
 
@@ -51,7 +48,7 @@ export default function DemoModal() {
   const [mode, setMode] = useState("demo");
   const [plan, setPlan] = useState("");
   const [selectedModules, setSelectedModules] = useState(["Sales & POS"]);
-  const [sent, setSent] = useState(false);
+  const [sentLink, setSentLink] = useState("");
 
   const toggleModule = (mod) => {
     setSelectedModules((prev) =>
@@ -66,7 +63,7 @@ export default function DemoModal() {
       event.preventDefault();
       setMode(trigger.getAttribute("data-demo") === "trial" ? "trial" : "demo");
       setPlan(trigger.getAttribute("data-plan") || "");
-      setSent(false);
+      setSentLink("");
       setOpen(true);
     };
 
@@ -98,14 +95,12 @@ export default function DemoModal() {
         }
       }
       document.documentElement.classList.add("modal-open");
-      window.dispatchEvent(new CustomEvent("codesk:lock", { detail: true }));
       const timer = window.setTimeout(() => firstFieldRef.current?.focus(), 120);
       return () => window.clearTimeout(timer);
     }
 
     if (dialog.open) dialog.close();
     document.documentElement.classList.remove("modal-open");
-    window.dispatchEvent(new CustomEvent("codesk:lock", { detail: false }));
     return undefined;
   }, [open]);
 
@@ -122,11 +117,29 @@ export default function DemoModal() {
   const handleClose = () => {
     setOpen(false);
     document.documentElement.classList.remove("modal-open");
-    window.dispatchEvent(new CustomEvent("codesk:lock", { detail: false }));
     formRef.current?.reset();
   };
 
   const copy = COPY[mode];
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    if (data.get("website")) return; // honeypot: only bots fill this in
+
+    const link = whatsappLink(copy.message, [
+      ["Name", data.get("name")],
+      ["Company", data.get("company")],
+      ["Phone", data.get("phone")],
+      ["Email", data.get("email")],
+      ["Branches", data.get("locations")],
+      ["Modules", selectedModules.join(", ")],
+      ["Plan", plan],
+      ["Fix first", data.get("message")],
+    ]);
+    window.open(link, "_blank", "noopener,noreferrer");
+    setSentLink(link);
+  };
 
   return (
     <dialog
@@ -166,13 +179,8 @@ export default function DemoModal() {
           </ul>
 
           <div className="demo-aside-foot">
-            <div className="hero-avatars" aria-hidden="true">
-              <span style={{ background: "#8f5bff" }}>DP</span>
-              <span style={{ background: "#FF7A45" }}>AF</span>
-              <span style={{ background: "#9AA8FF" }}>RK</span>
-            </div>
             <p>
-              <strong>Trusted across industries</strong>
+              <strong>Built for Sri Lankan businesses</strong>
               <span>Retail · Distribution · SMEs</span>
             </p>
           </div>
@@ -188,27 +196,32 @@ export default function DemoModal() {
             <Close size={20} />
           </button>
 
-          {sent ? (
+          {sentLink ? (
             <div className="demo-success" role="status">
               <span className="demo-success-icon">
                 <Check size={26} />
               </span>
-              <span className="demo-kicker">Confirmed</span>
-              <h3>{copy.successTitle}</h3>
-              <p>{copy.successCopy}</p>
-              <button type="button" className="btn btn-acid btn-block" onClick={close}>
-                Back to the site
+              <span className="demo-kicker">One last step</span>
+              <h3>Press send in WhatsApp.</h3>
+              <p>
+                Your details are ready in a WhatsApp message to {SITE.phoneDisplay}.
+                We only receive them after you press send.
+              </p>
+              <a
+                className="btn btn-acid btn-block"
+                href={sentLink}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                WhatsApp didn&apos;t open? Try again
                 <ArrowUpRight size={17} />
-              </button>
+              </a>
               <a className="demo-success-mail" href={`mailto:${SITE.salesEmail}`}>
                 Prefer email? {SITE.salesEmail}
               </a>
             </div>
           ) : (
-            <form ref={formRef} className="demo-form" onSubmit={(event) => {
-              event.preventDefault();
-              setSent(true);
-            }}>
+            <form ref={formRef} className="demo-form" onSubmit={handleSubmit}>
               <div className="demo-form-head">
                 <span className="demo-form-label">Tell us about your operation</span>
                 {plan && <span className="demo-plan">Plan · {plan}</span>}
@@ -223,7 +236,7 @@ export default function DemoModal() {
                     name="name"
                     required
                     autoComplete="name"
-                    placeholder="Dilshan Perera"
+                    placeholder="Your name"
                   />
                 </label>
 
@@ -245,7 +258,7 @@ export default function DemoModal() {
                     name="phone"
                     required
                     autoComplete="tel"
-                    placeholder="+94785706441"
+                    placeholder="07X XXX XXXX"
                   />
                 </label>
 
@@ -256,7 +269,7 @@ export default function DemoModal() {
                     name="company"
                     required
                     autoComplete="organization"
-                    placeholder="Foreign Emporium"
+                    placeholder="Your business name"
                   />
                 </label>
 
@@ -314,9 +327,8 @@ export default function DemoModal() {
               </button>
 
               <p className="demo-consent">
-                By submitting you agree to our{" "}
-                <a href="/privacy">Privacy Policy</a>. We will never sell your
-                data. Unsubscribe anytime.
+                This opens WhatsApp with your details filled in. By sending them you
+                agree to our <a href="/privacy">Privacy Policy</a>.
               </p>
             </form>
           )}

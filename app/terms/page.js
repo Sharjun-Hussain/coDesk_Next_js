@@ -1,12 +1,13 @@
 import LegalPage from "@/components/LegalPage";
+import { pageMeta } from "@/data/seo";
 import { SITE } from "@/data/site";
 
-export const metadata = {
+export const metadata = pageMeta({
   title: "Terms of Service",
   description:
-    "The terms that govern your use of CoDesk Cloud ERP — trials, subscriptions, data ownership, availability and fair use.",
-  alternates: { canonical: "/terms" },
-};
+    "The terms that govern your use of CoDesk Cloud ERP: trials, subscriptions, data ownership, availability and fair use.",
+  path: "/terms",
+});
 
 const breadcrumbJsonLd = {
   "@context": "https://schema.org",

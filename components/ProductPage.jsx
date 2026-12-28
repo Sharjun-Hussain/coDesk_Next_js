@@ -67,7 +67,7 @@ function HeroAction({ action }) {
   const className = `btn ${action.primary ? "btn-acid" : "btn-ghost"}`;
   if (action.demo) {
     return (
-      <button type="button" className={className} data-demo="demo" data-magnetic>
+      <button type="button" className={className} data-demo="demo">
         {action.label}
         <ArrowUpRight size={16} />
       </button>
@@ -387,7 +387,6 @@ export default function ProductPage({
                 type="button"
                 className="btn btn-acid"
                 data-demo="demo"
-                data-magnetic
               >
                 Book a demo
                 <ArrowUpRight size={16} />

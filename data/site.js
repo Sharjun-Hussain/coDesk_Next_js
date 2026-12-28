@@ -5,32 +5,32 @@
  * an Apps Marketplace (Shopify, WooCommerce, Daraz, custom e-commerce and
  * more), and two mobile apps — CoDesk Sales and CoDesk DMS.
  *
- * NOTE: Metrics, client names and testimonials below are illustrative
- * placeholders for the demo build. Replace them with verified figures and
- * approved customer quotes before publishing.
+ * Only add metrics and testimonials here that are real and approved by the
+ * customer. The testimonials section stays hidden while the list is empty.
  */
 
 export const SITE = {
   name: "CoDesk",
   legalName: "Inzeedo (PVT) Ltd",
-  url: "https://codesk.lk",
+  url: "https://www.codesk.lk",
   tagline: "All-in-one Cloud ERP, POS, Accounting, CRM & HR Software.",
   description:
-    "All-in-one cloud ERP for growing businesses worldwide. Manage POS, sales, inventory, CRM, HR & payroll (EPF/ETF), and VAT-ready accounting—with Shopify, WooCommerce & Daraz sync.",
+    "All-in-one ERP and POS software for Sri Lankan businesses: billing, stock, CRM, EPF/ETF payroll and VAT-ready accounting. Plans from Rs 6,000 a month.",
   appUrl: "https://app.codesk.lk",
   email: "support@codesk.lk",
   salesEmail: "support@codesk.lk",
   phone: "+94785706441",
+  phoneDisplay: "078 570 6441",
   address: "Level 12, Orion City, Colombo 09, Sri Lanka",
   playStore: {
     sales: "https://play.google.com/store/apps/details?id=com.inzeedo.erp",
-    distributor:
-      "https://play.google.com/store/apps/details?id=com.inzeedo.erp.distributor",
+    distributor: "", // add the link once CoDesk DMS is live on Google Play
   },
   social: {
-    linkedin: "https://www.linkedin.com/",
-    x: "https://x.com/",
-    youtube: "https://www.youtube.com/",
+    // Paste the full profile links here; empty ones stay hidden.
+    linkedin: "",
+    x: "",
+    youtube: "",
   },
 };
 
@@ -84,170 +84,47 @@ export const CLIENTS = [
   "Coco Tree",
 ];
 
-export const STATS = [
+/** Screens in the scroll showcase. `id` is the image name in public/app. */
+export const SCENES = [
   {
-    value: 2400,
-    suffix: "+",
-    label: "Businesses run on CoDesk",
-    detail: "Retail, distribution & manufacturing",
+    id: "pos",
+    tab: "Point of sale",
+    title: "Bill in seconds, even when the line is down.",
+    body: "Scan or tap, take the payment, print the receipt. Every sale updates your stock and your accounts.",
+    points: ["Barcode and touch billing", "Offline billing", "Returns, hold and split payments"],
+    alt: "CoDesk point of sale with a product grid, a five-item cart and the Pay Now button",
   },
   {
-    value: 18,
-    suffix: "M+",
-    label: "Transactions every month",
-    detail: "Processed across 41 countries",
-  },
-  {
-    value: 99.99,
-    suffix: "%",
-    label: "Platform uptime",
-    detail: "Measured over the last 12 months",
-    decimals: 2,
-  },
-  {
-    value: 6,
-    suffix: "+",
-    label: "Sales channels, one workspace",
-    detail: "Counter, web, marketplace & mobile",
-  },
-];
-
-export const PAINS = [
-  {
-    number: "01",
-    problem: "Orders live in five dashboards.",
-    title: "Every sale. Every channel. One view.",
-    body: "Counter sales, Shopify, WooCommerce, Daraz and custom storefronts land in one order queue. Stock, payments and customer history update everywhere — without a single export.",
-    stat: "6",
-    statLabel: "channels, one workspace",
-  },
-  {
-    number: "02",
-    problem: "Month-end takes a week.",
-    title: "Accounts that update themselves.",
-    body: "Every sale, purchase and payment posts to your ledger automatically. Walk into month-end with your accounts already reconciled.",
-    stat: "6 days",
-    statLabel: "saved every month",
-  },
-  {
-    number: "03",
-    problem: "Customer history is scattered.",
-    title: "One customer. Every conversation.",
-    body: "Leads, quotes, orders, WhatsApp threads and support tickets sit on one profile — so sales and support see the same story before they reply.",
-    stat: "1",
-    statLabel: "profile per customer",
-  },
-];
-
-export const FEATURES = [
-  {
-    id: "sales",
-    icon: "receipt",
-    tag: "Sales",
-    title: "Every sale. Every channel. One queue.",
-    body: "Ring up the counter, take a field order or pull in a Shopify, WooCommerce or Daraz sale — all into one order book.",
-    bullets: ["POS & offline billing", "Marketplace orders", "Returns & exchanges"],
-    size: "wide",
-  },
-  {
-    id: "crm",
-    icon: "users",
-    tag: "CRM",
-    title: "Know the customer behind every order.",
-    body: "Leads, deals, quotes and conversations on one profile. Follow up before the trail goes cold.",
-    bullets: ["Pipeline & leads", "WhatsApp & email", "Quotes & tickets"],
-    size: "tall",
-  },
-  {
-    id: "hrm",
-    icon: "idcard",
-    tag: "HRM",
-    title: "From shift to payslip, without the spreadsheet.",
-    body: "Attendance, leave, shifts and payroll connected to the people who earn the revenue.",
-    bullets: ["Attendance & shifts", "Leave & payroll", "Performance"],
-    size: "third",
+    id: "stock",
+    tab: "Inventory",
+    title: "Know what you have, in every branch.",
+    body: "Live quantities by branch, batch and variant, so you never promise what is not on the shelf.",
+    points: ["Branch and warehouse stock", "Batches, expiry and barcodes", "Low-stock alerts"],
+    alt: "CoDesk inventory management list with branch, batch and quantity for each product",
   },
   {
     id: "accounting",
-    icon: "chart",
-    tag: "Accounting",
-    title: "Books that close themselves.",
-    body: "A full general ledger, tax-ready reports and cash-flow clarity without a single manual journal.",
-    bullets: ["Auto-posting", "Tax ready", "Multi-currency"],
-    size: "third",
+    tab: "Accounting",
+    title: "Books that keep themselves.",
+    body: "Sales, purchases and payments post to a double-entry ledger as they happen. Cash and dues are always current.",
+    points: ["Automatic journal entries", "P&L, balance sheet and VAT reports", "Cheques and bank accounts"],
+    alt: "CoDesk financial overview with cash, receivables, payables and a daily sales chart",
   },
   {
-    id: "marketplace",
-    icon: "globe",
-    tag: "Apps Marketplace",
-    title: "Plug in the tools you already sell on.",
-    body: "Shopify, WooCommerce, Daraz and custom storefronts sync products, stock and orders. One marketplace for every channel.",
-    bullets: ["Shopify", "WooCommerce", "Daraz", "Custom API"],
-    size: "third",
-  },
-  {
-    id: "intelligence",
-    icon: "spark",
-    tag: "CoDesk Intelligence",
-    title: "The next problem, spotted early.",
-    body: "Demand forecasts, margin leaks and stock-out risks surfaced before they cost you a sale.",
-    bullets: ["Demand forecast", "Margin alerts", "Anomaly detection"],
-    size: "wide",
-  },
-];
-
-export const MODULES = [
-  {
-    id: "sales",
-    index: "01",
-    label: "Sales",
-    title: "Every sale. Every channel. One truth.",
-    body: "Ring up the counter, take a field order or pull in a marketplace sale. Stock, payments and customer history update everywhere — instantly.",
-    points: [
-      "POS, quotations and invoices",
-      "Shopify, WooCommerce & Daraz orders",
-      "Returns and split payments",
-    ],
-    visual: "pos",
+    id: "ledger",
+    tab: "Customer credit",
+    title: "See who owes you, and how much.",
+    body: "One ledger for every customer with credit limits, balances and payments. No more credit book.",
+    points: ["Credit limits per customer", "Outstanding balances at a glance", "Record payments in one click"],
+    alt: "CoDesk customer ledger listing customers, credit limits and outstanding balances",
   },
   {
     id: "crm",
-    index: "02",
-    label: "CRM",
-    title: "Know the customer behind every order.",
-    body: "Leads, deals, quotes and conversations live on one profile, connected to the orders they actually place.",
-    points: [
-      "Pipelines, leads and deals",
-      "Quotes, tickets and follow-ups",
-      "WhatsApp, email and SMS threads",
-    ],
-    visual: "crm",
-  },
-  {
-    id: "hrm",
-    index: "03",
-    label: "HRM",
-    title: "From shift to payslip, in one system.",
-    body: "Attendance, leave, shifts and payroll connected to the people behind the numbers — no spreadsheets, no re-keying.",
-    points: [
-      "Attendance, shifts and leave",
-      "Payroll and statutory inputs",
-      "Employee documents and contracts",
-    ],
-    visual: "people",
-  },
-  {
-    id: "accounting",
-    index: "04",
-    label: "Accounting",
-    title: "Close the month before it starts.",
-    body: "A complete double-entry ledger that posts itself from sales, purchases and payments. Cash flow, P&L, balance sheet and tax — always current.",
-    points: [
-      "Automatic journals from every transaction",
-      "Receivables, payables and cheques",
-      "Tax-ready multi-currency reports",
-    ],
-    visual: "books",
+    tab: "CRM",
+    title: "Follow every deal to the finish.",
+    body: "Leads, quotes and conversations move through one clear pipeline, linked to the customer behind them.",
+    points: ["Visual sales pipeline", "WhatsApp and email threads", "Quotes, tasks and tickets"],
+    alt: "CoDesk CRM pipeline with deals in lead, contact, proposal and negotiation stages",
   },
 ];
 
@@ -294,7 +171,6 @@ export const MOBILE_APPS = [
       "Live stock and customer history",
       "Receipts by print, email or SMS",
     ],
-    screenKicker: "Field sales · Today",
     playStore: SITE.playStore.sales,
   },
   {
@@ -307,7 +183,6 @@ export const MOBILE_APPS = [
       "Shop credit ledgers",
       "Invoices, payments & delivery",
     ],
-    screenKicker: "Route R1 · Colombo North",
     playStore: SITE.playStore.distributor,
   },
 ];
@@ -447,44 +322,8 @@ export const INDUSTRIES = [
   },
 ];
 
-export const TESTIMONIALS = [
-  {
-    sector: "Distribution",
-    modules: "Sales · Accounting",
-    quote:
-      "We run the counter, Shopify and Daraz from one order book. For the first time, our stock report, sales report and bank balance match every evening.",
-    name: "Dilshan Perera",
-    role: "Chief Operating Officer",
-    company: "Northline Distribution",
-    initials: "DP",
-    metric: "6 channels",
-    metricLabel: "synced in one order book",
-  },
-  {
-    sector: "Multi-store retail",
-    modules: "Accounting · POS",
-    quote:
-      "Month-end reconciliation used to take our finance team six full days. Now every sale and expense posts automatically — we close in an afternoon.",
-    name: "Ayesha Fernando",
-    role: "Founder & Managing Director",
-    company: "Metro Mart",
-    initials: "AF",
-    metric: "6 days",
-    metricLabel: "saved every month-end",
-  },
-  {
-    sector: "Manufacturing",
-    modules: "DMS · Inventory",
-    quote:
-      "Sales, stores and accounts finally work from live numbers. Our field distributors book orders in CoDesk DMS and dispatch sees it the same second.",
-    name: "Ravi Kumar",
-    role: "Plant Director",
-    company: "Vertex Manufacturing",
-    initials: "RK",
-    metric: "32%",
-    metricLabel: "less dead stock in 90 days",
-  },
-];
+// { sector, modules, quote, name, role, company, initials, metric, metricLabel }
+export const TESTIMONIALS = [];
 
 export const PLANS = [
   {

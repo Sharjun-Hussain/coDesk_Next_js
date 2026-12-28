@@ -1,12 +1,13 @@
 import TutorialPage from "@/components/TutorialPage";
+import { pageMeta } from "@/data/seo";
 import { SITE } from "@/data/site";
 
-export const metadata = {
-  title: "Tutorial · Purchases, GRN & Purchase Returns",
+export const metadata = pageMeta({
+  title: "Purchase Orders, GRN & Returns",
   description:
-    "Run the full purchase workflow in CoDesk: supplier master, purchase order, approval, goods received note, supplier payments and returning damaged goods with credit.",
-  alternates: { canonical: "/tutorials/purchases" },
-};
+    "Run the full purchase workflow in CoDesk: suppliers, purchase orders, approval, goods received notes, supplier payments and purchase returns.",
+  path: "/tutorials/purchases",
+});
 
 
 const sections = [

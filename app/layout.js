@@ -1,69 +1,42 @@
-import "@fontsource-variable/space-grotesk";
-import "@fontsource-variable/manrope";
-import "@fontsource-variable/jetbrains-mono";
+import "@fontsource-variable/plus-jakarta-sans";
+import "@fontsource-variable/noto-sans-tamil";
 import "./globals.css";
 
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import Preloader from "@/components/Preloader";
-import RouteTransition from "@/components/RouteTransition";
-import SmoothScroll from "@/components/SmoothScroll";
+import ClientLinks from "@/components/ClientLinks";
 import Motion from "@/components/Motion";
+import SmoothScroll from "@/components/SmoothScroll";
+import WhatsAppButton from "@/components/WhatsAppButton";
 import DemoModal from "@/components/DemoModal";
+import { OG_IMAGE } from "@/data/seo";
 import { SITE } from "@/data/site";
+
+const HOME_TITLE = "Cloud ERP & POS Software Sri Lanka | CoDesk";
 
 export const metadata = {
   metadataBase: new URL(SITE.url),
-  title: {
-    default: "CoDesk | Cloud ERP, POS, Accounting, CRM & HR Software Sri Lanka",
-    template: "%s | CoDesk",
-  },
+  title: { default: HOME_TITLE, template: "%s | CoDesk" },
   description: SITE.description,
-  applicationName: "CoDesk ERP",
-  keywords: [
-    "ERP software Sri Lanka",
-    "ERP pricing Sri Lanka",
-    "cloud ERP Sri Lanka",
-    "POS software Sri Lanka",
-    "POS system price Sri Lanka",
-    "accounting software Sri Lanka",
-    "inventory management software Sri Lanka",
-    "HR and payroll software Sri Lanka",
-    "EPF ETF payroll software",
-    "CRM software for SMEs",
-    "retail POS system Colombo",
-    "pharmacy software Sri Lanka",
-    "manufacturing ERP Sri Lanka",
-    "distribution software Sri Lanka",
-    "wholesale ERP software",
-    "distributor management software Sri Lanka",
-    "CoDesk DMS",
-    "Shopify WooCommerce Daraz ERP sync",
-    "multi-branch POS software",
-    "all-in-one business software",
-    "CoDesk ERP",
-  ],
+  applicationName: "CoDesk",
   authors: [{ name: SITE.legalName, url: SITE.url }],
   creator: SITE.legalName,
   publisher: SITE.legalName,
   category: "Business Software",
-  alternates: {
-    canonical: "/",
-  },
   openGraph: {
     type: "website",
     locale: "en_LK",
-    alternateLocale: ["en_US", "en_GB"],
+    siteName: SITE.name,
     url: "/",
-    siteName: "CoDesk",
-    title: "CoDesk — Cloud ERP, POS, Accounting, CRM & HR Software for SMEs",
+    title: HOME_TITLE,
     description: SITE.description,
+    images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
-    title: "CoDesk — Cloud ERP, POS, Accounting, CRM & HR Software",
+    title: HOME_TITLE,
     description: SITE.description,
-    creator: "@codesk",
+    images: [OG_IMAGE.url],
   },
   robots: {
     index: true,
@@ -86,12 +59,11 @@ export const metadata = {
 export const viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#08090a" },
-    { media: "(prefers-color-scheme: light)", color: "#08090a" },
-  ],
-  colorScheme: "dark",
+  themeColor: "#ffffff",
+  colorScheme: "light",
 };
+
+const SOCIAL_LINKS = Object.values(SITE.social).filter(Boolean);
 
 const organizationJsonLd = {
   "@context": "https://schema.org",
@@ -111,10 +83,7 @@ const organizationJsonLd = {
     postalCode: "00900",
     addressCountry: "LK",
   },
-  areaServed: [
-    { "@type": "Country", name: "Sri Lanka" },
-    { "@type": "Place", name: "Global" },
-  ],
+  areaServed: { "@type": "Country", name: "Sri Lanka" },
   contactPoint: {
     "@type": "ContactPoint",
     telephone: SITE.phone,
@@ -123,7 +92,7 @@ const organizationJsonLd = {
     areaServed: "LK",
     availableLanguage: ["English", "Sinhala", "Tamil"],
   },
-  sameAs: [SITE.social.linkedin, SITE.social.x, SITE.social.youtube],
+  ...(SOCIAL_LINKS.length ? { sameAs: SOCIAL_LINKS } : {}),
 };
 
 const websiteJsonLd = {
@@ -137,14 +106,16 @@ const websiteJsonLd = {
   inLanguage: "en",
 };
 
+/* Runs before the first paint. A refresh inside the home hero starts again from
+   the top, so the opening plays under a clean header. A refresh further down
+   keeps its place: the small menu bar is drawn at once and the opening skipped. */
+const RESTORE_SCRIPT = `(function(){try{var c=document.documentElement.classList,n=performance.getEntriesByType("navigation")[0],t=n?n.type:"navigate",y=+sessionStorage.getItem("y:"+location.pathname)||0,h=location.hash.length>1;if(t==="reload"&&!h&&location.pathname==="/"&&y<innerHeight*.9){y=0;history.scrollRestoration="manual";var f=function(){if(scrollY)scrollTo({top:0,behavior:"instant"})};addEventListener("scroll",f);["wheel","touchstart","keydown","pointerdown"].forEach(function(e){addEventListener(e,function(){removeEventListener("scroll",f)},{once:true,passive:true})});addEventListener("load",function(){setTimeout(function(){f();removeEventListener("scroll",f)},100)})}addEventListener("pageshow",function(){setTimeout(function(){history.scrollRestoration="auto"},300)});if(h||(t!=="navigate"&&y>24))c.add("restored","at-scroll");addEventListener("pagehide",function(){sessionStorage.setItem("y:"+location.pathname,Math.round(scrollY));if(location.pathname==="/"&&scrollY<innerHeight*.9)history.scrollRestoration="manual"})}catch(e){}})()`;
+
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
       <body>
-        <noscript>
-          <style>{`.preloader{display:none!important}`}</style>
-        </noscript>
-
+        <script dangerouslySetInnerHTML={{ __html: RESTORE_SCRIPT }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
@@ -154,10 +125,9 @@ export default function RootLayout({ children }) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
         />
 
-        <SmoothScroll />
         <Motion />
-        <Preloader />
-        <RouteTransition />
+        <SmoothScroll />
+        <ClientLinks />
 
         <a className="skip-link" href="#main">
           Skip to content
@@ -166,6 +136,7 @@ export default function RootLayout({ children }) {
         <Header />
         <main id="main">{children}</main>
         <Footer />
+        <WhatsAppButton />
         <DemoModal />
       </body>
     </html>

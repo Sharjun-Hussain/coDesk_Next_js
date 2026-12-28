@@ -1,12 +1,13 @@
 import TutorialPage from "@/components/TutorialPage";
+import { pageMeta } from "@/data/seo";
 import { SITE } from "@/data/site";
 
-export const metadata = {
-  title: "Tutorial · Barcodes & labels",
+export const metadata = pageMeta({
+  title: "Set Up Barcodes & Print Labels",
   description:
-    "Set up barcodes in CoDesk: barcodes on variants, the label designer (size, layout, fields, printed history), scanner setup at the POS, and how barcode lookup finds products while billing.",
-  alternates: { canonical: "/tutorials/barcodes" },
-};
+    "Set up barcodes in CoDesk: add codes to products and variants, design and print labels, connect a scanner and find items instantly at the POS.",
+  path: "/tutorials/barcodes",
+});
 
 const sections = [
   {

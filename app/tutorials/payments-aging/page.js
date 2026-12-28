@@ -1,12 +1,13 @@
 import TutorialPage from "@/components/TutorialPage";
+import { pageMeta } from "@/data/seo";
 import { SITE } from "@/data/site";
 
-export const metadata = {
-  title: "Tutorial · Payments, bills & aging (AR/AP)",
+export const metadata = pageMeta({
+  title: "Customer & Supplier Payments, Aging",
   description:
-    "Work accounts receivable and payable in CoDesk: record customer and supplier payments, allocate them against invoices and bills, reverse mistakes safely, read party statements, and use the AR, AP and distributor aging reports with their five buckets.",
-  alternates: { canonical: "/tutorials/payments-aging" },
-};
+    "Record customer and supplier payments, match them to invoices and bills, reverse mistakes safely and read aging reports for money owed.",
+  path: "/tutorials/payments-aging",
+});
 
 
 const sections = [

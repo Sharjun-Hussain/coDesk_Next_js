@@ -1,12 +1,13 @@
 import TutorialPage from "@/components/TutorialPage";
+import { pageMeta } from "@/data/seo";
 import { SITE } from "@/data/site";
 
-export const metadata = {
-  title: "Tutorial · Payments, tenders & offline mode",
+export const metadata = pageMeta({
+  title: "Split Payments & Offline POS Billing",
   description:
-    "Take money at the CoDesk POS: the seven tender methods, split payments, credit and exchange-slip tenders, and how the offline queue records sales with no connection and syncs them exactly once when you're back.",
-  alternates: { canonical: "/tutorials/payments-offline" },
-};
+    "Take cash, card, credit and split payments at the CoDesk POS, and see how offline sales are saved and synced once when the internet returns.",
+  path: "/tutorials/payments-offline",
+});
 
 const sections = [
   {

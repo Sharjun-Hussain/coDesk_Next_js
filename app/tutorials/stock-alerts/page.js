@@ -1,12 +1,13 @@
 import TutorialPage from "@/components/TutorialPage";
+import { pageMeta } from "@/data/seo";
 import { SITE } from "@/data/site";
 
-export const metadata = {
-  title: "Tutorial · Stock alerts & inventory reports",
+export const metadata = pageMeta({
+  title: "Low-Stock Alerts & Inventory Reports",
   description:
-    "Never run out silently: per-variant and global low-stock thresholds, the daily 08:30 low-stock email digest, and the inventory report set — insights, current value, movement matrix, item history and adjustments.",
-  alternates: { canonical: "/tutorials/stock-alerts" },
-};
+    "Set low-stock levels for each product, get a daily low-stock email and use CoDesk reports for stock value, movement and item history.",
+  path: "/tutorials/stock-alerts",
+});
 
 const sections = [
   {

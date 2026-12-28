@@ -1,12 +1,13 @@
 import TutorialPage from "@/components/TutorialPage";
+import { pageMeta } from "@/data/seo";
 import { SITE } from "@/data/site";
 
-export const metadata = {
-  title: "Tutorial · Dining, KOT & kitchen display",
+export const metadata = pageMeta({
+  title: "Restaurant Tables, KOT & Kitchen Display",
   description:
-    "Run a restaurant in CoDesk: dining areas and tables, sending kitchen order tickets, the kitchen display workflow (pending → preparing → ready → served), waiter app, modifiers and table settlement.",
-  alternates: { canonical: "/tutorials/kot-dining" },
-};
+    "Run a restaurant in CoDesk: dining areas, tables, kitchen order tickets, the kitchen display, waiter app, modifiers and table settlement.",
+  path: "/tutorials/kot-dining",
+});
 
 
 const sections = [

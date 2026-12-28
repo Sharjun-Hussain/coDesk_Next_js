@@ -1,12 +1,13 @@
 import TutorialPage from "@/components/TutorialPage";
+import { pageMeta } from "@/data/seo";
 import { SITE } from "@/data/site";
 
-export const metadata = {
-  title: "Tutorial · Sell at the POS",
+export const metadata = pageMeta({
+  title: "How to Sell at the POS",
   description:
-    "Run counter sales in CoDesk: open a shift, barcode billing, split payments, held bills, quotations, invoices, sales returns, exchange slips and closing the shift.",
-  alternates: { canonical: "/tutorials/sales-pos" },
-};
+    "Run counter sales in CoDesk: open a shift, bill by barcode, split payments, hold bills, make quotations and invoices, and close the shift.",
+  path: "/tutorials/sales-pos",
+});
 
 
 const sections = [

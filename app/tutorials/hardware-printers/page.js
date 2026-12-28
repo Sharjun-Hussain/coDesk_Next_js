@@ -1,12 +1,13 @@
 import TutorialPage from "@/components/TutorialPage";
+import { pageMeta } from "@/data/seo";
 import { SITE } from "@/data/site";
 
-export const metadata = {
-  title: "Tutorial · Hardware & printers setup",
+export const metadata = pageMeta({
+  title: "POS Printer, Scanner & Drawer Setup",
   description:
-    "Set up POS hardware in CoDesk: QZ Tray for silent thermal printing (58/80mm ESC/POS), printer selection and test prints, cash drawer kick, USB barcode scanners, digital scales over serial and the VFD customer display.",
-  alternates: { canonical: "/tutorials/hardware-printers" },
-};
+    "Set up 58mm and 80mm thermal printers, cash drawers, USB barcode scanners, digital scales and customer displays with CoDesk POS.",
+  path: "/tutorials/hardware-printers",
+});
 
 const sections = [
   {

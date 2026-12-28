@@ -23,7 +23,6 @@ const COLUMNS = [
     title: "Company",
     links: [
       { label: "Why CoDesk", href: "/#why" },
-      { label: "Customers", href: "/#customers" },
       { label: "Contact", href: `mailto:${SITE.email}` },
       { label: "Careers", href: `mailto:${SITE.email}?subject=Careers%20at%20CoDesk` },
       { label: "Partner program", href: "/partners" },
@@ -53,6 +52,12 @@ const COLUMNS = [
   },
 ];
 
+const SOCIAL = [
+  ["LinkedIn", SITE.social.linkedin],
+  ["X", SITE.social.x],
+  ["YouTube", SITE.social.youtube],
+].filter(([, href]) => href);
+
 export default function Footer() {
   return (
     <footer className="footer">
@@ -63,23 +68,18 @@ export default function Footer() {
               <Logo />
             </a>
             <p>
-              All-in-one cloud ERP for growing businesses worldwide —
+              All-in-one cloud ERP for Sri Lankan businesses —
               uniting POS, sales, inventory, CRM, HRM and accounting.
             </p>
-            <a className="footer-status" href="/status">
-              <i aria-hidden="true" /> All systems operational
-            </a>
-            <div className="footer-social">
-              <a href={SITE.social.linkedin} rel="noopener noreferrer" target="_blank">
-                LinkedIn
-              </a>
-              <a href={SITE.social.x} rel="noopener noreferrer" target="_blank">
-                X
-              </a>
-              <a href={SITE.social.youtube} rel="noopener noreferrer" target="_blank">
-                YouTube
-              </a>
-            </div>
+            {SOCIAL.length > 0 && (
+              <div className="footer-social">
+                {SOCIAL.map(([label, href]) => (
+                  <a key={label} href={href} rel="noopener noreferrer" target="_blank">
+                    {label}
+                  </a>
+                ))}
+              </div>
+            )}
           </div>
 
           <nav className="footer-columns" aria-label="Footer navigation">
@@ -100,8 +100,8 @@ export default function Footer() {
 
         <div className="footer-newsletter">
           <div>
-            <span className="footer-newsletter-kicker">Field notes</span>
-            <h3>One useful idea for operators, every month.</h3>
+            <span className="footer-newsletter-kicker">Stay in touch</span>
+            <h3>New features and tips, on WhatsApp.</h3>
           </div>
           <NewsletterForm />
         </div>

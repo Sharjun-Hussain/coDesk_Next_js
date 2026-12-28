@@ -1,12 +1,13 @@
 import TutorialPage from "@/components/TutorialPage";
+import { pageMeta } from "@/data/seo";
 import { SITE } from "@/data/site";
 
-export const metadata = {
-  title: "Tutorial · Chart of accounts & accounting settings",
+export const metadata = pageMeta({
+  title: "Set Up Your Chart of Accounts",
   description:
-    "Set up the CoDesk general ledger: ensure the standard chart, account roles (AR, AP, retained earnings, cash, bank, VAT, inventory), fiscal year end presets (31 Mar / 31 Dec / 30 Jun / 30 Sep), quarters, strict period lock and the organization accounting toggle.",
-  alternates: { canonical: "/tutorials/chart-of-accounts" },
-};
+    "Set up the CoDesk general ledger: standard accounts, account roles for cash, bank and VAT, financial year end, quarters and strict period lock.",
+  path: "/tutorials/chart-of-accounts",
+});
 
 
 const sections = [

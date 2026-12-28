@@ -1,12 +1,13 @@
 import ResourcePage from "@/components/ResourcePage";
+import { pageMeta } from "@/data/seo";
 import { SITE } from "@/data/site";
 
-export const metadata = {
-  title: "Migration Guide",
+export const metadata = pageMeta({
+  title: "Move to CoDesk: ERP Data Migration Guide",
   description:
-    "How businesses migrate products, stock balances, customers, suppliers and chart of accounts into CoDesk in 48 hours — templates, validation, opening balances and cutover checklists.",
-  alternates: { canonical: "/migration" },
-};
+    "How to move products, stock balances, customers, suppliers and accounts into CoDesk, with templates, checks, opening balances and a go-live checklist.",
+  path: "/migration",
+});
 
 const breadcrumbJsonLd = {
   "@context": "https://schema.org",

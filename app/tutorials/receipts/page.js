@@ -1,12 +1,13 @@
 import TutorialPage from "@/components/TutorialPage";
+import { pageMeta } from "@/data/seo";
 import { SITE } from "@/data/site";
 
-export const metadata = {
-  title: "Tutorial · Receipts & invoice templates",
+export const metadata = pageMeta({
+  title: "Design Receipts & Invoice Templates",
   description:
-    "Design and print CoDesk documents: thermal receipt templates (58mm, raw ESC/POS 80/58) and A4 invoice templates (professional, basic, modern, classic), which printer tab each setting lives in, and how to test before go-live.",
-  alternates: { canonical: "/tutorials/receipts" },
-};
+    "Design and print CoDesk receipts on 58mm and 80mm thermal paper, choose A4 invoice templates and test everything before you go live.",
+  path: "/tutorials/receipts",
+});
 
 const sections = [
   {

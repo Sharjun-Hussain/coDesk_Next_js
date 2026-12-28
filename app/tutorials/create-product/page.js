@@ -1,12 +1,13 @@
 import TutorialPage from "@/components/TutorialPage";
+import { pageMeta } from "@/data/seo";
 import { SITE } from "@/data/site";
 
-export const metadata = {
-  title: "Tutorial · Create a Product",
+export const metadata = pageMeta({
+  title: "Create Products, Variants & Prices",
   description:
-    "Create products in CoDesk end to end: categories, brands, units, SKUs, barcodes, pricing, variants, opening stock, batch/expiry tracking and CSV import.",
-  alternates: { canonical: "/tutorials/create-product" },
-};
+    "Create products in CoDesk end to end: categories, brands, units, SKUs, barcodes, prices, variants, opening stock, batch tracking and CSV import.",
+  path: "/tutorials/create-product",
+});
 
 
 const sections = [

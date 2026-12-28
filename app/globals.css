@@ -3,8 +3,10 @@
 @import "../styles/sections-a.css";
 @import "../styles/sections-b.css";
 @import "../styles/sections-c.css";
-@import "../styles/industries.css";
-@import "../styles/mobile.css";
+@import "../styles/showcase.css";
+@import "../styles/live.css";
+@import "../styles/scenes.css";
+@import "../styles/apps.css";
 @import "../styles/chrome.css";
 @import "../styles/product.css";
 @import "../styles/responsive.css";

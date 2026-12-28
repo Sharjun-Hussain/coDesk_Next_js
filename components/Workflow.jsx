@@ -1,5 +1,5 @@
-import { STEPS } from "@/data/site";
 import { ArrowUpRight } from "./Icons";
+import GoLive from "./GoLive";
 import Logo from "./Logo";
 import SplitText from "./SplitText";
 
@@ -95,32 +95,12 @@ export default function Workflow() {
             className="section-title"
           />
 
-          <p className="section-copy" data-reveal>
-            Most systems take a consultant, a spreadsheet and a small miracle.
-            CoDesk is different. We import your data, configure your operation
-            and train your team — usually before lunch.
-          </p>
-
-          <ol className="steps" data-reveal-group>
-            {STEPS.map((step) => (
-              <li className="step reveal-item" key={step.number}>
-                <span className="step-number">{step.number}</span>
-                <div className="step-copy">
-                  <div className="step-title-row">
-                    <h3>{step.title}</h3>
-                    <span className="step-meta">{step.meta}</span>
-                  </div>
-                  <p>{step.body}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
+          <GoLive />
 
           <button
             type="button"
             className="btn btn-ghost"
             data-demo="demo"
-            data-magnetic
           >
             Book an onboarding call
             <ArrowUpRight size={17} />

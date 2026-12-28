@@ -1,12 +1,13 @@
 import TutorialPage from "@/components/TutorialPage";
+import { pageMeta } from "@/data/seo";
 import { SITE } from "@/data/site";
 
-export const metadata = {
-  title: "Tutorial · CRM — from lead to won deal",
+export const metadata = pageMeta({
+  title: "CRM: From Lead to Won Deal",
   description:
-    "Run the CoDesk CRM: capture leads from every channel, work the pipeline board, convert leads to deals, quotes to sales, and push events to your systems with outbound webhooks.",
-  alternates: { canonical: "/tutorials/crm" },
-};
+    "Run the CoDesk CRM: capture leads from every channel, work the pipeline board, turn leads into deals and quotes into sales, and connect webhooks.",
+  path: "/tutorials/crm",
+});
 
 
 const sections = [

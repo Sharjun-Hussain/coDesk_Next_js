@@ -1,0 +1,170 @@
+/* =========================================================
+   Mobile apps and the floating WhatsApp button
+   ========================================================= */
+
+.apps {
+  overflow: clip;
+  background: linear-gradient(180deg, #ffffff 0%, #f6f2ff 55%, #fff3f8 100%);
+}
+
+.apps-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: clamp(40px, 6vw, 110px);
+}
+
+.apps-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  margin-top: 48px;
+}
+
+.apps-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-top: 22px;
+  border-top: 1px solid var(--line-strong);
+  scroll-margin-top: 110px;
+}
+
+.apps-item h3 {
+  font-size: var(--fs-xl);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.apps-item > p {
+  margin-top: 10px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.apps-item ul {
+  display: grid;
+  gap: 10px;
+  margin: 18px 0 24px;
+}
+
+.apps-item li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--fs-sm);
+}
+
+.apps-item li svg {
+  flex: none;
+  color: var(--accent);
+}
+
+.apps-item > a {
+  margin-top: auto;
+}
+
+.apps-badge img {
+  height: 48px;
+  width: auto;
+}
+
+.apps-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  perspective: 1400px;
+}
+
+.apps-ring {
+  position: absolute;
+  width: min(520px, 100%);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--brand-gradient);
+  opacity: 0.9;
+}
+
+.apps-phone {
+  position: relative;
+  width: min(300px, 72vw);
+  padding: 10px;
+  border-radius: 46px;
+  background: #0c0d0f;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 50px 100px rgba(44, 22, 120, 0.35);
+}
+
+.apps-phone img {
+  width: 100%;
+  height: auto;
+  border-radius: 37px;
+}
+
+@media (max-width: 1023px) {
+  .apps-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .apps-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* WhatsApp --------------------------------------------------------- */
+
+.wa-float {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  height: 56px;
+  padding: 0 15px;
+  border-radius: 999px;
+  background: #25d366;
+  color: #062b14;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 14px 34px rgba(21, 14, 51, 0.22);
+}
+
+.wa-float svg {
+  flex: none;
+}
+
+.wa-float span {
+  max-width: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition:
+    max-width 0.45s var(--ease),
+    margin 0.45s var(--ease),
+    opacity 0.25s;
+}
+
+.wa-float:is(:hover, :focus-visible) span {
+  max-width: 160px;
+  margin: 0 6px 0 10px;
+  opacity: 1;
+}
+
+.wa-float:focus-visible {
+  border-radius: 999px;
+}
+
+html.modal-open .wa-float,
+html.menu-open .wa-float {
+  visibility: hidden;
+}
+
+@media (max-width: 768px) {
+  .wa-float {
+    right: 16px;
+    bottom: 16px;
+  }
+}

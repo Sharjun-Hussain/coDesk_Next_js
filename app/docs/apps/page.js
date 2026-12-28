@@ -1,12 +1,13 @@
 import ResourcePage from "@/components/ResourcePage";
+import { pageMeta } from "@/data/seo";
 import { SITE } from "@/data/site";
 
-export const metadata = {
-  title: "Apps Documentation",
+export const metadata = pageMeta({
+  title: "Shopify, WooCommerce & Daraz Setup Docs",
   description:
-    "How the CoDesk Apps Marketplace works: installing apps, plan gating, connections, plus step-by-step setup for Shopify, WooCommerce, Daraz, WhatsApp, Text.lk and the API & Webhooks app.",
-  alternates: { canonical: "/docs/apps" },
-};
+    "Step-by-step setup for Shopify, WooCommerce, Daraz, WhatsApp, Text.lk and API apps in the CoDesk Apps Marketplace, including plans and connections.",
+  path: "/docs/apps",
+});
 
 const breadcrumbJsonLd = {
   "@context": "https://schema.org",

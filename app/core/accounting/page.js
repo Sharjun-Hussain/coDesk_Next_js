@@ -1,12 +1,13 @@
 import ProductPage from "@/components/ProductPage";
+import { pageMeta } from "@/data/seo";
 import { SITE } from "@/data/site";
 
-export const metadata = {
-  title: "Accounting — CoDesk Core",
+export const metadata = pageMeta({
+  title: "Accounting Software Sri Lanka, VAT-Ready",
   description:
-    "CoDesk Accounting: every business event posts its own double-entry journal, the same source never posts twice, seven account roles, aging across AR/AP, the parity check, and a month-end close with period locks and fiscal-year close.",
-  alternates: { canonical: "/core/accounting" },
-};
+    "Double-entry accounting that posts itself from every sale, purchase and payment. Customer and supplier dues, cheques, VAT-ready reports and month-end close.",
+  path: "/core/accounting",
+});
 
 const sections = [
   {

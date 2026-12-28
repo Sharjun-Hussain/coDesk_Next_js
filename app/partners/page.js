@@ -1,14 +1,15 @@
 import Link from "next/link";
 import PartnerForm from "@/components/PartnerForm";
 import { Check } from "@/components/Icons";
+import { pageMeta } from "@/data/seo";
 import { SITE } from "@/data/site";
 
-export const metadata = {
-  title: "Partner Program",
+export const metadata = pageMeta({
+  title: "ERP Partner & Reseller Program Sri Lanka",
   description:
     "Join the CoDesk Partner Program. Accountants, IT consultants and POS hardware dealers earn recurring commissions or reseller margins.",
-  alternates: { canonical: "/partners" },
-};
+  path: "/partners",
+});
 
 const breadcrumbJsonLd = {
   "@context": "https://schema.org",

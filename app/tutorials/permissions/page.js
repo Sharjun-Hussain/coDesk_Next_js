@@ -1,12 +1,13 @@
 import TutorialPage from "@/components/TutorialPage";
+import { pageMeta } from "@/data/seo";
 import { SITE } from "@/data/site";
 
-export const metadata = {
-  title: "Tutorial · Roles & permissions — how access really works",
+export const metadata = pageMeta({
+  title: "User Roles & Permissions Explained",
   description:
-    "Understand CoDesk's permission model end to end: module:action keys, wildcards, fallback permissions, branch scoping, module gates, capability checks and how the UI hides what the server rejects.",
-  alternates: { canonical: "/tutorials/permissions" },
-};
+    "Control who can do what in CoDesk: roles, module permissions, branch access and why a user may see a permission denied message.",
+  path: "/tutorials/permissions",
+});
 
 
 const sections = [

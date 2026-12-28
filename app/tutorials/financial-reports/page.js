@@ -1,12 +1,13 @@
 import TutorialPage from "@/components/TutorialPage";
+import { pageMeta } from "@/data/seo";
 import { SITE } from "@/data/site";
 
-export const metadata = {
-  title: "Tutorial · Financial reports & the auto-posting map",
+export const metadata = pageMeta({
+  title: "Read P&L, Balance Sheet & Trial Balance",
   description:
-    "Read CoDesk's financial reports — trial balance, profit & loss, balance sheet, account ledger and the parity check — plus a map of which business event posts which journal entry, and why the same event can never post twice.",
-  alternates: { canonical: "/tutorials/financial-reports" },
-};
+    "Understand CoDesk financial reports: trial balance, profit and loss, balance sheet and account ledger, plus which event posts which journal entry.",
+  path: "/tutorials/financial-reports",
+});
 
 const sections = [
   {

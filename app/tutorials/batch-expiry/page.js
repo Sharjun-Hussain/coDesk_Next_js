@@ -1,12 +1,13 @@
 import TutorialPage from "@/components/TutorialPage";
+import { pageMeta } from "@/data/seo";
 import { SITE } from "@/data/site";
 
-export const metadata = {
-  title: "Tutorial · Batch & expiry management (FEFO)",
+export const metadata = pageMeta({
+  title: "Track Batch Numbers & Expiry Dates",
   description:
-    "Track batch numbers and expiry dates in CoDesk: capture at GRN, FEFO selling, the daily expiry watcher (normal/warning/critical/expired), expiring reports, batch metadata fixes and what to do with expired stock.",
-  alternates: { canonical: "/tutorials/batch-expiry" },
-};
+    "Record batches and expiry dates when goods arrive, sell the earliest expiry first, get near-expiry warnings and handle expired stock in CoDesk.",
+  path: "/tutorials/batch-expiry",
+});
 
 
 const sections = [

@@ -27,7 +27,6 @@ export default function FinalCTA() {
             type="button"
             className="btn btn-dark btn-lg"
             data-demo="trial"
-            data-magnetic
           >
             Start your 14-day trial
             <ArrowUpRight size={18} />
@@ -36,7 +35,6 @@ export default function FinalCTA() {
             type="button"
             className="btn btn-outline-dark btn-lg"
             data-demo="demo"
-            data-magnetic
           >
             <Mail size={17} />
             Book a live demo

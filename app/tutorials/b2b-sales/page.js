@@ -1,12 +1,13 @@
 import TutorialPage from "@/components/TutorialPage";
+import { pageMeta } from "@/data/seo";
 import { SITE } from "@/data/site";
 
-export const metadata = {
-  title: "Tutorial · B2B sales lineage — quotation to payment",
+export const metadata = pageMeta({
+  title: "B2B Sales: Quotation to Payment",
   description:
-    "Run the document chain in CoDesk: quotation → sales order → delivery note → invoice → payment, what each conversion posts to stock and accounting, who can convert what, and the PDFs that travel with each step.",
-  alternates: { canonical: "/tutorials/b2b-sales" },
-};
+    "Follow a B2B sale in CoDesk from quotation to sales order, delivery note, invoice and payment, and see what each step does to stock and accounts.",
+  path: "/tutorials/b2b-sales",
+});
 
 const sections = [
   {

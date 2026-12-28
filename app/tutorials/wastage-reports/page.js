@@ -1,12 +1,13 @@
 import TutorialPage from "@/components/TutorialPage";
+import { pageMeta } from "@/data/seo";
 import { SITE } from "@/data/site";
 
-export const metadata = {
-  title: "Tutorial · Wastage & production reports",
+export const metadata = pageMeta({
+  title: "Record Wastage & Read Production Reports",
   description:
-    "Record production and inventory loss in CoDesk with mandatory reasons, understand how wastage deducts FIFO from batches, and read the manufacturing summary, raw-material usage and distribution reports.",
-  alternates: { canonical: "/tutorials/wastage-reports" },
-};
+    "Record production and stock losses with reasons in CoDesk, see how wastage reduces batches and read manufacturing and raw-material reports.",
+  path: "/tutorials/wastage-reports",
+});
 
 const sections = [
   {

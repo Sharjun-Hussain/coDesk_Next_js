@@ -1,12 +1,13 @@
 import ResourcePage from "@/components/ResourcePage";
+import { pageMeta } from "@/data/seo";
 import { SITE } from "@/data/site";
 
-export const metadata = {
-  title: "Help Centre",
+export const metadata = pageMeta({
+  title: "Help Centre: POS, Printer & Stock Support",
   description:
-    "Guides, troubleshooting and direct support for CoDesk Cloud ERP: POS printer and receipt issues, stock discrepancies, permission denials, offline sync, webhooks and onboarding checklists.",
-  alternates: { canonical: "/help" },
-};
+    "Fix POS printer and receipt issues, stock differences, permission errors and offline sync, or reach the CoDesk support team directly.",
+  path: "/help",
+});
 
 const breadcrumbJsonLd = {
   "@context": "https://schema.org",

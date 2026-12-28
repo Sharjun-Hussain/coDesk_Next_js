@@ -1,296 +1,146 @@
-"use client";
-
-import { useEffect, useRef } from "react";
-import gsap from "gsap";
 import { ArrowUpRight, Play } from "./Icons";
-import Logo from "./Logo";
+import AppShot from "./AppShot";
+import HeroMotion from "./HeroMotion";
+import { SITE } from "@/data/site";
 
-const BARS = [32, 46, 38, 58, 50, 66, 56, 78, 64, 86, 72, 92, 80, 88, 76, 96, 88, 100];
+/* 28px copy of the dashboard, shown until the real image arrives. */
+const DASHBOARD_BLUR =
+  "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAACwAwCdASocABEAPu1iq1AppSOisBgIATAdiWkAADpwI/GFCE4l3AD+8MEUaLbqsz6sdDnzJqa6o8LPfnvEY+SBA89dL6PDjfktqqQAAAA=";
 
-const FEED = [
-  { label: "Invoice #10428 paid", meta: "Northline · 2m ago", tone: "good" },
-  { label: "PO-2291 received", meta: "Warehouse 02 · 9m ago", tone: "neutral" },
-  { label: "Low stock · Arabica 1kg", meta: "SKU-2291 · 4 left", tone: "warn" },
+/* The dashboard screenshot cut into its own panels, as fractions of the image:
+   left, top, width, height, then where each one flies in from. */
+const PARTS_WIDE = [
+  { id: "side", box: [0, 0, 0.0833, 0.999], from: ["-260px", "40px", "0deg", "50deg"] },
+  { id: "top", box: [0.0833, 0, 0.9166, 0.0665], from: ["420px", "0px", "0deg", "-9deg", "170px"] },
+  { id: "title", box: [0.0917, 0.076, 0.9, 0.076], from: ["-420px", "0px", "0deg", "9deg", "170px"] },
+  { id: "revenue", box: [0.1, 0.1625, 0.2865, 0.3685], from: ["-300px", "60px", "24deg", "32deg"] },
+  { id: "chart", box: [0.3955, 0.1625, 0.582, 0.3685], from: ["300px", "30px", "20deg", "-30deg"] },
+  { id: "attention", box: [0.1, 0.549, 0.582, 0.303], from: ["-220px", "220px", "36deg", "14deg"] },
+  { id: "drivers", box: [0.691, 0.549, 0.2865, 0.303], from: ["280px", "200px", "30deg", "-26deg"] },
+  { id: "quick", box: [0.1, 0.873, 0.878, 0.126], from: ["0px", "240px", "46deg", "0deg"] },
 ];
 
-export default function Hero() {
-  const rootRef = useRef(null);
-  const played = useRef(false);
+/* Phones get the close-up screenshot, so it has its own cuts. */
+const PARTS_CLOSE = [
+  { id: "title", box: [0, 0.02, 0.62, 0.08], from: ["-220px", "0px", "0deg", "30deg", "80px"] },
+  { id: "revenue", box: [0.012, 0.12, 0.527, 0.45], from: ["-150px", "50px", "24deg", "30deg"] },
+  { id: "chart", box: [0.557, 0.12, 0.443, 0.45], from: ["150px", "40px", "20deg", "-30deg"] },
+  { id: "attention", box: [0.012, 0.59, 0.988, 0.375], from: ["0px", "130px", "40deg", "0deg"] },
+];
 
-  useEffect(() => {
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) return undefined;
-
-    const ctx = gsap.context(() => {
-      const timeline = gsap.timeline({ paused: true, defaults: { ease: "power4.out" } });
-
-      timeline
-        .from(".hero-eyebrow", { y: 22, autoAlpha: 0, duration: 0.7 }, 0)
-        .from(
-          ".hero-line-inner",
-          { yPercent: 116, rotate: 2.5, duration: 1.15, stagger: 0.085 },
-          0.05,
-        )
-        .from(".hero-sub", { y: 26, autoAlpha: 0, duration: 0.85 }, 0.42)
-        .from(".hero-actions > *", { y: 22, autoAlpha: 0, duration: 0.7, stagger: 0.07 }, 0.52)
-        .from(".hero-trust", { y: 18, autoAlpha: 0, duration: 0.7 }, 0.66)
-        .from(
-          ".hero-visual",
-          { y: 64, autoAlpha: 0, rotateX: 9, scale: 0.965, duration: 1.2 },
-          0.3,
-        )
-        .from(".hv-bar", { scaleY: 0, transformOrigin: "bottom", duration: 0.75, stagger: 0.024 }, 0.75)
-        .from(".hv-line", { strokeDashoffset: 460, duration: 1.3, ease: "power2.inOut" }, 0.85)
-        .from(
-          ".hv-float",
-          { y: 18, scale: 0.85, autoAlpha: 0, duration: 0.55, stagger: 0.08 },
-          0.95,
-        )
-        .from(".hero-orbit", { scale: 0.7, autoAlpha: 0, rotate: -40, duration: 0.9 }, 1)
-        .from(".hero-foot > *", { y: 14, autoAlpha: 0, duration: 0.6, stagger: 0.06 }, 0.9);
-
-      const play = () => {
-        if (played.current) return;
-        played.current = true;
-        timeline.play(0);
-      };
-
-      if (document.documentElement.dataset.codeskReady === "1") play();
-      window.addEventListener("codesk:ready", play);
-      const fallback = window.setTimeout(play, 3400);
-      return () => {
-        window.removeEventListener("codesk:ready", play);
-        window.clearTimeout(fallback);
-        timeline.kill();
-      };
-    }, rootRef);
-
-    return () => ctx.revert();
-  }, []);
-
+function Parts({ parts, name }) {
   return (
-    <section className="hero" id="top" ref={rootRef}>
+    <div className={`hero-parts hero-parts-${name}`} aria-hidden="true">
+      {parts.map(({ id, box: [x, y, w, h], from: [fx, fy, rx, ry, fz = "420px"] }, index) => (
+        <div
+          key={id}
+          className={`hero-part hero-part-${id}`}
+          style={{
+            left: `${x * 100}%`,
+            top: `${y * 100}%`,
+            width: `${w * 100}%`,
+            height: `${h * 100}%`,
+            backgroundSize: `${100 / w}% ${100 / h}%`,
+            backgroundPosition: `${(x / (1 - w)) * 100}% ${(y / (1 - h)) * 100}%`,
+            "--fx": fx,
+            "--fy": fy,
+            "--fz": fz,
+            "--rx": rx,
+            "--ry": ry,
+            "--i": index,
+          }}
+        >
+          {id === "chart" && <i />}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export default function Hero() {
+  return (
+    <section className="hero" id="top">
       <div className="hero-bg" aria-hidden="true">
         <div className="hero-grid-lines" />
-        <div className="hero-glow hero-glow-a" />
-        <div className="hero-glow hero-glow-b" />
-        <div className="hero-watermark">CODESK</div>
+        <div className="hero-aurora hero-aurora-a" />
+        <div className="hero-aurora hero-aurora-b" />
+        <div className="hero-aurora hero-aurora-c" />
       </div>
 
-      <div className="container hero-layout">
-        <div className="hero-copy">
-          <div className="hero-eyebrow">
-            <span>CoDesk Cloud ERP</span>
-            <span className="hero-eyebrow-divider" aria-hidden="true" />
-            <span className="hero-eyebrow-muted">Built for growing businesses worldwide</span>
-          </div>
+      <div className="container hero-copy">
+        <p className="hero-eyebrow">
+          <span className="hero-eyebrow-dot" aria-hidden="true" />
+          ERP &amp; POS software for Sri Lankan businesses
+        </p>
 
-          <h1 className="hero-title">
-            <span className="hero-line">
-              <span className="hero-line-inner">Run the whole</span>
+        <h1 className="hero-title">
+          <span className="hero-line">
+            <span className="hero-line-inner">
+              Run the whole <em>operation.</em>
             </span>
-            <span className="hero-line hero-line-accent">
-              <span className="hero-line-inner">
-                <em>operation.</em>
-                <span className="hero-title-mark" aria-hidden="true">
-                  <svg viewBox="0 0 120 22" fill="none">
-                    <path
-                      d="M2 15c28-9 59-11 116-6"
-                      stroke="currentColor"
-                      strokeWidth="4"
-                      strokeLinecap="round"
-                    />
-                  </svg>
-                </span>
-              </span>
+          </span>{" "}
+          <span className="hero-line">
+            <span className="hero-line-inner">Not the chaos.</span>
+          </span>
+        </h1>
+
+        <p className="hero-sub">
+          All-in-one cloud ERP for retail, wholesale and distribution. POS,
+          inventory, CRM, HR &amp; payroll and accounting, with Shopify,
+          WooCommerce and Daraz sync.
+        </p>
+
+        <div className="hero-actions">
+          <button type="button" className="btn btn-acid btn-lg" data-demo="trial">
+            Start free trial
+            <ArrowUpRight size={18} />
+          </button>
+          <button type="button" className="btn btn-ghost btn-lg" data-demo="demo">
+            <span className="btn-play" aria-hidden="true">
+              <Play size={12} />
             </span>
-            <span className="hero-line">
-              <span className="hero-line-inner">Not the chaos.</span>
-            </span>
-          </h1>
-
-          <p className="hero-sub">
-            All-in-one cloud ERP for retail, wholesale and distribution —
-            uniting POS &amp; sales, inventory, CRM, HR &amp; payroll, and
-            accounting with Shopify, WooCommerce and Daraz sync.
-          </p>
-
-          <div className="hero-actions">
-            <button type="button" className="btn btn-acid btn-lg" data-demo="trial" data-magnetic>
-              Start free trial
-              <ArrowUpRight size={18} />
-            </button>
-            <button type="button" className="btn btn-ghost btn-lg" data-demo="demo" data-magnetic>
-              <span className="btn-play" aria-hidden="true">
-                <Play size={12} />
-              </span>
-              See CoDesk in action
-            </button>
-          </div>
-
-          <div className="hero-trust">
-            <div className="hero-avatars" aria-hidden="true">
-              <span style={{ background: "#8f5bff" }}>DP</span>
-              <span style={{ background: "#FF7A45" }}>AF</span>
-              <span style={{ background: "#9AA8FF" }}>RK</span>
-              <span style={{ background: "#F2F1EC" }}>+2k</span>
-            </div>
-            <p>
-              <strong>2,400+ operators</strong> run their business on CoDesk.
-              <span>14-day trial · no credit card.</span>
-            </p>
-          </div>
+            Book a live demo
+          </button>
         </div>
 
-        <div className="hero-stage">
-          <div className="hero-visual" data-tilt>
-            <div className="hv-frame">
-              <div className="hv-topbar">
-                <div className="hv-dots" aria-hidden="true">
-                  <span />
-                  <span />
-                  <span />
-                </div>
-                <span className="hv-url">app.codesk.lk / command</span>
-                <span className="hv-live">
-                  <i aria-hidden="true" /> Live
-                </span>
-              </div>
+        <p className="hero-trust">
+          <strong>On-site setup anywhere in Sri Lanka.</strong> Call or WhatsApp{" "}
+          <a href={`tel:${SITE.phone}`}>{SITE.phoneDisplay}</a>
+        </p>
+      </div>
 
-              <div className="hv-body">
-                <aside className="hv-side" aria-hidden="true">
-                  <span className="hv-side-logo">
-                    <Logo markOnly />
-                  </span>
-                  <span className="hv-side-item is-active" />
-                  <span className="hv-side-item" />
-                  <span className="hv-side-item" />
-                  <span className="hv-side-item" />
-                  <span className="hv-side-spacer" />
-                  <span className="hv-side-avatar">AR</span>
-                </aside>
-
-                <div className="hv-main">
-                  <div className="hv-head">
-                    <div>
-                      <span className="hv-kicker">Mon, 08:42 · All locations</span>
-                      <h2>Command center</h2>
-                    </div>
-                    <span className="hv-chip">
-                      <i aria-hidden="true" /> Synced
-                    </span>
-                  </div>
-
-                  <div className="hv-kpis">
-                    <div className="hv-kpi">
-                      <span className="hv-kpi-label">Net revenue</span>
-                      <strong>Rs 8.4M</strong>
-                      <span className="hv-kpi-delta">+18.4%</span>
-                    </div>
-                    <div className="hv-kpi">
-                      <span className="hv-kpi-label">Orders</span>
-                      <strong>1,284</strong>
-                      <span className="hv-kpi-delta">+12.1%</span>
-                    </div>
-                    <div className="hv-kpi">
-                      <span className="hv-kpi-label">Stock accuracy</span>
-                      <strong>99.2%</strong>
-                      <span className="hv-kpi-delta">+2.8%</span>
-                    </div>
-                  </div>
-
-                  <div className="hv-chart">
-                    <div className="hv-chart-head">
-                      <span>Revenue vs target</span>
-                      <span className="hv-chart-legend">
-                        <i /> Last 30 days
-                      </span>
-                    </div>
-                    <div className="hv-bars" aria-hidden="true">
-                      {BARS.map((height, index) => (
-                        <span
-                          className={`hv-bar${index > 13 ? " is-hot" : ""}`}
-                          key={`${height}-${index}`}
-                          style={{ height: `${height}%` }}
-                        />
-                      ))}
-                    </div>
-                    <svg className="hv-spark" viewBox="0 0 320 90" preserveAspectRatio="none" aria-hidden="true">
-                      <path
-                        className="hv-line"
-                        d="M0 74 C22 70 32 58 52 60 S86 42 104 48 S138 30 158 36 S194 22 214 28 S248 10 268 18 S300 6 320 10"
-                        fill="none"
-                        stroke="var(--accent)"
-                        strokeWidth="2"
-                        strokeDasharray="460"
-                        strokeDashoffset="0"
-                        vectorEffect="non-scaling-stroke"
-                      />
-                    </svg>
-                  </div>
-
-                  <div className="hv-feed">
-                    {FEED.map((item) => (
-                      <div className="hv-feed-row" key={item.label}>
-                        <span className={`hv-feed-dot ${item.tone}`} aria-hidden="true" />
-                        <span className="hv-feed-label">{item.label}</span>
-                        <span className="hv-feed-meta">{item.meta}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="hv-float hv-float-a">
-              <span className="hv-float-label">Net revenue</span>
-              <strong>+18.4%</strong>
-              <span className="hv-float-sub">vs last month</span>
-            </div>
-
-            <div className="hv-float hv-float-b">
-              <span className="hv-float-icon" aria-hidden="true">
-                !
-              </span>
-              <div>
-                <span className="hv-float-label">Low stock</span>
-                <strong>SKU-2291 · 4 left</strong>
-              </div>
-            </div>
-
-            <div className="hv-float hv-float-c">
-              <span className="hv-float-label">Invoice paid</span>
-              <strong>Rs 84,500</strong>
-              <span className="hv-float-sub">Auto-reconciled</span>
-            </div>
+      <div className="container hero-stage">
+        <div className="hero-halo" aria-hidden="true" />
+        <div className="hero-screen">
+          <AppShot
+            name="dashboard"
+            url="CoDesk · Store dashboard"
+            alt="CoDesk store dashboard showing today's revenue, the weekly revenue trend, low stock and due sales"
+            sizes="(max-width: 1240px) 94vw, 1160px"
+            blur={DASHBOARD_BLUR}
+            priority
+          />
+          <Parts parts={PARTS_WIDE} name="wide" />
+          <Parts parts={PARTS_CLOSE} name="close" />
+        </div>
+        <div className="hero-pay" aria-hidden="true">
+          <div className="hero-card">
+            <img src="/app/pay.webp" alt="" width={720} height={342} />
           </div>
-
-          <div className="hero-orbit" aria-hidden="true">
-            <svg viewBox="0 0 120 120">
-              <defs>
-                <path
-                  id="orbitPath"
-                  d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"
-                />
-              </defs>
-              <text>
-                <textPath href="#orbitPath" startOffset="0%">
-                  TOTAL CONTROL · ONE DESK · CODESK ·
-                </textPath>
-              </text>
-            </svg>
-            <span className="hero-orbit-center">
-              <Logo markOnly />
-            </span>
+        </div>
+        <div className="hero-phone">
+          <div className="hero-card">
+            <img
+              src="/app/phone-home.webp"
+              alt="CoDesk Sales mobile app home screen"
+              width={562}
+              height={1256}
+            />
           </div>
         </div>
       </div>
 
-      <div className="container hero-foot">
-        <a className="hero-scroll" href="#platform">
-          <span className="hero-scroll-line" aria-hidden="true" />
-          Scroll to explore
-        </a>
+      <div className="container">
         <ul className="hero-micro">
           <li>14-day free trial</li>
           <li>No credit card</li>
@@ -298,6 +148,8 @@ export default function Hero() {
           <li>Cancel anytime</li>
         </ul>
       </div>
+
+      <HeroMotion />
     </section>
   );
 }

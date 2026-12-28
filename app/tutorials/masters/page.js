@@ -1,12 +1,13 @@
 import TutorialPage from "@/components/TutorialPage";
+import { pageMeta } from "@/data/seo";
 import { SITE } from "@/data/site";
 
-export const metadata = {
-  title: "Tutorial · Product masters — categories, brands, units & attributes",
+export const metadata = pageMeta({
+  title: "Categories, Brands, Units & Attributes",
   description:
-    "Build the catalogue structure behind every CoDesk product: main and sub categories, brands, units of measure, measurement units, containers and attributes — where each master lives and how they feed reports, POS search and stock math.",
-  alternates: { canonical: "/tutorials/masters" },
-};
+    "Build a clean product catalogue in CoDesk with categories, brands, units of measure, containers and attributes that feed reports and POS search.",
+  path: "/tutorials/masters",
+});
 
 
 const sections = [

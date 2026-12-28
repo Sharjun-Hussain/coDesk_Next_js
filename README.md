@@ -103,7 +103,7 @@ Almost everything lives in **`data/site.js`**:
 
 - `SITE` — domain, contact details, Play Store links, social links
 - `NAV` — primary navigation
-- `STATS`, `PAINS`, `FEATURES`, `MODULES`, `STEPS` — page content
+- `PAINS`, `SCENES`, `STEPS` — page content
 - `INTEGRATIONS` — marketplace/integration grid
 - `MOBILE_APPS` — CoDesk Sales and CoDesk DMS cards
 - `INDUSTRIES` — pharmacy, manufacturing, distribution, retail, e-commerce and wholesale panels
@@ -120,7 +120,7 @@ The following are illustrative and must be verified or replaced:
 - Testimonial quotes and result metrics
 - Pricing amounts and plan limits
 - Contact details: `support@codesk.lk`, `+94785706441`, Orion City address
-- Domain: `https://codesk.lk`, `https://app.codesk.lk`
+- Domain: `https://www.codesk.lk`, `https://app.codesk.lk`
 - Social profile URLs
 - Legal page copy (review with counsel)
 

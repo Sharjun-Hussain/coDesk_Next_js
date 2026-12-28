@@ -1,12 +1,13 @@
 import ResourcePage from "@/components/ResourcePage";
+import { pageMeta } from "@/data/seo";
 import { SITE } from "@/data/site";
 
-export const metadata = {
-  title: "API Documentation",
+export const metadata = pageMeta({
+  title: "REST API Documentation",
   description:
-    "Full CoDesk REST API reference: authentication, rate limits, endpoints for products, sales, stock, purchases, users and roles, response formats, errors and webhooks.",
-  alternates: { canonical: "/docs" },
-};
+    "CoDesk REST API reference: authentication, rate limits, products, sales, stock, purchases, users and roles, response formats, errors and webhooks.",
+  path: "/docs",
+});
 
 const breadcrumbJsonLd = {
   "@context": "https://schema.org",
@@ -488,7 +489,7 @@ console.log(products.data);`,
         tag: "Status",
         title: "System status",
         detail:
-          "Live uptime for the API, webhooks, mobile sync and marketplace channels.",
+          "How to report an issue, plus offline mode and maintenance windows.",
         href: "/status",
       },
     ],

@@ -1,12 +1,13 @@
 import ResourcePage from "@/components/ResourcePage";
+import { pageMeta } from "@/data/seo";
 import { SITE } from "@/data/site";
 
-export const metadata = {
-  title: "System Status",
+export const metadata = pageMeta({
+  title: "Report a Service Issue & Maintenance",
   description:
-    "Live operational status and 90-day uptime across CoDesk Cloud ERP, POS sync, invoicing, SMS and marketplace connectors.",
-  alternates: { canonical: "/status" },
-};
+    "How to report a CoDesk service issue, how the POS keeps billing offline, and when maintenance runs.",
+  path: "/status",
+});
 
 const breadcrumbJsonLd = {
   "@context": "https://schema.org",
@@ -24,48 +25,10 @@ const breadcrumbJsonLd = {
 
 const sections = [
   {
-    id: "core-services",
-    title: "Core platform services",
+    id: "report",
+    title: "Report an issue",
     body: [
-      "Real-time health across CoDesk web, POS sync, accounting, SMS and marketplace integrations.",
-    ],
-    statuses: [
-      {
-        name: "CoDesk Web App & Dashboard",
-        detail: "app.codesk.lk · Multi-region cloud cluster",
-        uptime: "99.99% uptime",
-        state: "Operational",
-      },
-      {
-        name: "Cloud POS & Offline Sync Engine",
-        detail: "Counter billing, shift closing & receipt queue",
-        uptime: "99.99% uptime",
-        state: "Operational",
-      },
-      {
-        name: "Accounting, VAT & Payroll Engine",
-        detail: "Ledger postings, EPF/ETF & PDF generation",
-        uptime: "100% uptime",
-        state: "Operational",
-      },
-      {
-        name: "CoDesk Sales & CoDesk DMS APIs",
-        detail: "Android field sales & distributor sync",
-        uptime: "99.98% uptime",
-        state: "Operational",
-      },
-      {
-        name: "E-Commerce Marketplace Connectors",
-        detail: "Shopify, WooCommerce & Daraz order/stock webhooks",
-        uptime: "99.97% uptime",
-        state: "Operational",
-      },
-      {
-        name: "SMS & Email Notifications",
-        detail: "Text.lk SMS alerts, OTPs & customer receipts",
-        uptime: "99.96% uptime",
-        state: "Operational",
-      },
+      "If something is not working, message or call us with your business name and the branch affected. We will check it and reply to you directly.",
     ],
   },
   {
@@ -77,10 +40,9 @@ const sections = [
     ],
   },
   {
-    id: "incidents",
-    title: "Recent incidents",
+    id: "maintenance",
+    title: "Planned maintenance",
     body: [
-      "No major service disruptions reported in the last 90 days.",
       "Scheduled maintenance windows are announced inside your workspace banner at least 48 hours in advance and always run outside Sri Lankan business hours (2:00 AM – 4:00 AM IST).",
     ],
   },
@@ -96,8 +58,8 @@ export default function StatusPage() {
       <ResourcePage
         eyebrow="Resources · Reliability"
         title="System Status"
-        metaLabel="Updated continuously · Region: Asia-South / Singapore"
-        intro="Current operational health for CoDesk Cloud ERP, POS sync queues, mobile app APIs and marketplace integrations."
+        metaLabel="Service information"
+        intro="How to reach us when something goes wrong, and how CoDesk keeps your counter running."
         heroActions={[
           { label: "API documentation", href: "/docs" },
           { label: "Help Centre", href: "/help" },

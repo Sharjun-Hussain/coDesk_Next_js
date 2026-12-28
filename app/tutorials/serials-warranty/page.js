@@ -1,12 +1,13 @@
 import TutorialPage from "@/components/TutorialPage";
+import { pageMeta } from "@/data/seo";
 import { SITE } from "@/data/site";
 
-export const metadata = {
-  title: "Tutorial · Serials, IMEI & warranty",
+export const metadata = pageMeta({
+  title: "Track Serial Numbers, IMEI & Warranty",
   description:
-    "Track individual units in CoDesk: serial/IMEI capture at GRN, sell-by-scan with lock-protected claims, the warranty type list and stamping chain, warranty lookup for any unit, and where expiring-warranty visibility lives.",
-  alternates: { canonical: "/tutorials/serials-warranty" },
-};
+    "Record serial and IMEI numbers when goods arrive, sell by scanning, set warranty types and look up the warranty of any unit in CoDesk.",
+  path: "/tutorials/serials-warranty",
+});
 
 const sections = [
   {

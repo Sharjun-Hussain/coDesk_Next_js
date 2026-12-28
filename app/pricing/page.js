@@ -3,14 +3,15 @@ import Pricing from "@/components/Pricing";
 import PricingEstimator from "@/components/PricingEstimator";
 import PricingComparison from "@/components/PricingComparison";
 import FAQ from "@/components/FAQ";
+import { pageMeta } from "@/data/seo";
 import { SITE } from "@/data/site";
 
-export const metadata = {
-  title: "Pricing",
+export const metadata = pageMeta({
+  title: "ERP & POS System Prices in Sri Lanka",
   description:
-    "Transparent LKR pricing for CoDesk Cloud ERP — available worldwide, billed in Sri Lankan Rupees. Launch from Rs 6,000/mo, Scale for multi-branch SMEs, plus interactive branch and team cost calculator.",
-  alternates: { canonical: "/pricing" },
-};
+    "CoDesk plans start from Rs 6,000 a month, billed in LKR. Compare Launch, Scale and Enterprise, and estimate your cost by branches and users.",
+  path: "/pricing",
+});
 
 const breadcrumbJsonLd = {
   "@context": "https://schema.org",
@@ -44,7 +45,7 @@ export default function PricingPage() {
         </div>
       </div>
 
-      <Pricing />
+      <Pricing page />
       <PricingEstimator />
       <PricingComparison />
       <FAQ />

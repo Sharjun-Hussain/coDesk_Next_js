@@ -1,12 +1,13 @@
 import TutorialPage from "@/components/TutorialPage";
+import { pageMeta } from "@/data/seo";
 import { SITE } from "@/data/site";
 
-export const metadata = {
-  title: "Tutorial · POS layouts & terminal setup",
+export const metadata = pageMeta({
+  title: "Choose a POS Layout & Set Up Tills",
   description:
-    "Choose and configure the right CoDesk POS layout: Modern Desktop, Classic Industrial, Retail Workstation, Odoo Style and Shopify Style — plus touch UI, column setup, business-type layouts and terminal behaviour settings.",
-  alternates: { canonical: "/tutorials/pos-layouts" },
-};
+    "Choose from five CoDesk POS layouts and set up touch screens, columns, business-type layouts and terminal settings for your counter.",
+  path: "/tutorials/pos-layouts",
+});
 
 
 const sections = [

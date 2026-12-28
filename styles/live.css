@@ -1,0 +1,1205 @@
+/* =========================================================
+   Animated sections: one tap, one product, every branch.
+   The styles draw the finished picture; .is-live is on while
+   the animation runs.
+   ========================================================= */
+
+/* Shared pieces ---------------------------------------------------- */
+
+.tap,
+.product1,
+.branches {
+  overflow: hidden;
+  font-variant-numeric: tabular-nums;
+}
+
+.ls-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ls-split {
+  justify-content: space-between;
+}
+
+.ls-photo {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: 11px;
+  object-fit: cover;
+}
+
+.ls-item span {
+  white-space: nowrap;
+}
+
+.ls-item b {
+  margin-left: auto;
+}
+
+.ls-pay {
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  background: #04805a;
+  color: #fff;
+  font-weight: 800;
+}
+
+.ls-bar {
+  height: 12px;
+  border-radius: 9px;
+  overflow: hidden;
+}
+
+.ls-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 9px;
+  transform-origin: 0 0;
+}
+
+.ls-tag {
+  display: inline-block;
+  padding: 4px 11px;
+  border-radius: 99px;
+  background: #dff7ee;
+  color: #04553a;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* One tap, everything moves ---------------------------------------- */
+
+.tap {
+  background: #f5f2ff;
+}
+
+.tap-head {
+  text-align: center;
+}
+
+.tap-head .section-copy {
+  margin-inline: auto;
+}
+
+.tap-stage {
+  position: relative;
+  max-width: 1240px;
+  height: 500px;
+  margin: 52px auto 0;
+}
+
+.tap-wide,
+.tap-tall {
+  max-width: none;
+  overflow: visible;
+}
+
+.tap-wide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.tap-tall {
+  display: none;
+}
+
+.tap-beam,
+.tap-ring,
+.tap-scan {
+  opacity: 0;
+}
+
+.tap-mid {
+  position: absolute;
+  top: 0;
+  left: 36.3%;
+  width: 27.4%;
+  height: 100%;
+}
+
+.tap-bill {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 24px;
+  border-radius: 30px;
+  background: #150e33;
+  color: #fff;
+  box-shadow: 0 40px 80px rgba(60, 30, 140, 0.28);
+}
+
+.tap-ring {
+  position: absolute;
+  inset: 0;
+  border: 3px solid #6a2ff0;
+  border-radius: 30px;
+}
+
+.tap-bill-head {
+  margin-bottom: 10px;
+}
+
+.tap-bill-head b {
+  font-size: 18px;
+}
+
+.tap-bill-head span,
+.tap-sum > span {
+  color: #cbc6df;
+}
+
+.tap-bill .ls-item {
+  height: 53px;
+  flex: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.tap-scan {
+  position: absolute;
+  top: 0;
+  left: 14px;
+  right: 14px;
+  height: 3px;
+  border-radius: 3px;
+  background: #ff2ec4;
+  box-shadow: 0 0 18px 3px #ff2ec4;
+}
+
+.tap-sum {
+  margin-top: auto;
+}
+
+.tap strong {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.tap-bill .ls-pay {
+  height: 56px;
+  margin-top: 14px;
+  border-radius: 16px;
+  font-size: 18px;
+}
+
+.tap-card {
+  position: absolute;
+  width: 25.65%;
+  height: 210px;
+  padding: 20px 22px;
+  border: 2px solid #e4dcfb;
+  border-radius: 26px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.tap-c1,
+.tap-c3 {
+  left: 0;
+}
+
+.tap-c2,
+.tap-c4 {
+  right: 0;
+}
+
+.tap-c1,
+.tap-c2 {
+  top: 13px;
+}
+
+.tap-c3,
+.tap-c4 {
+  bottom: 13px;
+}
+
+.tap-card small {
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 27px;
+}
+
+.tap-card > strong {
+  display: block;
+  margin-top: 6px;
+}
+
+.tap-level {
+  margin-top: 10px;
+}
+
+.tap-level .ls-photo {
+  width: 36px;
+  height: 36px;
+}
+
+.tap-level .ls-bar {
+  flex: 1;
+  background: #efeafc;
+}
+
+.tap-level .ls-bar i {
+  background: #ff8a1a;
+}
+
+.tap-level b {
+  width: 34px;
+  text-align: right;
+}
+
+.tap-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 9px;
+  height: 90px;
+  margin-top: 8px;
+}
+
+.tap-bars i {
+  flex: 1;
+  border-radius: 7px;
+  background: #dccffc;
+  transform-origin: 0 100%;
+}
+
+.tap-bars i:last-child {
+  background: #6a2ff0;
+}
+
+.tap-wait {
+  position: absolute;
+  top: 98px;
+  left: 22px;
+  opacity: 0;
+  color: var(--muted-2);
+  font-size: 15px;
+}
+
+.tap-entry {
+  height: 43px;
+  border-top: 1px solid #eee8fb;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.tap-c3 .ls-split:first-child {
+  margin-bottom: 9px;
+}
+
+.tap-entry span {
+  color: #04805a;
+}
+
+.tap-entry .is-out {
+  color: #c3204a;
+}
+
+.tap-bubble {
+  width: max-content;
+  max-width: 94%;
+  margin-top: 14px;
+  padding: 9px 14px;
+  border-radius: 16px;
+  background: #dff7ee;
+  color: #04341f;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.tap-bubble + .tap-bubble {
+  margin-top: 9px;
+  margin-left: auto;
+  background: #efeafc;
+  color: var(--paper);
+}
+
+/* One product ------------------------------------------------------ */
+
+.product1 {
+  background: #ffd640;
+}
+
+.product1 .eyebrow,
+.op-step p {
+  color: #3a2f10;
+}
+
+.op-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.22fr);
+  gap: clamp(36px, 5vw, 76px);
+  align-items: center;
+}
+
+.op-title {
+  font-size: clamp(32px, 3.6vw, 50px);
+}
+
+.op-steps {
+  display: grid;
+  gap: 22px;
+  margin-top: 34px;
+}
+
+.op-step h3 {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+.op-step p {
+  max-width: 460px;
+  margin-top: 4px;
+}
+
+.op-time {
+  display: block;
+  height: 3px;
+  margin-top: 14px;
+  border-radius: 3px;
+  background: rgba(21, 14, 51, 0.16);
+  overflow: hidden;
+}
+
+.op-time i {
+  display: block;
+  height: 100%;
+  background: #150e33;
+  transform: scaleX(0);
+  transform-origin: 0 0;
+}
+
+.op-stage {
+  position: relative;
+  height: 600px;
+  border-radius: 40px;
+  background: radial-gradient(70% 60% at 50% 38%, #8b57ff, #5a1fe0);
+  color: #150e33;
+  font-size: 10px; /* everything on the stage is sized from this */
+  overflow: hidden;
+}
+
+/* The shelf. */
+.op-stage::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 25%;
+  background: #4413b8;
+}
+
+.op-act {
+  position: absolute;
+  inset: 0;
+}
+
+.op-act + .op-act {
+  visibility: hidden;
+}
+
+.op-screen,
+.op-sold {
+  position: absolute;
+  top: 3em;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 34em;
+  margin-left: -17em;
+  padding: 1.4em 2em;
+  border-radius: 2em;
+  background: #fff;
+  box-shadow: 0 1.6em 3em rgba(30, 6, 90, 0.35);
+}
+
+.op-screen span {
+  font-size: 1.8em;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.op-screen small {
+  display: block;
+  color: #575172;
+  font-size: max(0.8em, 13px);
+  font-weight: 500;
+}
+
+.op-screen b {
+  font-size: 2.6em;
+  letter-spacing: -0.03em;
+}
+
+.op-scan .op-item {
+  position: absolute;
+  bottom: 5em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 17em;
+}
+
+.op-item:nth-of-type(2) {
+  left: 4.5%;
+}
+
+.op-item:nth-of-type(3) {
+  left: calc(50% - 9.4em);
+}
+
+.op-item:nth-of-type(4) {
+  right: 6.5%;
+}
+
+.op-code {
+  width: 14.5em;
+  margin-top: 2.4em;
+  padding: 0.9em 0.9em 0.5em;
+  border-radius: 0.8em;
+  background: #fff;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.op-code svg {
+  width: 100%;
+  height: 4em;
+}
+
+.op-beam {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 4px;
+  border-radius: 4px;
+  background: #ff2ec4;
+  box-shadow: 0 0 20px 5px #ff2ec4;
+  opacity: 0;
+}
+
+/* A pack: a front, a side and a top. */
+.op-pack {
+  --w: 11.5em;
+  --h: 16em;
+  --d: 2.4em;
+  --face: #dc2459;
+  --shade: #a3123c;
+  --lid: #ff7d9c;
+  position: relative;
+  display: block;
+  flex: none;
+  width: var(--w);
+  height: var(--h);
+  transform-origin: 50% 100%;
+}
+
+.op-pack-m {
+  --w: 14em;
+  --h: 21em;
+  --face: #077d57;
+  --shade: #04573c;
+  --lid: #35c795;
+}
+
+.op-pack-l {
+  --w: 16em;
+  --h: 14em;
+  --d: 3.4em;
+  --face: #a86527;
+  --shade: #7b4615;
+  --lid: #dba163;
+}
+
+.op-front,
+.op-side,
+.op-top {
+  position: absolute;
+}
+
+.op-front {
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.4em;
+  border-radius: 0.5em 0 0 0.5em;
+  background: var(--face);
+  color: #fff;
+}
+
+.op-front b {
+  font-size: 2.3em;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.op-front i {
+  width: 3.4em;
+  height: 0.5em;
+  margin-top: 1em;
+  border-radius: 1em;
+  background: #ffd640;
+}
+
+.op-front small {
+  margin-top: auto;
+  padding: 0.25em 0.7em;
+  border-radius: 1em;
+  background: #fff;
+  color: #150e33;
+  font-size: 1.4em;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.op-side {
+  top: 0;
+  left: 100%;
+  width: var(--d);
+  height: 100%;
+  background: var(--shade);
+  transform: skewY(-35deg);
+  transform-origin: 0 0;
+}
+
+.op-top {
+  bottom: 100%;
+  left: 0;
+  width: 100%;
+  height: calc(var(--d) * 0.7);
+  background: var(--lid);
+  transform: skewX(-55deg);
+  transform-origin: 0 100%;
+}
+
+.op-prices {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8em;
+}
+
+.op-one {
+  position: relative;
+}
+
+.op-one .op-pack {
+  font-size: 1.75em;
+}
+
+.op-batch {
+  position: absolute;
+  top: calc(100% + 1.4em);
+  left: 50%;
+  width: 20em;
+  margin-left: -10em;
+  text-align: center;
+}
+
+.op-batch-name {
+  display: inline-block;
+  padding: 0.5em 1.1em;
+  border-radius: 2em;
+  background: #ffd640;
+  font-size: 1.7em;
+  font-weight: 700;
+}
+
+.op-tags {
+  display: grid;
+  gap: 2em;
+}
+
+/* A price tag with a hole, hanging from its left end. */
+.op-tag {
+  position: relative;
+  width: 21em;
+  padding: 1.3em 2em 1.3em 5em;
+  background: #fff;
+  clip-path: polygon(2.6em 0, 100% 0, 100% 100%, 2.6em 100%, 0 50%);
+  font-size: 1em;
+  font-weight: 600;
+  line-height: 1.3;
+  transform-origin: 3em 50%;
+}
+
+.op-tag::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 2em;
+  width: 1.5em;
+  height: 1.5em;
+  margin-top: -0.75em;
+  border-radius: 50%;
+  background: #6a2ff0;
+}
+
+.op-tag {
+  color: #443e61;
+}
+
+.op-tag > small {
+  font-size: max(1.5em, 13px);
+}
+
+.op-tag b {
+  display: block;
+  color: #150e33;
+  font-size: 2.9em;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.op-batches {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2em;
+  align-items: end;
+  padding: 0 3em 3em;
+}
+
+.op-sold {
+  width: 23em;
+  margin-left: -11.5em;
+  font-weight: 700;
+}
+
+.op-sold b,
+.op-sold {
+  line-height: 1.2;
+}
+
+.op-sold span {
+  font-size: max(1.6em, 13px);
+}
+
+.op-sold b {
+  font-size: 2.6em;
+}
+
+.op-col {
+  position: relative;
+}
+
+.op-col:nth-of-type(2) {
+  z-index: 2; /* keeps "Sells first" in front as it moves */
+}
+
+.op-units {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.7em;
+  direction: ltr;
+  padding: 0 0.8em 1em;
+}
+
+.op-unit {
+  aspect-ratio: 0.78;
+  border-radius: 0.5em;
+  background:
+    linear-gradient(#fff, #fff) 50% 78% / 58% 16% no-repeat,
+    linear-gradient(#ffd640, #ffd640) 50% 32% / 58% 8% no-repeat,
+    #f03a6b;
+}
+
+.op-label {
+  padding: 1.4em 1.6em;
+  border-radius: 2em;
+  background: #fff;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.op-label > span {
+  font-size: max(1.5em, 13px);
+}
+
+.op-label b {
+  display: block;
+  font-size: 2.4em;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+}
+
+.op-label > span {
+  display: block;
+  color: #575172;
+}
+
+.op-first {
+  position: absolute;
+  bottom: calc(100% + 1em);
+  left: 50%;
+  z-index: 2;
+  width: 8em;
+  margin-left: -4em;
+  padding: 0.4em 0;
+  border-radius: 2em;
+  background: #ffd640;
+  font-size: 1.6em;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Every branch ----------------------------------------------------- */
+
+.branches {
+  background:
+    radial-gradient(48% 70% at 76% 50%, rgba(123, 43, 255, 0.42), transparent),
+    #130c2e;
+  color: var(--paper);
+}
+
+.br-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(36px, 5vw, 76px);
+  align-items: center;
+}
+
+.br-board {
+  max-width: 520px;
+  margin-top: 36px;
+  padding: 24px 14px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 26px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.br-total {
+  padding: 0 12px 14px;
+  color: var(--muted);
+}
+
+.br-total strong {
+  display: block;
+  color: #fff;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+
+.br-row {
+  display: grid;
+  grid-template-columns: 92px 1fr 64px;
+  gap: 14px;
+  align-items: center;
+  height: 42px;
+  padding: 0 12px;
+  border-radius: 12px;
+  font-weight: 500;
+}
+
+.br-row b {
+  text-align: right;
+}
+
+.br-row .ls-bar {
+  height: 10px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.br-row .ls-bar i {
+  background: linear-gradient(90deg, #a47bff, #ff2ec4);
+}
+
+.br-island {
+  position: relative;
+  width: min(100%, 366px);
+  margin-inline: auto;
+}
+
+.br-island svg {
+  width: 100%;
+  overflow: visible;
+}
+
+.br-dots {
+  fill: none;
+  stroke: #7a62d8;
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+.br-road,
+.br-done {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 3;
+  stroke-dasharray: 2 9;
+  stroke-linecap: round;
+}
+
+.br-done {
+  stroke: #ff9a3c;
+  stroke-width: 5;
+  stroke-dasharray: none;
+}
+
+.br-truck {
+  opacity: 0;
+}
+
+.br-pin {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.br-dot,
+.br-wave {
+  position: absolute;
+  top: -9px;
+  left: -9px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+}
+
+.br-dot {
+  border: 4px solid #fff;
+  background: #ff2ec4;
+  box-shadow: 0 0 0 5px rgba(255, 46, 196, 0.35);
+}
+
+.br-wave {
+  background: #ff2ec4;
+  opacity: 0;
+}
+
+.br-name {
+  position: absolute;
+  top: -15px;
+  left: 18px;
+  padding: 3px 10px;
+  border-radius: 99px;
+  background: #130c2e;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.br-bill {
+  position: absolute;
+  bottom: 18px;
+  left: -56px;
+  width: 112px;
+  padding: 6px 0;
+  border-radius: 12px;
+  background: #fff;
+  color: #04704f;
+  font-size: 15px;
+  font-weight: 800;
+  text-align: center;
+  visibility: hidden;
+}
+
+.br-stock {
+  position: absolute;
+  width: 158px;
+  padding: 13px 16px;
+  border-radius: 18px;
+  background: #fff;
+  color: #150e33;
+  font-weight: 600;
+  line-height: 1.35;
+  box-shadow: 0 20px 44px rgba(5, 0, 30, 0.45);
+}
+
+.br-stock > span {
+  display: block;
+  font-size: 14px;
+}
+
+.br-stock b {
+  display: block;
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.br-need {
+  top: 3%;
+  left: 62%;
+  background: #d3f8e8;
+  transform-origin: 0 30%;
+}
+
+.br-have {
+  top: 58%;
+  right: calc(100% - 28px);
+  transform-origin: 100% 100%;
+}
+
+/* Tablets ---------------------------------------------------------- */
+
+@media (max-width: 1160px) {
+  /* The bill on top, with the four cards under it. */
+  .tap-stage {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 14px;
+    max-width: 720px;
+    height: auto;
+    margin-top: 36px;
+  }
+
+  .tap-wide {
+    display: none;
+  }
+
+  .tap-tall {
+    display: block;
+    grid-column: 1 / -1;
+    width: 100%;
+    height: 44px;
+  }
+
+  .tap-mid {
+    position: relative;
+    left: auto;
+    grid-column: 1 / -1;
+    width: min(100%, 420px);
+    height: auto;
+    margin-inline: auto;
+  }
+
+  .tap-sum {
+    margin-top: 18px;
+  }
+
+  .tap-card {
+    position: relative;
+    inset: auto;
+    width: auto;
+    margin-bottom: 14px;
+  }
+
+  .tap-ring {
+    display: none;
+  }
+
+  .op-stage {
+    height: 520px;
+    font-size: 8.4px;
+  }
+}
+
+@media (max-width: 900px) {
+  .op-grid,
+  .br-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .op-stage {
+    font-size: 10px;
+  }
+
+  .op-units {
+    width: 72%;
+    margin-inline: auto;
+  }
+
+  .br-board {
+    max-width: none;
+  }
+}
+
+/* Phones ----------------------------------------------------------- */
+
+@media (max-width: 768px) {
+  .tap-bill {
+    padding: 18px 20px 20px;
+    border-radius: 26px;
+  }
+
+  .tap-bill .ls-item {
+    height: 42px;
+  }
+
+  .tap-bill .ls-photo {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+  }
+
+  .tap-bill .ls-pay {
+    height: 48px;
+    margin-top: 10px;
+  }
+
+  .tap-sum {
+    margin-top: 12px;
+  }
+
+  .tap strong {
+    font-size: 24px;
+  }
+
+  .tap-stage {
+    column-gap: 10px;
+  }
+
+  .tap-card {
+    height: 168px;
+    margin-bottom: 10px;
+    padding: 12px 14px;
+    border-radius: 20px;
+  }
+
+  .tap-card .ls-tag {
+    display: none;
+  }
+
+  .tap-card > strong {
+    margin-top: 0;
+    font-size: 21px;
+  }
+
+  .tap-level {
+    gap: 8px;
+    margin-top: 6px;
+  }
+
+  .tap-level .ls-photo {
+    width: 32px;
+    height: 32px;
+  }
+
+  .tap-bars {
+    gap: 5px;
+    height: 78px;
+  }
+
+  .tap-bars i {
+    border-radius: 5px;
+  }
+
+  .tap-c3 .ls-split:first-child {
+    margin-bottom: 4px;
+  }
+
+  .tap-entry {
+    height: 35px;
+    font-size: 14px;
+  }
+
+  .tap-bubble {
+    margin-top: 6px;
+    padding: 7px 11px;
+  }
+
+  .tap-bubble + .tap-bubble {
+    margin-top: 6px;
+  }
+
+  .tap-wait {
+    top: 62px;
+    right: 14px;
+    left: 14px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 560px) {
+  .op-steps {
+    gap: 16px;
+    margin-top: 26px;
+  }
+
+  .op-step h3 {
+    font-size: 18px;
+  }
+
+  .op-step p {
+    font-size: 15px;
+  }
+
+  .op-stage {
+    height: 400px;
+    border-radius: 28px;
+    font-size: clamp(5.4px, 1.72vw, 8px);
+  }
+
+  .op-screen,
+  .op-sold {
+    top: 18px;
+  }
+
+  .op-scan .op-item {
+    bottom: 26px;
+    font-size: 0.87em;
+  }
+
+  .op-item:nth-of-type(2) {
+    left: 1%;
+  }
+
+  .op-item:nth-of-type(4) {
+    right: 5.5%;
+  }
+
+  .op-prices {
+    gap: 5em;
+  }
+
+  .op-batches {
+    gap: 8px;
+    padding: 0 12px 14px;
+  }
+
+  .op-label {
+    padding: 9px 10px;
+    border-radius: 12px;
+  }
+
+  .br-island {
+    width: 66%;
+    margin-right: 8%;
+  }
+
+  .br-pin-batticaloa .br-name {
+    right: 18px;
+    left: auto;
+  }
+
+  .br-have {
+    right: calc(100% - 14px);
+  }
+
+  .br-stock {
+    width: 104px;
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+
+  .br-stock b {
+    font-size: 26px;
+  }
+
+  .br-row {
+    grid-template-columns: 82px 1fr 58px;
+    gap: 10px;
+    padding: 0 8px;
+  }
+}

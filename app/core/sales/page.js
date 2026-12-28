@@ -1,12 +1,13 @@
 import ProductPage from "@/components/ProductPage";
+import { pageMeta } from "@/data/seo";
 import { SITE } from "@/data/site";
 
-export const metadata = {
-  title: "Sales & POS — CoDesk Core",
+export const metadata = pageMeta({
+  title: "POS System & Billing Software Sri Lanka",
   description:
-    "CoDesk Sales: five POS layouts, barcode billing, seven tender methods with split payments, offline queue that syncs exactly once, B2B document lineage, returns & exchanges, receipts and live inventory — one sales engine for counter, floor and online channels.",
-  alternates: { canonical: "/core/sales" },
-};
+    "Bill faster with CoDesk POS: barcode billing, split payments, offline mode, returns, receipts and live stock for shops, restaurants and wholesalers.",
+  path: "/core/sales",
+});
 
 const sections = [
   {

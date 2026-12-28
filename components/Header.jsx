@@ -101,9 +101,15 @@ export default function Header() {
     const onWindowBlur = () => setHoveredHref("");
 
     onScroll();
+    // The pre-paint script's class has done its job once React knows the state.
+    const settle = setTimeout(
+      () => document.documentElement.classList.remove("at-scroll"),
+      400,
+    );
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("blur", onWindowBlur);
     return () => {
+      clearTimeout(settle);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("blur", onWindowBlur);
     };
@@ -113,7 +119,6 @@ export default function Header() {
     if (!open) return undefined;
 
     document.documentElement.classList.add("menu-open");
-    window.dispatchEvent(new CustomEvent("codesk:lock", { detail: true }));
 
     const onKey = (event) => {
       if (event.key === "Escape") {
@@ -130,7 +135,6 @@ export default function Header() {
 
     return () => {
       document.documentElement.classList.remove("menu-open");
-      window.dispatchEvent(new CustomEvent("codesk:lock", { detail: false }));
       window.removeEventListener("keydown", onKey);
       window.removeEventListener("resize", onResize);
     };
@@ -282,7 +286,6 @@ export default function Header() {
               type="button"
               className="btn btn-sm header-cta"
               data-demo="demo"
-              data-magnetic
               onClick={() => setOpen(false)}
             >
               <span className="header-cta-full">Book a demo</span>

@@ -1,19 +1,26 @@
 import Hero from "@/components/Hero";
 import LogoMarquee from "@/components/LogoMarquee";
-import Stats from "@/components/Stats";
 import Problem from "@/components/Problem";
-import Features from "@/components/Features";
-import Modules from "@/components/Modules";
+import Showcase from "@/components/Showcase";
+import OneTap from "@/components/OneTap";
 import ModuleCatalog from "@/components/ModuleCatalog";
+import OneProduct from "@/components/OneProduct";
 import Workflow from "@/components/Workflow";
 import MobileApps from "@/components/MobileApps";
+import Branches from "@/components/Branches";
 import Industries from "@/components/Industries";
 import Testimonials from "@/components/Testimonials";
 import Savings from "@/components/Savings";
 import Pricing from "@/components/Pricing";
 import FAQ from "@/components/FAQ";
 import FinalCTA from "@/components/FinalCTA";
+import { OG_IMAGE } from "@/data/seo";
 import { FAQS, INDUSTRIES, SITE } from "@/data/site";
+
+/* The home title and description come from the defaults in app/layout.js. */
+export const metadata = {
+  alternates: { canonical: "/" },
+};
 
 const softwareJsonLd = {
   "@context": "https://schema.org",
@@ -24,6 +31,10 @@ const softwareJsonLd = {
   operatingSystem: "Web, Android, Windows, macOS",
   url: SITE.url,
   description: SITE.description,
+  image: `${SITE.url}${OG_IMAGE.url}`,
+  screenshot: ["dashboard", "pos", "stock", "accounting", "ledger", "crm"].map(
+    (name) => `${SITE.url}/app/${name}-1920.webp`,
+  ),
   areaServed: {
     "@type": "Country",
     name: "Sri Lanka",
@@ -97,7 +108,7 @@ const mobileAppsJsonLd = {
       operatingSystem: "Android",
       description:
         "Distributor management: catalog, route sales, shop orders, credit ledgers, invoices and deliveries.",
-      url: SITE.playStore.distributor,
+      url: `${SITE.url}/#mobile`,
       offers: {
         "@type": "Offer",
         price: "0",
@@ -229,13 +240,14 @@ export default function Home() {
 
       <Hero />
       <LogoMarquee />
-      <Stats />
       <Problem />
-      <Features />
-      <Modules />
+      <Showcase />
+      <OneTap />
       <ModuleCatalog />
+      <OneProduct />
       <Workflow />
       <MobileApps />
+      <Branches />
       <Industries />
       <Testimonials />
       <Savings />

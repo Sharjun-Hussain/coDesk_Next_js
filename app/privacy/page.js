@@ -1,12 +1,13 @@
 import LegalPage from "@/components/LegalPage";
+import { pageMeta } from "@/data/seo";
 import { SITE } from "@/data/site";
 
-export const metadata = {
-  title: "Privacy Policy",
+export const metadata = pageMeta({
+  title: "Privacy Policy & Data Protection",
   description:
-    "How CoDesk collects, uses, protects and shares your business and personal data — in plain language.",
-  alternates: { canonical: "/privacy" },
-};
+    "How CoDesk collects, uses, protects and shares your business and personal data, explained in plain language.",
+  path: "/privacy",
+});
 
 const breadcrumbJsonLd = {
   "@context": "https://schema.org",

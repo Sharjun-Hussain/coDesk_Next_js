@@ -1,3 +1,5 @@
+import { SITE } from "@/data/site";
+
 export default function robots() {
   return {
     rules: [
@@ -7,7 +9,7 @@ export default function robots() {
         disallow: ["/api/"],
       },
     ],
-    sitemap: "https://codesk.lk/sitemap.xml",
-    host: "https://codesk.lk",
+    sitemap: `${SITE.url}/sitemap.xml`,
+    host: SITE.url,
   };
 }

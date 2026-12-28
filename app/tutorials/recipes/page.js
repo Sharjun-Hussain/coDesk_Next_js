@@ -1,12 +1,13 @@
 import TutorialPage from "@/components/TutorialPage";
+import { pageMeta } from "@/data/seo";
 import { SITE } from "@/data/site";
 
-export const metadata = {
-  title: "Tutorial · Recipes (BOM) setup",
+export const metadata = pageMeta({
+  title: "Create Recipes & Bills of Materials",
   description:
-    "Build bills of materials in CoDesk: recipe lines with raw materials, quantities, units and waste percentage, how recipe cost is calculated from batch costs, and the modules and permissions production needs.",
-  alternates: { canonical: "/tutorials/recipes" },
-};
+    "Build recipes and bills of materials in CoDesk with raw materials, quantities, units and waste, and see how the recipe cost is calculated.",
+  path: "/tutorials/recipes",
+});
 
 
 const sections = [

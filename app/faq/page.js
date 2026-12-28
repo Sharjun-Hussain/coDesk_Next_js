@@ -1,14 +1,15 @@
 import Link from "next/link";
 import FaqHub from "@/components/FaqHub";
 import FinalCTA from "@/components/FinalCTA";
+import { pageMeta } from "@/data/seo";
 import { FULL_FAQS, SITE } from "@/data/site";
 
-export const metadata = {
-  title: "FAQ",
+export const metadata = pageMeta({
+  title: "ERP & POS Software Questions Answered",
   description:
-    "Frequently asked questions about CoDesk Cloud ERP: offline POS, restaurant KOT, barcode & batch inventory, manufacturing BOM, VAT accounting, EPF/ETF payroll, Text.lk SMS, Shopify/Daraz sync and LKR pricing.",
-  alternates: { canonical: "/faq" },
-};
+    "Answers about CoDesk: offline POS, restaurant KOT, batch stock, VAT accounting, EPF/ETF payroll, Shopify and Daraz sync, moving your data and prices.",
+  path: "/faq",
+});
 
 const breadcrumbJsonLd = {
   "@context": "https://schema.org",

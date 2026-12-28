@@ -1,12 +1,13 @@
 import TutorialPage from "@/components/TutorialPage";
+import { pageMeta } from "@/data/seo";
 import { SITE } from "@/data/site";
 
-export const metadata = {
-  title: "Tutorial · Apps & integrations setup",
+export const metadata = pageMeta({
+  title: "Connect Shopify, WooCommerce & Daraz",
   description:
-    "Install and configure CoDesk apps in-app: the module catalog (enable, disable, plan gates), the integration screens for Shopify, WooCommerce, Daraz and custom e-commerce, and how channel sales land in the same product and stock as the counter.",
-  alternates: { canonical: "/tutorials/apps" },
-};
+    "Turn CoDesk modules on or off and connect Shopify, WooCommerce, Daraz or a custom store, so online sales use the same products and stock as your counter.",
+  path: "/tutorials/apps",
+});
 
 const sections = [
   {

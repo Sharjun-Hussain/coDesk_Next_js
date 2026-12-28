@@ -1,12 +1,13 @@
 import TutorialPage from "@/components/TutorialPage";
+import { pageMeta } from "@/data/seo";
 import { SITE } from "@/data/site";
 
-export const metadata = {
-  title: "Tutorial · Pricing & price revisions",
+export const metadata = pageMeta({
+  title: "Set Prices & Record Price Changes",
   description:
-    "Set and change prices in CoDesk without breaking history: cost, retail (MRP) and wholesale prices per variant, the audited price-revision flow, wholesale mode at the POS, and which pricing mode your counters should use.",
-  alternates: { canonical: "/tutorials/pricing" },
-};
+    "Set cost, retail (MRP) and wholesale prices for each product variant in CoDesk, change them with a full record and use wholesale mode at the POS.",
+  path: "/tutorials/pricing",
+});
 
 const sections = [
   {

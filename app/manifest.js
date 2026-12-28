@@ -6,8 +6,8 @@ export default function manifest() {
       "All-in-one cloud ERP for growing businesses: POS, sales, inventory, CRM, HR & payroll, and accounting.",
     start_url: "/",
     display: "standalone",
-    background_color: "#08090a",
-    theme_color: "#08090a",
+    background_color: "#ffffff",
+    theme_color: "#ffffff",
     icons: [
       {
         src: "/codesk-symbol.png",

@@ -1,12 +1,13 @@
 import TutorialPage from "@/components/TutorialPage";
+import { pageMeta } from "@/data/seo";
 import { SITE } from "@/data/site";
 
-export const metadata = {
-  title: "Tutorials",
+export const metadata = pageMeta({
+  title: "ERP & POS Tutorials, Step by Step",
   description:
-    "Every CoDesk workflow, organized in 7 tracks: catalogue, sales & POS, purchasing & inventory, manufacturing, accounting, people & access, and growth & data. 31 guided in-app walkthroughs.",
-  alternates: { canonical: "/tutorials" },
-};
+    "31 guided CoDesk walkthroughs covering products, sales and POS, purchasing, stock, manufacturing, accounting, payroll, permissions and CRM.",
+  path: "/tutorials",
+});
 
 const sections = [
   {

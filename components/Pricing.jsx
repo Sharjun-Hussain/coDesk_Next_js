@@ -14,7 +14,7 @@ const INCLUDED = [
   "Phone & email support",
 ];
 
-export default function Pricing() {
+export default function Pricing({ page = false }) {
   const [annual, setAnnual] = useState(true);
 
   return (
@@ -28,7 +28,12 @@ export default function Pricing() {
             </span>
             <SplitText
               id="pricing-title"
-              text={"Global ERP pricing.\nTransparent in LKR."}
+              as={page ? "h1" : "h2"}
+              text={
+                page
+                  ? "ERP and POS pricing.\nClear, in rupees."
+                  : "Clear pricing.\nAll in rupees."
+              }
               className="pricing-title"
             />
             <p className="pricing-sub" data-reveal>
@@ -143,7 +148,6 @@ export default function Pricing() {
                   className={`btn btn-block ${plan.featured ? "btn-acid" : "btn-ghost"}`}
                   data-demo={plan.name === "Enterprise" ? "demo" : "trial"}
                   data-plan={plan.name}
-                  data-magnetic
                 >
                   {plan.cta}
                 </button>

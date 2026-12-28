@@ -1,12 +1,13 @@
 import TutorialPage from "@/components/TutorialPage";
+import { pageMeta } from "@/data/seo";
 import { SITE } from "@/data/site";
 
-export const metadata = {
-  title: "Tutorial · Production orders — plan, complete & cost a run",
+export const metadata = pageMeta({
+  title: "Production Orders & Batch Costing",
   description:
-    "Run manufacturing in CoDesk: create a production order from a recipe, complete it with FIFO raw-material deduction, how finished-good batch cost is calculated, wastage recording and the manufacturing reports.",
-  alternates: { canonical: "/tutorials/production-orders" },
-};
+    "Create a production order from a recipe, deduct raw materials, record wastage and see how CoDesk calculates the cost of finished goods.",
+  path: "/tutorials/production-orders",
+});
 
 
 const sections = [

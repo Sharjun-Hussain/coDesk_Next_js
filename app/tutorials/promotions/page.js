@@ -1,12 +1,13 @@
 import TutorialPage from "@/components/TutorialPage";
+import { pageMeta } from "@/data/seo";
 import { SITE } from "@/data/site";
 
-export const metadata = {
-  title: "Tutorial · Promotions, coupons & loyalty",
+export const metadata = pageMeta({
+  title: "Promotions, Coupons & Loyalty Points",
   description:
-    "Discount with intent in CoDesk: the seven promotion types, targeting scopes and schedules, coupons with usage limits, and the loyalty points program — earn, redeem, VIP tiers and how returns hand points back.",
-  alternates: { canonical: "/tutorials/promotions" },
-};
+    "Set up seven promotion types, coupons with usage limits and a loyalty program in CoDesk, including VIP tiers and how returns affect points.",
+  path: "/tutorials/promotions",
+});
 
 const sections = [
   {

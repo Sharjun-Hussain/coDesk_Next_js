@@ -1,12 +1,13 @@
 import TutorialPage from "@/components/TutorialPage";
+import { pageMeta } from "@/data/seo";
 import { SITE } from "@/data/site";
 
-export const metadata = {
-  title: "Tutorial · Accounting — journals, payments & period close",
+export const metadata = pageMeta({
+  title: "Journals, Payments & Period Close",
   description:
-    "Use the CoDesk Account Center: chart of accounts, manual journal entries with balance rules, supplier/customer payments, bills and invoices, aging, period lock, fiscal year close and the core financial reports.",
-  alternates: { canonical: "/tutorials/accounting" },
-};
+    "Use the CoDesk Account Center: journal entries, customer and supplier payments, bills, aging, period lock, year-end close and core financial reports.",
+  path: "/tutorials/accounting",
+});
 
 
 const sections = [

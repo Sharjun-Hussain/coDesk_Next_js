@@ -163,7 +163,6 @@ export default function Savings() {
               type="button"
               className="btn btn-acid btn-block"
               data-demo="demo"
-              data-magnetic
             >
               Get a tailored ROI report
               <ArrowUpRight size={17} />

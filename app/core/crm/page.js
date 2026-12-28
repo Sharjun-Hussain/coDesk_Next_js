@@ -1,12 +1,13 @@
 import ProductPage from "@/components/ProductPage";
+import { pageMeta } from "@/data/seo";
 import { SITE } from "@/data/site";
 
-export const metadata = {
-  title: "CRM — CoDesk Core",
+export const metadata = pageMeta({
+  title: "CRM Software Sri Lanka for Sales Teams",
   description:
-    "CoDesk CRM: capture leads from every channel, work a pipeline board with stages, values and owners, quote from the deal, automate follow-ups, and push lead, deal and quotation events to your systems with signed outbound webhooks.",
-  alternates: { canonical: "/core/crm" },
-};
+    "Capture leads from WhatsApp, web forms and referrals, manage deals on a visual pipeline, send quotations and automate follow-ups with CoDesk CRM.",
+  path: "/core/crm",
+});
 
 const sections = [
   {

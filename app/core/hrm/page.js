@@ -1,12 +1,13 @@
 import ProductPage from "@/components/ProductPage";
+import { pageMeta } from "@/data/seo";
 import { SITE } from "@/data/site";
 
-export const metadata = {
-  title: "HRM & Payroll — CoDesk Core",
+export const metadata = pageMeta({
+  title: "HR & Payroll Software Sri Lanka (EPF/ETF)",
   description:
-    "CoDesk HRM: org structure, employee master records, attendance and shift processing, leave policies and balances, salary runs with EPF/ETF-ready payslips, lifecycle events and the payroll journal export.",
-  alternates: { canonical: "/core/hrm" },
-};
+    "Manage employees, attendance, shifts, leave and salary runs with EPF/ETF-ready payslips. CoDesk HRM connects payroll straight to your accounts.",
+  path: "/core/hrm",
+});
 
 const sections = [
   {

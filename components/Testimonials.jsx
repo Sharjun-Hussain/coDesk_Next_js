@@ -2,6 +2,8 @@ import { TESTIMONIALS } from "@/data/site";
 import SplitText from "./SplitText";
 
 export default function Testimonials() {
+  if (!TESTIMONIALS.length) return null;
+
   return (
     <section className="testimonials section" id="customers">
       <div className="container">

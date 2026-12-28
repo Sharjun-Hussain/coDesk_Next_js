@@ -1,12 +1,13 @@
 import TutorialPage from "@/components/TutorialPage";
+import { pageMeta } from "@/data/seo";
 import { SITE } from "@/data/site";
 
-export const metadata = {
-  title: "Tutorial · Expenses & cheques",
+export const metadata = pageMeta({
+  title: "Record Expenses & Track Cheques",
   description:
-    "Run day-to-day spend in CoDesk: expense categories, expense claims with attachments, and the cheque lifecycle — receivable/payable cheques from pending to cleared, bounced or cancelled, with the accounting entries each transition posts.",
-  alternates: { canonical: "/tutorials/expenses-cheques" },
-};
+    "Record expenses with categories and attachments, and follow every cheque in CoDesk from pending to cleared, bounced or cancelled.",
+  path: "/tutorials/expenses-cheques",
+});
 
 const sections = [
   {

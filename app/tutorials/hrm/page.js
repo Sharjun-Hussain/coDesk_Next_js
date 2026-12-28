@@ -1,12 +1,13 @@
 import TutorialPage from "@/components/TutorialPage";
+import { pageMeta } from "@/data/seo";
 import { SITE } from "@/data/site";
 
-export const metadata = {
-  title: "Tutorial · HRM & payroll — employees to payslips",
+export const metadata = pageMeta({
+  title: "HRM & Payroll: Employees to Payslips",
   description:
-    "Run people operations in CoDesk: employee master, attendance and shifts, leave and balances, payroll runs with EPF/ETF, salary revisions, recruitment, appraisals and full & final settlement.",
-  alternates: { canonical: "/tutorials/hrm" },
-};
+    "Manage employees, attendance, shifts and leave in CoDesk, then run payroll with EPF/ETF, salary revisions, appraisals and final settlement.",
+  path: "/tutorials/hrm",
+});
 
 
 const sections = [

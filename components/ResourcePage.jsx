@@ -310,38 +310,6 @@ export default function ResourcePage({
                 </div>
               )}
 
-              {section.statuses && section.statuses.length > 0 && (
-                <div className="status-list">
-                  {section.statuses.map((svc) => (
-                    <div className="status-row" key={svc.name}>
-                      <div className="status-row-top">
-                        <div className="status-row-main">
-                          <strong>{svc.name}</strong>
-                          <span>{svc.detail}</span>
-                        </div>
-                        <span className="status-badge">
-                          <i aria-hidden="true" />
-                          {svc.state}
-                        </span>
-                      </div>
-                      <div
-                        className="status-bars"
-                        aria-label={`${svc.name} 90-day uptime history`}
-                      >
-                        {Array.from({ length: 45 }).map((_, idx) => (
-                          <span key={idx} className="status-bar" />
-                        ))}
-                      </div>
-                      <div className="status-row-foot">
-                        <span>90 days ago</span>
-                        <span className="status-uptime">{svc.uptime}</span>
-                        <span>Today</span>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
-
               {(section.codes || (section.code ? [section.code] : [])).map(
                 (snippet, index) => (
                   <div

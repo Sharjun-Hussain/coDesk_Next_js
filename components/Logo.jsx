@@ -3,10 +3,10 @@ export default function Logo({ className = "", markOnly = false }) {
     <span className={`logo ${className}`}>
       <span className="logo-mark" aria-hidden="true">
         <img
-          src="/codesk-symbol.png"
+          src="/codesk-logo.webp"
           alt=""
-          width={790}
-          height={500}
+          width={128}
+          height={81}
           className="logo-mark-img"
         />
       </span>
