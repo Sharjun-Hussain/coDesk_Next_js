@@ -1,0 +1,466 @@
+/* =========================================================
+   Demo and trial form: three steps and a live WhatsApp message
+   ========================================================= */
+
+.demo-modal {
+  width: min(1080px, 100vw - 40px);
+  max-width: none;
+  max-height: 94svh;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 40px;
+  background: #fff;
+  color: #150e33;
+  overflow: hidden auto;
+  scrollbar-width: none;
+  overscroll-behavior: contain;
+}
+
+.demo-modal::-webkit-scrollbar {
+  display: none;
+}
+
+.demo-modal::backdrop {
+  background: rgba(19, 12, 46, 0.72);
+}
+
+.demo-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  min-height: min(680px, 94svh);
+}
+
+/* The message, writing itself */
+
+.demo-aside {
+  --c: #6a2ff0;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 44px 36px 36px;
+  background: var(--c);
+  color: #fff;
+  transition: background-color 0.45s;
+}
+
+.demo-aside h2 {
+  font-size: var(--h2-panel);
+}
+
+.demo-shop {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  margin-bottom: -4px;
+  transform-origin: 50% 100%;
+}
+
+.demo-shop::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: 270px;
+  height: 200px;
+  border-radius: 135px 135px 0 0;
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.demo-shop svg {
+  position: relative;
+  width: 180px;
+  height: auto;
+}
+
+/* Lit shop windows */
+.demo-modal .w {
+  fill: #fff3b8;
+}
+
+.demo-bubble {
+  position: relative;
+  padding: 18px 20px;
+  border-radius: 22px 22px 6px;
+  background: #d9fdd3;
+  color: #150e33;
+  font-size: 16px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.demo-bubble span {
+  display: block;
+  margin-top: 4px;
+}
+
+/* The questions */
+
+.demo-main {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 40px 44px 36px;
+}
+
+.demo-close {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--light);
+  color: #150e33;
+  cursor: pointer;
+}
+
+.demo-form {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.demo-steps {
+  display: flex;
+  gap: 8px;
+  height: 16px;
+  align-items: center;
+  margin-right: 64px;
+}
+
+.demo-steps i {
+  position: relative;
+  flex: 0 1 72px;
+  height: 8px;
+  border-radius: 8px;
+  background: #e3dff0;
+  overflow: hidden;
+}
+
+.demo-steps i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  background: #6a2ff0;
+  transform: translateX(-101%);
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.demo-steps .is-on::after {
+  transform: none;
+}
+
+.demo-step h3,
+.demo-sent h3 {
+  font-size: var(--h2-panel);
+  outline: none;
+}
+
+.demo-step h3 {
+  margin: 26px 0 22px;
+}
+
+.demo-step p {
+  margin: 0 0 12px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.demo-shops {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.demo-shops button {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 12px 4px 11px;
+  border: 0;
+  border-radius: 22px;
+  background: var(--light);
+  color: #150e33;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  cursor: pointer;
+}
+
+.demo-shops svg {
+  width: 74px;
+  height: auto;
+  transform-origin: 50% 100%;
+  transition: transform 0.35s cubic-bezier(0.34, 1.6, 0.5, 1);
+}
+
+.demo-shops button:hover svg {
+  transform: scale(1.12);
+}
+
+.demo-shops [aria-pressed="true"] {
+  box-shadow: inset 0 0 0 3px #6a2ff0;
+}
+
+.demo-other,
+.demo-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #150e33;
+  font: inherit;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.demo-other {
+  margin-top: 12px;
+}
+
+.demo-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 32px;
+}
+
+.demo-chips button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 54px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 54px;
+  background: var(--light);
+  color: #150e33;
+  font: inherit;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.demo-chips [aria-pressed="true"] {
+  background: #6a2ff0;
+  color: #fff;
+}
+
+.demo-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 14px;
+}
+
+.demo-fields .is-wide {
+  grid-column: 1 / -1;
+}
+
+.demo-fields span {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.demo-fields input {
+  width: 100%;
+  height: 56px;
+  padding: 0 18px;
+  border: 2px solid #8a84a6;
+  border-radius: 18px;
+  background: #fff;
+  color: #150e33;
+  font: inherit;
+  font-size: 17px;
+}
+
+.demo-fields input::placeholder {
+  color: #6b6586;
+}
+
+.demo-fields input:focus-visible {
+  border-color: #6a2ff0;
+  outline: 3px solid #d8c9fd;
+}
+
+.demo-fields .demo-honeypot {
+  position: absolute;
+  left: -9999px;
+}
+
+.demo-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: auto;
+  padding-top: 26px;
+}
+
+.mod-btn.is-send {
+  background: #25d366;
+}
+
+.demo-consent {
+  margin-top: 16px;
+  font-size: 15px;
+  text-align: right;
+}
+
+.demo-consent a,
+.demo-sent > a:last-child {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.demo-sent {
+  display: grid;
+  justify-items: start;
+  align-content: center;
+  gap: 18px;
+  flex: 1;
+}
+
+.demo-sent > i {
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: #25d366;
+  color: #150e33;
+}
+
+.demo-sent p {
+  max-width: 400px;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.demo-sent > a:last-child {
+  padding: 8px 0;
+  font-size: 16px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .demo-step {
+    animation: demo-step 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .demo-shop {
+    animation: demo-pop 0.55s cubic-bezier(0.34, 1.5, 0.5, 1);
+  }
+
+  .demo-bubble span {
+    transform-origin: 0 50%;
+    animation: demo-line 0.35s cubic-bezier(0.34, 1.5, 0.5, 1);
+  }
+
+  .demo-sent > i {
+    animation: demo-pop 0.55s cubic-bezier(0.34, 1.5, 0.5, 1);
+  }
+}
+
+@keyframes demo-step {
+  from {
+    transform: translateX(34px);
+    opacity: 0;
+  }
+}
+
+@keyframes demo-pop {
+  from {
+    transform: scale(0);
+  }
+}
+
+@keyframes demo-line {
+  from {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+}
+
+/* Phones: the message sits under the questions, once there is one */
+@media (max-width: 860px) {
+  .demo-modal {
+    width: calc(100vw - 16px);
+    border-radius: 32px;
+  }
+
+  .demo-grid {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+
+  .demo-aside {
+    order: 2;
+    padding: 24px 20px;
+  }
+
+  .demo-aside h2,
+  .demo-shop {
+    display: none;
+  }
+
+  .demo-main {
+    padding: 28px 20px 24px;
+  }
+
+  .demo-close {
+    top: 14px;
+    right: 14px;
+  }
+
+  .demo-step h3 {
+    margin: 24px 0 18px;
+  }
+
+  .demo-shops {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .demo-shops button {
+    padding: 10px 2px 9px;
+    border-radius: 18px;
+    font-size: 13.5px;
+  }
+
+  .demo-shops svg {
+    width: 58px;
+  }
+
+  .demo-chips {
+    gap: 8px;
+    margin-bottom: 26px;
+  }
+
+  .demo-chips button {
+    height: 48px;
+    padding: 0 17px;
+    font-size: 16px;
+  }
+
+  .demo-fields {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .demo-consent {
+    text-align: left;
+  }
+}
