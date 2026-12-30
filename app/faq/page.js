@@ -2,6 +2,8 @@ import FaqHub from "@/components/FaqHub";
 import FinalCTA from "@/components/FinalCTA";
 import PageHero from "@/components/PageHero";
 import { pageMeta } from "@/data/seo";
+import { getPricing } from "@/data/offer";
+import { withLivePrices } from "@/data/pricing";
 import { FULL_FAQS, SITE } from "@/data/site";
 
 export const metadata = pageMeta({
@@ -25,10 +27,10 @@ const breadcrumbJsonLd = {
   ],
 };
 
-const faqJsonLd = {
+const faqJsonLdFor = (faqs) => ({
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  mainEntity: FULL_FAQS.map((faq) => ({
+  mainEntity: faqs.map((faq) => ({
     "@type": "Question",
     name: faq.q,
     acceptedAnswer: {
@@ -36,9 +38,11 @@ const faqJsonLd = {
       text: faq.a,
     },
   })),
-};
+});
 
-export default function FaqPage() {
+export default async function FaqPage() {
+  const faqs = FULL_FAQS.map(withLivePrices(await getPricing()));
+
   return (
     <div className="page" style={{ "--c": "#b8106f" }}>
       <script
@@ -47,7 +51,7 @@ export default function FaqPage() {
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLdFor(faqs)) }}
       />
 
       <PageHero
@@ -57,7 +61,7 @@ export default function FaqPage() {
         scene="answers"
         actions={[{ label: "Book a demo", demo: "demo" }]}
       />
-      <FaqHub />
+      <FaqHub faqs={faqs} />
       <FinalCTA />
     </div>
   );

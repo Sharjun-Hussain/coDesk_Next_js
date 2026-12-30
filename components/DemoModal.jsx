@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Close } from "./Icons";
 import { ShopArt } from "./ShopArt";
 import { INDUSTRIES, SITE } from "@/data/site";
+import { LEAD_FORM_URL, saveLead } from "@/data/lead";
 import { whatsappLink } from "@/data/whatsapp";
 
 const COPY = {
@@ -40,6 +41,7 @@ export default function DemoModal() {
   const [modules, setModules] = useState([]);
   const [fields, setFields] = useState(EMPTY);
   const [sentLink, setSentLink] = useState("");
+  const [saved, setSaved] = useState(false);
 
   useEffect(() => {
     const onClick = (event) => {
@@ -132,6 +134,11 @@ export default function DemoModal() {
     event.preventDefault();
     if (new FormData(event.currentTarget).get("website")) return; // honeypot: only bots fill this in
     const link = whatsappLink(copy.message, rows);
+    const details = rows
+      .filter(([, value]) => String(value ?? "").trim())
+      .map(([label, value]) => `${label}: ${value}`);
+    setSaved(false);
+    saveLead(fields, [copy.message, ...details].join("\n")).then(setSaved);
     window.open(link, "_blank", "noopener,noreferrer");
     setSentLink(link);
   };
@@ -196,7 +203,12 @@ export default function DemoModal() {
               <h3 ref={titleRef} tabIndex={-1}>
                 Now press send in WhatsApp.
               </h3>
-              <p>Your message to {SITE.phoneDisplay} is ready. We get it once you press send.</p>
+              <p>
+                Your message to {SITE.phoneDisplay} is ready.{" "}
+                {saved
+                  ? "We already have your details, so press send to start the chat."
+                  : "We get it once you press send."}
+              </p>
               <a className="mod-btn" href={sentLink} target="_blank" rel="noopener noreferrer">
                 Open WhatsApp again
                 <ArrowUpRight size={18} />
@@ -333,7 +345,9 @@ export default function DemoModal() {
               )}
               {step === 2 && (
                 <p className="demo-consent">
-                  Opens WhatsApp with this message ready. See our <a href="/privacy">Privacy Policy</a>.
+                  Opens WhatsApp with this message ready.
+                  {LEAD_FORM_URL && " We also save it so we can call you back."} See our{" "}
+                  <a href="/privacy">Privacy Policy</a>.
                 </p>
               )}
             </form>

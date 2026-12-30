@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { FULL_FAQS, SITE } from "@/data/site";
+import { SITE } from "@/data/site";
 import FaqAccordion from "./FaqAccordion";
 
 const CATEGORIES = [
@@ -14,13 +14,13 @@ const CATEGORIES = [
   "Pricing & Onboarding",
 ];
 
-export default function FaqHub() {
+export default function FaqHub({ faqs }) {
   const [category, setCategory] = useState("All");
   const [query, setQuery] = useState("");
 
   const counts = useMemo(() => {
-    const map = { All: FULL_FAQS.length };
-    for (const item of FULL_FAQS) {
+    const map = { All: faqs.length };
+    for (const item of faqs) {
       map[item.category] = (map[item.category] || 0) + 1;
     }
     return map;
@@ -28,7 +28,7 @@ export default function FaqHub() {
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return FULL_FAQS.filter((item) => {
+    return faqs.filter((item) => {
       const catMatch = category === "All" || item.category === category;
       if (!catMatch) return false;
       if (!q) return true;
@@ -38,7 +38,7 @@ export default function FaqHub() {
         item.category.toLowerCase().includes(q)
       );
     });
-  }, [category, query]);
+  }, [faqs, category, query]);
 
   return (
     <section className="hub" id="faq">

@@ -1,92 +1,64 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
+import { formatRs } from "@/data/pricing";
 import CountTo from "./CountTo";
 import { ArrowUpRight, Store, Truck } from "./Icons";
+import { usePricing } from "./PricingContext";
 import SplitText from "./SplitText";
 
-const EXTRA_BRANCH = 2500;
-const EXTRA_USER = 1500;
-
-const PLAN_CONFIG = {
-  Launch: {
-    monthly: 7500,
-    annual: 6000,
-    includedBranches: 1,
-    includedUsers: 1,
-    ecommerceIncluded: false,
-    ecommercePerStore: 1500,
-  },
-  Scale: {
-    monthly: 16500,
-    annual: 13200,
-    includedBranches: 2,
-    includedUsers: 3,
-    ecommerceIncluded: true,
-    ecommercePerStore: 0,
-  },
-};
-
-const formatRs = (amount) => `Rs ${Math.round(amount).toLocaleString("en-US")}`;
+/* Shops and people start with what the plan includes. */
+const START = { branches: 2, users: 3, stores: 1 };
 
 export default function PricingEstimator() {
-  const [plan, setPlan] = useState("Scale");
+  const { estimator: plans, saving, trialDays } = usePricing();
+  const [chosen, setChosen] = useState(plans.length > 1 ? plans[1].name : plans[0]?.name);
   const [annual, setAnnual] = useState(true);
-  const [branches, setBranches] = useState(2);
-  const [users, setUsers] = useState(3);
-  const [dmsReps, setDmsReps] = useState(0);
-  const [stores, setStores] = useState(1);
+  const [amounts, setAmounts] = useState(START);
 
-  const breakdown = useMemo(() => {
-    const cfg = PLAN_CONFIG[plan];
-    const base = annual ? cfg.annual : cfg.monthly;
-    const extraBranches = Math.max(0, branches - cfg.includedBranches);
-    const extraUsers = Math.max(0, users - cfg.includedUsers);
-    const branchCost = extraBranches * EXTRA_BRANCH;
-    const userCost = extraUsers * EXTRA_USER;
-    const dmsCost = dmsReps * 3500;
-    const ecomCost = cfg.ecommerceIncluded ? 0 : stores * cfg.ecommercePerStore;
-    const total = base + branchCost + userCost + dmsCost + ecomCost;
+  const plan = plans.find(({ name }) => name === chosen) || plans[0];
+  if (!plan) return null;
 
-    const monthlyEquivalentBase = cfg.monthly;
-    const annualSavingsPerYear = annual
-      ? (monthlyEquivalentBase - cfg.annual) * 12
-      : 0;
+  const base = annual ? plan.annual : plan.monthly;
+  const rows = plan.extras.map((extra) => {
+    const unlimited = extra.included < 0;
+    const floor = extra.id === "branches" || extra.id === "users" ? 1 : 0;
+    const value = Math.min(extra.max, Math.max(floor, amounts[extra.id] ?? extra.included));
+    const more = unlimited ? 0 : Math.max(0, value - extra.included);
+    const unit = (annual ? extra.annual : extra.monthly) || 0;
+    return { ...extra, unlimited, floor, value, more, unit, cost: more * unit };
+  });
+  const total = base + rows.reduce((sum, row) => sum + row.cost, 0);
+  const saved = annual
+    ? rows.reduce((sum, row) => sum + row.more * ((row.monthly || 0) - (row.annual || 0)), plan.monthly - plan.annual) * 12
+    : 0;
+  const valueOf = (id) => rows.find((row) => row.id === id)?.value || 0;
 
-    return {
-      cfg,
-      base,
-      extraBranches,
-      extraUsers,
-      branchCost,
-      userCost,
-      dmsCost,
-      ecomCost,
-      total,
-      annualSavingsPerYear,
-    };
-  }, [plan, annual, branches, users, dmsReps, stores]);
-
-  const handlePlanChange = (nextPlan) => {
-    setPlan(nextPlan);
-    const cfg = PLAN_CONFIG[nextPlan];
-    if (branches < cfg.includedBranches) setBranches(cfg.includedBranches);
-    if (users < cfg.includedUsers) setUsers(cfg.includedUsers);
+  const handlePlanChange = (name) => {
+    setChosen(name);
+    const next = plans.find((item) => item.name === name);
+    setAmounts((current) => {
+      const result = { ...current };
+      for (const { id, included } of next.extras) result[id] = Math.max(result[id] ?? 0, included, 0);
+      return result;
+    });
   };
 
-  const { cfg } = breakdown;
-  const sliders = [
-    ["est-branches", "Shops", `${cfg.includedBranches} included`, branches, setBranches, 1, 15],
-    ["est-users", "People", `${cfg.includedUsers} included`, users, setUsers, 1, 40],
-    ["est-dms", "Van sales reps", "Rs 3,500 each", dmsReps, setDmsReps, 0, 15],
-    !cfg.ecommerceIncluded && ["est-stores", "Online stores", "Rs 1,500 each", stores, setStores, 0, 4],
-  ].filter(Boolean);
+  // Something the plan already covers needs no slider, except shops and people.
+  const sliders = rows
+    .filter((row) => !row.unlimited || row.floor === 1)
+    .map((row) => [
+      `est-${row.id}`,
+      row.label,
+      row.unlimited ? "Unlimited" : row.included > 0 ? `${row.included} included` : `${formatRs(row.unit)} each`,
+      row.value,
+      (value) => setAmounts((current) => ({ ...current, [row.id]: value })),
+      row.floor,
+      row.max,
+    ]);
   const lines = [
-    [`${plan} plan`, formatRs(breakdown.base)],
-    [`${breakdown.extraBranches} extra shops`, formatRs(breakdown.branchCost)],
-    [`${breakdown.extraUsers} extra people`, formatRs(breakdown.userCost)],
-    [`${dmsReps} van sales reps`, formatRs(breakdown.dmsCost)],
-    ["Online store sync", cfg.ecommerceIncluded ? "Included" : formatRs(breakdown.ecomCost)],
+    [`${plan.name} plan`, formatRs(base)],
+    ...rows.map((row) => (row.unlimited ? [row.covered || row.label, "Included"] : [`${row.more} ${row.line}`, formatRs(row.cost)])),
   ];
 
   return (
@@ -97,19 +69,19 @@ export default function PricingEstimator() {
           <div className="est-play">
             <div className="est-town" aria-hidden="true">
               <div className="est-shops">
-                {Array.from({ length: branches }, (_, i) => (
+                {Array.from({ length: valueOf("branches") }, (_, i) => (
                   <i key={i}>
                     <Store size={30} />
                   </i>
                 ))}
               </div>
               <div className="est-people">
-                {Array.from({ length: users }, (_, i) => (
+                {Array.from({ length: valueOf("users") }, (_, i) => (
                   <i key={i} />
                 ))}
               </div>
               <div className="est-vans">
-                {Array.from({ length: dmsReps }, (_, i) => (
+                {Array.from({ length: valueOf("dms") }, (_, i) => (
                   <i key={i}>
                     <Truck size={24} />
                   </i>
@@ -131,7 +103,8 @@ export default function PricingEstimator() {
                     min={min}
                     max={max}
                     value={value}
-                    style={{ "--fill": `${((value - min) / (max - min)) * 100}%` }}
+                    disabled={max <= min}
+                    style={{ "--fill": `${max > min ? ((value - min) / (max - min)) * 100 : 100}%` }}
                     onChange={(event) => set(Number(event.target.value))}
                   />
                 </div>
@@ -141,11 +114,11 @@ export default function PricingEstimator() {
 
           <div className="est-bill">
             <div className="plans-toggle" role="group" aria-label="Plan">
-              {["Launch", "Scale"].map((name) => (
+              {plans.map(({ name }) => (
                 <button
                   key={name}
                   type="button"
-                  aria-pressed={plan === name}
+                  aria-pressed={plan.name === name}
                   onClick={() => handlePlanChange(name)}
                 >
                   {name}
@@ -157,7 +130,7 @@ export default function PricingEstimator() {
                 Monthly
               </button>
               <button type="button" aria-pressed={annual} onClick={() => setAnnual(true)}>
-                Annual <b>-20%</b>
+                Annual {saving > 0 && <b>-{saving}%</b>}
               </button>
             </div>
             <dl>
@@ -169,13 +142,13 @@ export default function PricingEstimator() {
               ))}
             </dl>
             <p className="est-total">
-              <CountTo value={breakdown.total} /> /month
+              <CountTo value={total} /> /month
             </p>
-            {breakdown.annualSavingsPerYear > 0 && (
-              <p className="est-save">You save {formatRs(breakdown.annualSavingsPerYear)} a year</p>
+            {saved > 0 && (
+              <p className="est-save">You save {formatRs(saved)} a year</p>
             )}
-            <button type="button" className="mod-btn" data-demo="trial" data-plan={plan}>
-              Start free for 14 days
+            <button type="button" className="mod-btn" data-demo="trial" data-plan={plan.name}>
+              Start free for {trialDays} days
               <ArrowUpRight size={18} />
             </button>
           </div>

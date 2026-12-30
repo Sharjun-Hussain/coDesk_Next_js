@@ -1,3 +1,5 @@
+import { getPricing } from "@/data/offer";
+import { formatRs } from "@/data/pricing";
 import { Check } from "./Icons";
 import SplitText from "./SplitText";
 
@@ -78,7 +80,11 @@ function CellValue({ value }) {
   return <span className="cmp-text">{value}</span>;
 }
 
-export default function PricingComparison() {
+export default async function PricingComparison() {
+  const pricing = await getPricing();
+  const { plans } = pricing;
+  const groups = pricing.compare || COMPARISON_GROUPS;
+
   return (
     <section className="cmp section" id="compare">
       <div className="container">
@@ -89,39 +95,29 @@ export default function PricingComparison() {
             <thead>
               <tr>
                 <th scope="col">Feature</th>
-                <th scope="col">
-                  <span>Launch</span>
-                  <small>Rs 6,000 / mo</small>
-                </th>
-                <th scope="col" className="is-featured">
-                  <span>Scale</span>
-                  <small>Rs 13,200 / mo</small>
-                </th>
-                <th scope="col">
-                  <span>Enterprise</span>
-                  <small>Custom</small>
-                </th>
+                {plans.map((plan) => (
+                  <th scope="col" key={plan.name} className={plan.featured ? "is-featured" : undefined}>
+                    <span>{plan.name}</span>
+                    <small>{plan.annual === null ? "Custom" : `${formatRs(plan.annual)} / mo`}</small>
+                  </th>
+                ))}
               </tr>
             </thead>
-            {COMPARISON_GROUPS.map((section) => (
+            {groups.map((section) => (
               <tbody key={section.group}>
                 <tr className="cmp-group-row">
-                  <th colSpan={4} scope="rowgroup">
+                  <th colSpan={plans.length + 1} scope="rowgroup">
                     {section.group}
                   </th>
                 </tr>
-                {section.rows.map(([feature, launch, scale, enterprise]) => (
+                {section.rows.map(([feature, ...values]) => (
                   <tr key={feature}>
                     <th scope="row">{feature}</th>
-                    <td>
-                      <CellValue value={launch} />
-                    </td>
-                    <td className="is-featured">
-                      <CellValue value={scale} />
-                    </td>
-                    <td>
-                      <CellValue value={enterprise} />
-                    </td>
+                    {plans.map((plan, i) => (
+                      <td key={plan.name} className={plan.featured ? "is-featured" : undefined}>
+                        <CellValue value={values[i]} />
+                      </td>
+                    ))}
                   </tr>
                 ))}
               </tbody>

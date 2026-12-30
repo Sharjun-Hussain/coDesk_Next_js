@@ -1,5 +1,6 @@
 import { Bolt, Cart, Chart, Check, Close, Globe, Mail, Phone, Play, Store, Users, Warehouse } from "./Icons";
 import { Box, Face, Lines, MODULE_SCENES, T, Tick } from "./ModuleScenes";
+import PlansScene from "./PlansScene";
 import { SUITE_SCENES } from "./SuiteScenes";
 
 /* One moving picture for each normal page, on the same 30 x 22 em canvas and
@@ -52,36 +53,6 @@ function Plant() {
       <Box x={10.4} y={16.4} w={9.2} h={5.2} m="up" className="ps-pot" />
     </>
   );
-}
-
-/* Pricing: each plan holds more shops. */
-function Plans() {
-  return [
-    ["Launch", 1, 9, "Rs 6,000"],
-    ["Scale", 2, 14, "Rs 13,200"],
-    ["Enterprise", 10, 20.4, "Custom"],
-  ].map(([name, count, h, price], i) => (
-    <Box
-      key={name}
-      x={0.6 + i * 9.8}
-      y={21.4 - h}
-      w={9.2}
-      h={h}
-      m="up"
-      t={0.2 + i * 0.7}
-      className={`mc ps-plan${i === 1 ? " is-yellow" : ""}`}
-    >
-      <div>
-        {Array.from({ length: count }, (_, n) => (
-          <i key={n} data-m="pop" style={{ "--t": `${0.6 + i * 0.7 + n * 0.1}s` }}>
-            <Store size={20} />
-          </i>
-        ))}
-      </div>
-      {name}
-      <b>{price}</b>
-    </Box>
-  ));
 }
 
 /* Careers: a team wall with one place left. */
@@ -479,7 +450,7 @@ const suite = (name) => {
 export const PAGE_SCENES = {
   ...MODULE_SCENES,
   plant: Plant,
-  plans: Plans,
+  plans: PlansScene,
   team: Team,
   sign: Sign,
   guard: Guard,

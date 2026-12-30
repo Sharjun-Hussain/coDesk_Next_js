@@ -37,6 +37,7 @@ const sections = [
     title: "Information we collect",
     body: [
       "Account information: your name, work email, company name, role, location count and billing details when you create a workspace or request a demo.",
+      "Demo and trial requests: the answers you give in the form, such as your name, phone number, business and what you need. We save them in our own CoDesk CRM when you press \"Send on WhatsApp\", even if you do not send the WhatsApp message, so we can call you back.",
       "Business data: the products, customers, suppliers, transactions, employees and records you choose to store in CoDesk. You own this data; we process it on your behalf.",
       "Usage data: device type, browser, IP address, pages visited and product interactions, used to keep the service secure and improve it.",
       "Communications: messages you send to our sales, support or onboarding teams.",
@@ -113,7 +114,7 @@ export default function PrivacyPage() {
         scene="guard"
         color="#0a62c4"
         title="Privacy Policy"
-        metaLabel="Last updated 1 December 2026"
+        metaLabel="Last updated 29 December 2026"
         intro="Your business data is yours. We do not sell it."
         sections={sections}
         contactTitle="Still have questions?"

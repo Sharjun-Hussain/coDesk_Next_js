@@ -2,23 +2,16 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { PLAN_ADDONS, PLANS } from "@/data/site";
 import CountTo from "./CountTo";
 import { ArrowRight, Check, Store, Users } from "./Icons";
+import { usePricing } from "./PricingContext";
 import SplitText from "./SplitText";
 
-const INCLUDED = [
-  "Offline-first POS",
-  "Live inventory",
-  "Sales & stock reports",
-  "Role-based access",
-  "Daily backups",
-  "Phone & email support",
-];
-
-const TONES = { Launch: "is-white", Scale: "is-purple", Enterprise: "is-dark" };
+/* Purple is the highlighted plan, dark is the one without a price. */
+const toneOf = (plan) => (plan.featured ? "is-purple" : plan.monthly === null ? "is-dark" : "is-white");
 
 export default function Pricing({ page = false }) {
+  const pricing = usePricing();
   const [annual, setAnnual] = useState(true);
 
   return (
@@ -37,17 +30,18 @@ export default function Pricing({ page = false }) {
               Monthly
             </button>
             <button type="button" onClick={() => setAnnual(true)} aria-pressed={annual}>
-              Annual <b>-20%</b>
+              Annual {pricing.saving > 0 && <b>-{pricing.saving}%</b>}
             </button>
           </div>
         </div>
 
-        <div className="plans-grid">
-          {PLANS.map((plan) => {
+        <div className="plans-grid" data-count={pricing.plans.length}>
+          {pricing.plans.map((plan) => {
             const price = annual ? plan.annual : plan.monthly;
+            const saving = plan.saving ?? pricing.saving;
             return (
-              <article className={`plan ${TONES[plan.name]}`} key={plan.name}>
-                {plan.featured && <span className="plan-badge">Most popular</span>}
+              <article className={`plan ${toneOf(plan)}`} key={plan.name}>
+                {plan.featured && <span className="plan-badge">{pricing.live ? "Recommended" : "Most popular"}</span>}
                 <h3>{plan.name}</h3>
                 <p>{plan.kicker}</p>
                 <div className="plan-price">
@@ -58,13 +52,13 @@ export default function Pricing({ page = false }) {
                   {price === null
                     ? "A price made for you"
                     : annual
-                      ? "Paid once a year. You save 20%."
+                      ? `Paid once a year.${saving > 0 ? ` You save ${saving}%.` : ""}`
                       : "Paid every month. Cancel anytime."}
                 </small>
                 <button
                   type="button"
                   className="mod-btn"
-                  data-demo={plan.name === "Enterprise" ? "demo" : "trial"}
+                  data-demo={price === null ? "demo" : "trial"}
                   data-plan={plan.name}
                 >
                   {plan.cta}
@@ -106,7 +100,7 @@ export default function Pricing({ page = false }) {
         <div className="plans-included">
           <h3>In every plan</h3>
           <ul>
-            {INCLUDED.map((item) => (
+            {pricing.included.map((item) => (
               <li key={item}>
                 <Check size={18} />
                 {item}
@@ -115,9 +109,9 @@ export default function Pricing({ page = false }) {
           </ul>
         </div>
 
-        <h3 className="plans-extra-title">Add more anytime</h3>
+        {pricing.addons.length > 0 && <h3 className="plans-extra-title">Add more anytime</h3>}
         <ul className="plans-extra">
-          {PLAN_ADDONS.map((addon) => (
+          {pricing.addons.map((addon) => (
             <li key={addon.name}>
               <span>{addon.name}</span>
               <strong>{addon.price}</strong>
@@ -128,7 +122,7 @@ export default function Pricing({ page = false }) {
 
         <p className="plans-note">
           Prices are in Sri Lankan rupees per month, without taxes. Annual plans are paid upfront
-          for 12 months. 14 days free, no credit card.
+          for 12 months. {pricing.trialDays} days free, no credit card.
         </p>
       </div>
     </section>

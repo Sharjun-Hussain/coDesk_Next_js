@@ -3,12 +3,15 @@
 import { useMemo, useState } from "react";
 import { SAVINGS_DEFAULTS } from "@/data/site";
 import { ArrowUpRight } from "./Icons";
+import { usePricing } from "./PricingContext";
 import SplitText from "./SplitText";
 
 const formatRs = (value) =>
   `Rs ${Math.round(value).toLocaleString("en-US")}`;
 
 export default function Savings() {
+  const { typical } = usePricing();
+  const planPrice = typical?.monthly ?? 0;
   const [locations, setLocations] = useState(SAVINGS_DEFAULTS.locations);
   const [orders, setOrders] = useState(SAVINGS_DEFAULTS.orders);
 
@@ -18,7 +21,7 @@ export default function Savings() {
     const books = Math.round(orders * 0.013 + locations * 8);
     const hoursSaved = pos + stock + books;
     const annualValue = hoursSaved * 12 * 1500;
-    const planCost = 16500 * 12;
+    const planCost = planPrice * 12;
     const paybackDays = Math.max(
       1,
       Math.round((planCost / Math.max(annualValue, 1)) * 365),
@@ -31,7 +34,7 @@ export default function Savings() {
       stockHours: stock,
       booksHours: books,
     };
-  }, [locations, orders]);
+  }, [locations, orders, planPrice]);
 
   return (
     <section className="savings section" id="roi">
@@ -151,7 +154,7 @@ export default function Savings() {
               <span className="savings-result-label">CoDesk pays for itself in</span>
               <strong>{payback} days</strong>
               <span className="savings-result-note">
-                Based on the Scale plan at Rs 16,500/month.
+                {typical && `Based on the ${typical.name} plan at ${formatRs(typical.monthly)}/month.`}
               </span>
             </div>
 

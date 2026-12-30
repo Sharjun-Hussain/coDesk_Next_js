@@ -15,6 +15,8 @@ import Pricing from "@/components/Pricing";
 import FAQ from "@/components/FAQ";
 import FinalCTA from "@/components/FinalCTA";
 import { OG_IMAGE } from "@/data/seo";
+import { getPricing } from "@/data/offer";
+import { formatRs, siteDescription, withLivePrices } from "@/data/pricing";
 import { FAQS, INDUSTRIES, SITE } from "@/data/site";
 
 /* The home title and description come from the defaults in app/layout.js. */
@@ -22,7 +24,50 @@ export const metadata = {
   alternates: { canonical: "/" },
 };
 
-const softwareJsonLd = {
+const BUILT_IN_OFFERS = [
+  {
+    "@type": "Offer",
+    name: "Launch",
+    price: "7500",
+    priceCurrency: "LKR",
+    availability: "https://schema.org/InStock",
+    eligibleRegion: { "@type": "Country", name: "Sri Lanka" },
+    description: "For single-store retail & shops (1 branch, 1 user). Billed monthly.",
+    url: `${SITE.url}/#pricing`,
+  },
+  {
+    "@type": "Offer",
+    name: "Scale",
+    price: "16500",
+    priceCurrency: "LKR",
+    availability: "https://schema.org/InStock",
+    eligibleRegion: { "@type": "Country", name: "Sri Lanka" },
+    description: "For growing multi-branch SMEs (2 branches, 3 users, CRM, HRM & Accounting). Billed monthly.",
+    url: `${SITE.url}/#pricing`,
+  },
+  {
+    "@type": "Offer",
+    name: "Enterprise",
+    description: "Custom pricing for complex, high-volume operations.",
+    url: `${SITE.url}/#pricing`,
+  },
+];
+
+const offersFor = (pricing) =>
+  pricing.live
+    ? pricing.plans.map((plan) => ({
+        "@type": "Offer",
+        name: plan.name,
+        ...(plan.monthly === null
+          ? {}
+          : { price: String(plan.monthly), priceCurrency: "LKR", availability: "https://schema.org/InStock" }),
+        eligibleRegion: { "@type": "Country", name: "Sri Lanka" },
+        description: `${plan.branches[0]}, ${plan.users[0]}. ${plan.monthly === null ? "Price agreed with you." : "Billed monthly."}`,
+        url: `${SITE.url}/#pricing`,
+      }))
+    : BUILT_IN_OFFERS;
+
+const softwareJsonLdFor = (pricing) => ({
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   name: "CoDesk Cloud ERP",
@@ -30,7 +75,7 @@ const softwareJsonLd = {
   applicationSubCategory: "Cloud ERP, POS, Accounting, CRM & HRM",
   operatingSystem: "Web, Android, Windows, macOS",
   url: SITE.url,
-  description: SITE.description,
+  description: siteDescription(pricing),
   image: `${SITE.url}${OG_IMAGE.url}`,
   screenshot: ["dashboard", "pos", "stock", "accounting", "ledger", "crm"].map(
     (name) => `${SITE.url}/app/${name}-1920.webp`,
@@ -50,36 +95,9 @@ const softwareJsonLd = {
     "CoDesk DMS distributor management app",
     "Real-time business reporting",
   ],
-  offers: [
-    {
-      "@type": "Offer",
-      name: "Launch",
-      price: "7500",
-      priceCurrency: "LKR",
-      availability: "https://schema.org/InStock",
-      eligibleRegion: { "@type": "Country", name: "Sri Lanka" },
-      description: "For single-store retail & shops (1 branch, 1 user). Billed monthly.",
-      url: `${SITE.url}/#pricing`,
-    },
-    {
-      "@type": "Offer",
-      name: "Scale",
-      price: "16500",
-      priceCurrency: "LKR",
-      availability: "https://schema.org/InStock",
-      eligibleRegion: { "@type": "Country", name: "Sri Lanka" },
-      description: "For growing multi-branch SMEs (2 branches, 3 users, CRM, HRM & Accounting). Billed monthly.",
-      url: `${SITE.url}/#pricing`,
-    },
-    {
-      "@type": "Offer",
-      name: "Enterprise",
-      description: "Custom pricing for complex, high-volume operations.",
-      url: `${SITE.url}/#pricing`,
-    },
-  ],
+  offers: offersFor(pricing),
   publisher: { "@id": `${SITE.url}/#organization` },
-};
+});
 
 const mobileAppsJsonLd = {
   "@context": "https://schema.org",
@@ -134,10 +152,10 @@ const industriesJsonLd = {
   })),
 };
 
-const faqJsonLd = {
+const faqJsonLdFor = (pricing) => ({
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  mainEntity: FAQS.map((faq) => ({
+  mainEntity: FAQS.map(withLivePrices(pricing)).map((faq) => ({
     "@type": "Question",
     name: faq.q,
     acceptedAnswer: {
@@ -145,7 +163,7 @@ const faqJsonLd = {
       text: faq.a,
     },
   })),
-};
+});
 
 const breadcrumbJsonLd = {
   "@context": "https://schema.org",
@@ -160,7 +178,7 @@ const breadcrumbJsonLd = {
   ],
 };
 
-const siteNavJsonLd = {
+const siteNavJsonLdFor = (pricing) => ({
   "@context": "https://schema.org",
   "@type": "ItemList",
   itemListElement: [
@@ -190,7 +208,9 @@ const siteNavJsonLd = {
       "@type": "SiteNavigationElement",
       position: 4,
       name: "Pricing",
-      description: "Simple LKR plans starting from Rs 6,000/month with zero hidden fees.",
+      description: pricing.from
+        ? `Simple LKR plans starting from ${formatRs(pricing.from)}/month with zero hidden fees.`
+        : "Simple plans in LKR with zero hidden fees.",
       url: `${SITE.url}/pricing`,
     },
     {
@@ -208,9 +228,11 @@ const siteNavJsonLd = {
       url: `${SITE.url}/faq`,
     },
   ],
-};
+});
 
-export default function Home() {
+export default async function Home() {
+  const pricing = await getPricing();
+
   return (
     <>
       <script
@@ -219,11 +241,11 @@ export default function Home() {
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(siteNavJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(siteNavJsonLdFor(pricing)) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareJsonLdFor(pricing)) }}
       />
       <script
         type="application/ld+json"
@@ -231,7 +253,7 @@ export default function Home() {
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLdFor(pricing)) }}
       />
       <script
         type="application/ld+json"
